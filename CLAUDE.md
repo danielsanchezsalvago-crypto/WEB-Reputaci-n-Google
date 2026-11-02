@@ -20,9 +20,10 @@ Astro (salida estática) + Tailwind v4 (`@tailwindcss/vite`), `@astrojs/sitemap`
 Al usuario le gustan GSAP (titular por palabras, placa que se inclina), Lenis (scroll suave) y patrones de React Bits, y un fondo de estrellas sutiles. Se dejaron fuera para llegar a Lighthouse 90+ en móvil. Proponerlos de nuevo con carga diferida o solo en escritorio cuando el rendimiento lo permita. Su Windows tiene "reducir animaciones" activado: si un efecto se condiciona a `prefers-reduced-motion`, no lo verá.
 
 ## Despliegue
-- Web: https://resenatap-murcia.netlify.app (Netlify, plan gratuito, proyecto público).
+- Web: https://resenasenunmomento.netlify.app (Netlify, plan gratuito, proyecto público; antes resenatap-murcia, que ya da 404). Site ID: a753d588-e7e6-48ef-9ae6-c5e56b58924d.
 - Repo privado: github.com/danielsanchezsalvago-crypto/WEB-Reputaci-n-Google. Cada push a `main` publica solo.
-- No hay Git en el PATH: usar el de GitHub Desktop (`%LOCALAPPDATA%\GitHubDesktop\app-*\resources\app\git\cmd\git.exe`). Desde aquí no se puede hacer push (sin credenciales): el usuario pulsa «Push origin» en GitHub Desktop.
+- No hay Git en el PATH: usar el de GitHub Desktop (`%LOCALAPPDATA%\GitHubDesktop\app-*\resources\app\git\cmd\git.exe`). El push funciona desde aquí: el repo usa como credencial la sesión de GitHub CLI (`C:\Program Files\GitHub CLI\gh.exe`, configurado en .git/config).
+- Netlify CLI instalada (`netlify.cmd`) con sesión iniciada y la carpeta enlazada al proyecto. Volver a publicar sin commit: `netlify api createSiteBuild --data '{"site_id":"…"}'`.
 - Netlify Forms activo y con aviso por email (probado el 2026-11-02).
 - Indexación automática: la web lleva `noindex` mientras `pendientes()` (src/data/pendientes.ts) no esté vacía, incluido `legal.revisadoPorProfesional`. `npm run pendientes` lista lo que falta; también sale en cada build. `INDEXAR=no` en Netlify fuerza el `noindex`. `URL` la define Netlify y fija sitemap, canónicas y schema.
 - La insignia «Powered by Netlify» no se puede quitar gratis: la barra del móvil sube su altura mientras se ve (BarraMovil.astro).
