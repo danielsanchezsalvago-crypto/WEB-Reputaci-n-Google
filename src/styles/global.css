@@ -41,6 +41,10 @@
     outline: 2px solid var(--color-tinta);
     outline-offset: 3px;
   }
+  /* Lenis toma el control del scroll en ordenador. */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
 }
 
 @layer components {

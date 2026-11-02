@@ -16,8 +16,12 @@ Web para que bares, peluquerías y tiendas de Murcia pidan una llamada o visita.
 ## Stack
 Astro (salida estática) + Tailwind v4 (`@tailwindcss/vite`), `@astrojs/sitemap`. Despliegue en Netlify, formulario con Netlify Forms.
 
-## Efectos guardados para más adelante
-Al usuario le gustan GSAP (titular por palabras, placa que se inclina), Lenis (scroll suave) y patrones de React Bits, y un fondo de estrellas sutiles. Se dejaron fuera para llegar a Lighthouse 90+ en móvil. Proponerlos de nuevo con carga diferida o solo en escritorio cuando el rendimiento lo permita. Su Windows tiene "reducir animaciones" activado: si un efecto se condiciona a `prefers-reduced-motion`, no lo verá.
+## Efectos animados (src/components/Efectos.astro)
+- Titular por palabras: CSS puro, partido al compilar (Portada.astro). No necesita JS.
+- Estrellas tenues en la portada: canvas propio, solo se dibuja con la portada a la vista.
+- GSAP (placa que se inclina, parallax, apariciones al hacer scroll) y Lenis (scroll suave): se importan cuando el navegador está libre. Lenis y la placa, solo con ratón (`pointer: fine`).
+- Lighthouse con efectos (2026-11-03): rendimiento 99 móvil / 100 escritorio. SEO 66 solo por el `noindex` intencionado.
+- Su Windows tiene "reducir animaciones" activado y quiere ver los efectos: no condicionarlos a `prefers-reduced-motion`.
 
 ## Despliegue
 - Web: https://resenasenunmomento.netlify.app (Netlify, plan gratuito, proyecto público; antes resenatap-murcia, que ya da 404). Site ID: a753d588-e7e6-48ef-9ae6-c5e56b58924d.

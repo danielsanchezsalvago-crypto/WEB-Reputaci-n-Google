@@ -1,0 +1,131 @@
+---
+// Efectos de la web: estrellas en la portada, GSAP (placa que se inclina, apariciones, parallax) y Lenis (scroll suave).
+// Todo se carga después de que la página se vea, para no bajar la nota de Lighthouse.
+// No se condiciona a prefers-reduced-motion por decisión del usuario (ver CLAUDE.md).
+---
+<script>
+  const enOrdenador = matchMedia('(pointer: fine)').matches;
+  const cuandoLibre = (fn: () => void) =>
+    'requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 1200);
+
+  // Estrellas: puntos de tinta muy tenues y algún destello dorado que titila. Solo se dibuja con la portada a la vista.
+  function cielo() {
+    const c = document.getElementById('cielo') as HTMLCanvasElement | null;
+    const ctx = c?.getContext('2d');
+    if (!c || !ctx) return;
+    type Estrella = { x: number; y: number; r: number; a: number; oro: boolean; v: number; f: number };
+    let estrellas: Estrella[] = [];
+    let ancho = 0;
+    let alto = 0;
+    let visible = true;
+    let ultimo = 0;
+
+    const sembrar = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      ancho = c.clientWidth;
+      alto = c.clientHeight;
+      c.width = ancho * dpr;
+      c.height = alto * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round((ancho * alto) / 7000);
+      estrellas = Array.from({ length: n }, () => {
+        const oro = Math.random() < 0.18;
+        return {
+          x: Math.random() * ancho,
+          y: Math.random() * alto,
+          r: oro ? Math.random() * 0.8 + 1 : Math.random() * 0.7 + 0.5,
+          a: oro ? Math.random() * 0.35 + 0.35 : Math.random() * 0.12 + 0.08,
+          oro,
+          v: Math.random() * 0.0015 + 0.0005,
+          f: Math.random() * Math.PI * 2,
+        };
+      });
+    };
+
+    const dibujar = (t: number) => {
+      if (visible && t - ultimo > 33) {
+        ultimo = t;
+        ctx.clearRect(0, 0, ancho, alto);
+        for (const e of estrellas) {
+          const a = e.a * (0.55 + 0.45 * Math.sin(t * e.v + e.f));
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+          ctx.fillStyle = e.oro ? `rgba(224,169,42,${a.toFixed(3)})` : `rgba(27,35,51,${a.toFixed(3)})`;
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(dibujar);
+    };
+
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(c);
+    new ResizeObserver(sembrar).observe(c);
+    sembrar();
+    requestAnimationFrame(dibujar);
+  }
+
+  async function animaciones() {
+    const [{ gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')]);
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Lenis: scroll suave con rueda y trackpad. En el móvil el scroll nativo ya es suave, así que no se carga.
+    if (enOrdenador) {
+      const { default: Lenis } = await import('lenis');
+      const lenis = new Lenis({ lerp: 0.1 });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((t) => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+      document.querySelectorAll<HTMLAnchorElement>('a[href*="#"]').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          const url = new URL(a.href);
+          if (url.pathname !== location.pathname || !url.hash) return;
+          const destino = document.querySelector(url.hash);
+          if (!destino) return;
+          e.preventDefault();
+          lenis.scrollTo(destino as HTMLElement, { offset: -72 });
+          history.replaceState(null, '', url.hash);
+        });
+      });
+
+      // Placa que se inclina siguiendo el ratón.
+      const escenario = document.getElementById('escenario-placa');
+      const placa = escenario?.querySelector('.placa');
+      if (escenario && placa) {
+        gsap.from(placa, { y: 30, rotate: -10, duration: 1.1, ease: 'power3.out' });
+        const rx = gsap.quickTo(placa, 'rotationX', { duration: 0.5, ease: 'power3' });
+        const ry = gsap.quickTo(placa, 'rotationY', { duration: 0.5, ease: 'power3' });
+        escenario.addEventListener('pointermove', (e) => {
+          const r = escenario.getBoundingClientRect();
+          ry(((e.clientX - r.left) / r.width - 0.5) * 22);
+          rx(-((e.clientY - r.top) / r.height - 0.5) * 22);
+        });
+        escenario.addEventListener('pointerleave', () => {
+          rx(0);
+          ry(0);
+        });
+        gsap.to(escenario, {
+          yPercent: 10,
+          ease: 'none',
+          scrollTrigger: { trigger: '#problema', start: 'top top', end: 'bottom top', scrub: true },
+        });
+      }
+    }
+
+    // Apariciones al hacer scroll. Solo lo que aún no se ve: lo que ya está en pantalla no se oculta nunca.
+    const selector = 'main section:not(#problema) h2, #como-funciona li, .tarjeta, #preguntas details';
+    gsap.utils.toArray<HTMLElement>(selector).forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      gsap.from(el, {
+        y: 28,
+        opacity: 0,
+        duration: 0.7,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+      });
+    });
+  }
+
+  cielo();
+  cuandoLibre(() => {
+    animaciones();
+  });
+</script>
