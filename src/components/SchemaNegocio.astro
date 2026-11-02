@@ -23,6 +23,7 @@ const schema: Record<string, unknown> = {
   },
   ...(esPendiente(negocio.telefono) ? {} : { telephone: negocio.telefono }),
   ...(esPendiente(negocio.email) ? {} : { email: negocio.email }),
+  ...(negocio.horarioSchema ? { openingHours: negocio.horarioSchema } : {}),
   knowsLanguage: 'es',
   priceRange: `${precios.placa.importe} € - ${precios.pack.importe} €/mes`,
   makesOffer: [

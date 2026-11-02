@@ -3,21 +3,22 @@ export const PENDIENTE = '[PENDIENTE]';
 
 export const negocio = {
   nombre: 'ReseñaTap', // provisional
-  titular: PENDIENTE,
+  titular: 'Daniel Sánchez Salvago',
   nif: '58486950C',
   direccion: {
     calle: 'Calle Camino Agridulce, 36',
-    cp: PENDIENTE,
+    cp: '30107',
     ciudad: 'Murcia',
     provincia: 'Murcia',
     pais: 'ES',
   },
-  email: PENDIENTE,
-  telefono: PENDIENTE,
+  email: 'danielsanchezsalvago@gmail.com',
+  telefono: '722 10 97 14',
   // Solo dígitos con prefijo, p. ej. 34600000000. Vacío = se muestra como pendiente.
   whatsapp: '34722109714',
   whatsappMensaje: 'Hola, tengo un negocio en Murcia y quiero información sobre la placa NFC para reseñas.',
-  horario: PENDIENTE,
+  horario: 'Todos los días, de 15:30 a 23:00',
+  horarioSchema: 'Mo-Su 15:30-23:00', // el mismo horario en el formato de schema.org
   zona: 'Murcia',
   zonaDetalle: PENDIENTE, // capital, pedanías o toda la región
 };
@@ -25,15 +26,15 @@ export const negocio = {
 export const precios = {
   placa: { importe: 15, nota: 'pago único' },
   pack: { importe: 49, nota: 'al mes' },
-  ivaIncluido: PENDIENTE,
-  permanencia: PENDIENTE,
+  ivaIncluido: 'incluido',
+  permanencia: 'Sin permanencia: te das de baja cuando quieras.',
 };
 
 export const servicio = {
-  plazoRespuesta: PENDIENTE,
+  plazoRespuesta: 'menos de 48 horas',
   optimizacionFicha: PENDIENTE, // lista concreta: categorías, horarios, fotos, publicaciones...
   avisoNegativas: PENDIENTE,
-  plazoLlamada: PENDIENTE,
+  plazoLlamada: 'menos de 24 horas',
   // Enlace al que apunta el QR de la demo. Vacío = se muestra como pendiente.
   demoUrl: '',
 };
@@ -46,7 +47,7 @@ export const placa = {
 };
 
 export const legal = {
-  registroMercantil: PENDIENTE, // datos del registro; si eres autónomo, escribe 'No aplica'
+  registroMercantil: 'No aplica (persona física)', // si un día es una sociedad, poner aquí los datos del registro
   juzgados: PENDIENTE, // p. ej. 'Juzgados y tribunales de Murcia, salvo que la ley indique otros'
   plazoBorrado: PENDIENTE, // p. ej. '12 meses'
   transferenciasNetlify: PENDIENTE, // p. ej. 'el Marco de Privacidad de Datos UE-EE. UU.'
