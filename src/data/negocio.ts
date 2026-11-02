@@ -2,7 +2,7 @@
 export const PENDIENTE = '[PENDIENTE]';
 
 export const negocio = {
-  nombre: 'ReseñaTap', // provisional
+  nombre: 'ReseñaTap', // nombre definitivo; el mismo que en la ficha de Google Business
   titular: 'Daniel Sánchez Salvago',
   nif: '58486950C',
   direccion: {
