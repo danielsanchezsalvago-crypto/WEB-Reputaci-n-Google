@@ -5,7 +5,7 @@ Todo lo que aparece como [PENDIENTE] en la web sale de aquí. Rellena lo que sep
 La lista exacta y al día la da `npm run pendientes` (también aparece en cada compilación). Cuando quede vacía, la web se abre a Google sola en la siguiente publicación.
 
 ## Empresa y legal
-- [ ] Nombre comercial (provisional: ReseñaTap)
+- [x] Nombre comercial: ReseñasEnUnMomento
 - [ ] Titular o razón social
 - [ ] NIF / CIF
 - [ ] Dirección fiscal

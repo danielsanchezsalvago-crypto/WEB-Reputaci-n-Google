@@ -1,4 +1,6 @@
-# WEB Reputación Google (ReseñaTap, Murcia)
+# WEB Reputación Google (ReseñasEnUnMomento, Murcia)
+
+Nombre del negocio: ReseñasEnUnMomento (antes ReseñaTap; se cambió el 2026-11-03 porque reseñatap.es vende el mismo producto en España).
 
 Web para que bares, peluquerías y tiendas de Murcia pidan una llamada o visita. Producto: placa NFC para reseñas de Google (15 €) y pack mensual (49 €/mes) con placa, gestión de reseñas y optimización de la ficha de Google Maps.
 

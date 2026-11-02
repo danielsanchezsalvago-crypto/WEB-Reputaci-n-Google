@@ -2,7 +2,9 @@
 export const PENDIENTE = '[PENDIENTE]';
 
 export const negocio = {
-  nombre: 'ReseñaTap', // nombre definitivo; el mismo que en la ficha de Google Business
+  // Nombre definitivo; el mismo que en la ficha de Google Business.
+  // Antes ReseñaTap: se cambió porque reseñatap.es vende lo mismo en España.
+  nombre: 'ReseñasEnUnMomento',
   titular: 'Daniel Sánchez Salvago',
   nif: '58486950C',
   direccion: {

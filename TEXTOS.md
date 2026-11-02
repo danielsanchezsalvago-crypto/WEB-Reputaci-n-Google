@@ -7,14 +7,14 @@ Cada sección termina llevando a lo mismo: pedir una llamada o una visita.
 
 ## SEO (pestaña del navegador y Google)
 
-- **Título:** Placas NFC y reseñas de Google en Murcia | ReseñaTap
+- **Título:** Placas NFC y reseñas de Google en Murcia | ReseñasEnUnMomento
 - **Descripción:** Placa NFC para que tus clientes te dejen reseña en Google con un toque. Respondemos tus reseñas y cuidamos tu ficha de Google Maps. Bares, peluquerías y tiendas de Murcia.
 
 ---
 
 ## Cabecera
 
-- Logo: ReseñaTap
+- Logo: ReseñasEnUnMomento
 - Botón: **Pedir visita**
 
 ---
@@ -179,5 +179,5 @@ En Murcia. [PENDIENTE: capital, pedanías o toda la región]
 
 ## Pie de página
 
-ReseñaTap · Murcia · Aviso legal · Privacidad · Cookies
+ReseñasEnUnMomento · Murcia · Aviso legal · Privacidad · Cookies
 Producto independiente. No tenemos relación con Google. Google y Google Maps son marcas de Google LLC.
