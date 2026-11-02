@@ -3,7 +3,8 @@
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "20"
+  # 24 o superior: ejecuta scripts/pendientes.ts sin compilar TypeScript.
+  NODE_VERSION = "24"
 
 [[headers]]
   for = "/_astro/*"

@@ -1,7 +1,7 @@
 ---
 import Legal from '../layouts/Legal.astro';
 import Dato from '../components/Dato.astro';
-import { negocio } from '../data/negocio';
+import { negocio, legal } from '../data/negocio';
 
 const d = negocio.direccion;
 ---
@@ -34,12 +34,12 @@ const d = negocio.direccion;
   <p>Tratamos tus datos porque tú nos pides que te contactemos antes de contratar un servicio (artículo 6.1.b del RGPD) y porque das tu consentimiento al marcar la casilla del formulario (artículo 6.1.a). Puedes retirar el consentimiento cuando quieras.</p>
 
   <h2>Cuánto tiempo los guardamos</h2>
-  <p>Mientras dure tu petición. Si no llegamos a trabajar juntos, los borramos en <Dato valor="" que="plazo, p. ej. 12 meses" />. Si te haces cliente, los guardamos mientras dure el servicio y después el tiempo que exija la ley.</p>
+  <p>Mientras dure tu petición. Si no llegamos a trabajar juntos, los borramos en <Dato valor={legal.plazoBorrado} que="plazo, p. ej. 12 meses" />. Si te haces cliente, los guardamos mientras dure el servicio y después el tiempo que exija la ley.</p>
 
   <h2>Quién más los ve</h2>
   <p>No cedemos tus datos a nadie, salvo obligación legal. Usamos estos proveedores, que los tratan solo por encargo nuestro:</p>
   <ul>
-    <li><strong>Netlify, Inc.</strong> (Estados Unidos): aloja la web y recibe los envíos del formulario. Las transferencias de datos fuera de la Unión Europea se amparan en <Dato valor="" que="verificar: Marco de Privacidad de Datos UE-EE. UU. o cláusulas contractuales tipo" />.</li>
+    <li><strong>Netlify, Inc.</strong> (Estados Unidos): aloja la web y recibe los envíos del formulario. Las transferencias de datos fuera de la Unión Europea se amparan en <Dato valor={legal.transferenciasNetlify} que="verificar: Marco de Privacidad de Datos UE-EE. UU. o cláusulas contractuales tipo" />.</li>
     <li>Si nos escribes por <strong>WhatsApp</strong>, tus mensajes pasan por los servidores de WhatsApp (Meta). Se aplica también su política de privacidad.</li>
   </ul>
 

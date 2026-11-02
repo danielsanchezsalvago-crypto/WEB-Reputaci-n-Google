@@ -5,6 +5,8 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
+    "pendientes": "node scripts/pendientes.ts",
+    "prebuild": "node scripts/pendientes.ts",
     "build": "astro build",
     "preview": "astro preview"
   },

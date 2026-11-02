@@ -2,6 +2,8 @@
 
 Todo lo que aparece como [PENDIENTE] en la web sale de aquí. Rellena lo que sepas y se cambia en `src/data/negocio.ts`.
 
+La lista exacta y al día la da `npm run pendientes` (también aparece en cada compilación). Cuando quede vacía, la web se abre a Google sola en la siguiente publicación.
+
 ## Empresa y legal
 - [ ] Nombre comercial (provisional: ReseñaTap)
 - [ ] Titular o razón social

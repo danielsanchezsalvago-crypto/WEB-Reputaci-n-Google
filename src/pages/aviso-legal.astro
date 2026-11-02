@@ -1,7 +1,7 @@
 ---
 import Legal from '../layouts/Legal.astro';
 import Dato from '../components/Dato.astro';
-import { negocio } from '../data/negocio';
+import { negocio, legal } from '../data/negocio';
 
 const d = negocio.direccion;
 const dominio = Astro.site?.host ?? '';
@@ -16,7 +16,7 @@ const dominio = Astro.site?.host ?? '';
     <dt>Domicilio</dt><dd><Dato valor={d.calle} que="calle y número" />, <Dato valor={d.cp} que="CP" /> {d.ciudad} ({d.provincia})</dd>
     <dt>Email</dt><dd><Dato valor={negocio.email} /></dd>
     <dt>Teléfono</dt><dd><Dato valor={negocio.telefono} /></dd>
-    <dt>Registro</dt><dd><Dato valor="" que="datos del Registro Mercantil, solo si es una sociedad" /></dd>
+    <dt>Registro</dt><dd><Dato valor={legal.registroMercantil} que="datos del Registro Mercantil, solo si es una sociedad" /></dd>
   </dl>
 
   <h2>Para qué sirve esta web</h2>
@@ -35,7 +35,7 @@ const dominio = Astro.site?.host ?? '';
   <p>Esta web tiene enlaces a servicios de terceros, como WhatsApp. No respondemos de su contenido ni de cómo funcionan.</p>
 
   <h2>Ley aplicable</h2>
-  <p>Este aviso se rige por la ley española. <Dato valor="" que="juzgados competentes; con consumidores, los de su domicilio" /></p>
+  <p>Este aviso se rige por la ley española. Juzgados competentes: <Dato valor={legal.juzgados} que="con consumidores, los de su domicilio" />.</p>
 
   {dominio && <p class="text-sm text-suave">Dominio: {dominio}</p>}
 </Legal>

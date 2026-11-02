@@ -45,6 +45,15 @@ export const placa = {
   reprogramable: PENDIENTE,
 };
 
+export const legal = {
+  registroMercantil: PENDIENTE, // datos del registro; si eres autónomo, escribe 'No aplica'
+  juzgados: PENDIENTE, // p. ej. 'Juzgados y tribunales de Murcia, salvo que la ley indique otros'
+  plazoBorrado: PENDIENTE, // p. ej. '12 meses'
+  transferenciasNetlify: PENDIENTE, // p. ej. 'el Marco de Privacidad de Datos UE-EE. UU.'
+  // Cambiar a true solo cuando un profesional haya revisado aviso legal, privacidad y cookies.
+  revisadoPorProfesional: false,
+};
+
 export const seo = {
   tituloBase: 'Placas NFC y reseñas de Google en Murcia',
   descripcion:

@@ -22,7 +22,7 @@ Al usuario le gustan GSAP (titular por palabras, placa que se inclina), Lenis (s
 - Repo privado: github.com/danielsanchezsalvago-crypto/WEB-Reputaci-n-Google. Cada push a `main` publica solo.
 - No hay Git en el PATH: usar el de GitHub Desktop (`%LOCALAPPDATA%\GitHubDesktop\app-*\resources\app\git\cmd\git.exe`). Desde aquí no se puede hacer push (sin credenciales): el usuario pulsa «Push origin» en GitHub Desktop.
 - Netlify Forms activo y con aviso por email (probado el 2026-11-02).
-- La web no se indexa hasta poner `INDEXAR=si` en las variables de entorno de Netlify. `URL` la define Netlify y fija sitemap, canónicas y schema.
+- Indexación automática: la web lleva `noindex` mientras `pendientes()` (src/data/pendientes.ts) no esté vacía, incluido `legal.revisadoPorProfesional`. `npm run pendientes` lista lo que falta; también sale en cada build. `INDEXAR=no` en Netlify fuerza el `noindex`. `URL` la define Netlify y fija sitemap, canónicas y schema.
 - La insignia «Powered by Netlify» no se puede quitar gratis: la barra del móvil sube su altura mientras se ve (BarraMovil.astro).
 
 ## Comandos

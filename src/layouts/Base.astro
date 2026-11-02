@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import SchemaNegocio from '../components/SchemaNegocio.astro';
 import { negocio, seo } from '../data/negocio';
+import { pendientes } from '../data/pendientes';
 
 interface Props {
   titulo?: string;
@@ -11,8 +12,9 @@ interface Props {
 }
 
 const { titulo, descripcion = seo.descripcion, noindex = false, schema = false } = Astro.props;
-// Mientras queden datos [PENDIENTE], la web no se indexa. Para abrirla a Google: variable INDEXAR=si en Netlify.
-const indexar = process.env.INDEXAR === 'si';
+// La web se abre a Google sola cuando no queda nada pendiente (ver src/data/pendientes.ts).
+// INDEXAR=no en Netlify la vuelve a cerrar aunque esté completa.
+const indexar = pendientes().length === 0 && process.env.INDEXAR !== 'no';
 const tituloCompleto = titulo ? `${titulo} | ${negocio.nombre} Murcia` : `${seo.tituloBase} | ${negocio.nombre}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
