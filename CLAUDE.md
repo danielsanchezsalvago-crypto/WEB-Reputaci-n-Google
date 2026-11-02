@@ -26,7 +26,7 @@ Astro (salida estática) + Tailwind v4 (`@tailwindcss/vite`), `@astrojs/sitemap`
 ## Despliegue
 - Web: https://resenasenunmomento.netlify.app (Netlify, plan gratuito, proyecto público; antes resenatap-murcia, que ya da 404). Site ID: a753d588-e7e6-48ef-9ae6-c5e56b58924d.
 - Repo privado: github.com/danielsanchezsalvago-crypto/WEB-Reputaci-n-Google. Cada push a `main` publica solo.
-- No hay Git en el PATH: usar el de GitHub Desktop (`%LOCALAPPDATA%\GitHubDesktop\app-*\resources\app\git\cmd\git.exe`). El push funciona desde aquí: el repo usa como credencial la sesión de GitHub CLI (`C:\Program Files\GitHub CLI\gh.exe`, configurado en .git/config).
+- No hay Git en el PATH: usar el de GitHub Desktop (`%LOCALAPPDATA%\GitHubDesktop\app-*\resources\app\git\cmd\git.exe`). El push funciona desde aquí: el repo usa como credencial la sesión de GitHub CLI (`C:\Program Files\GitHub CLI\gh.exe`, configurado en .git/config). Si falla con «could not read Username», la sesión se ha cerrado: `gh auth status` lo confirma y el usuario vuelve a entrar con `gh auth login --web` en una pestaña de terminal (o pulsa «Push origin» en GitHub Desktop).
 - Netlify CLI instalada (`netlify.cmd`) con sesión iniciada y la carpeta enlazada al proyecto. Volver a publicar sin commit: `netlify api createSiteBuild --data '{"site_id":"…"}'`.
 - Netlify Forms activo y con aviso por email (probado el 2026-11-02).
 - Indexación automática: la web lleva `noindex` mientras `pendientes()` (src/data/pendientes.ts) no esté vacía, incluido `legal.revisadoPorProfesional`. `npm run pendientes` lista lo que falta; también sale en cada build. `INDEXAR=no` en Netlify fuerza el `noindex`. `URL` la define Netlify y fija sitemap, canónicas y schema.
