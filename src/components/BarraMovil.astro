@@ -2,7 +2,7 @@
 // Barra fija en el móvil con las dos acciones que importan.
 import { enlaceWhatsApp } from '../data/negocio';
 ---
-<div class="barra fixed inset-x-0 bottom-0 z-30 border-t border-linea bg-papel/95 backdrop-blur md:hidden">
+<div class="barra fixed inset-x-0 z-30 border-t border-linea bg-papel/95 backdrop-blur md:hidden">
   <div class="flex gap-2 py-2.5">
     <a href="/#contacto" class="btn btn-primario flex-1 px-3">Pedir visita</a>
     {enlaceWhatsApp ? (
@@ -15,8 +15,40 @@ import { enlaceWhatsApp } from '../data/negocio';
 
 <style>
   .barra {
+    bottom: var(--insignia, 0px);
     padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
     padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 </style>
+
+<script>
+  // En el plan gratuito, Netlify inyecta la insignia «Powered by Netlify» abajo a la derecha (#nl-badge-frame).
+  // Mientras se vea, la barra sube su altura para no quedar tapada. Si se quita u oculta, vuelve abajo.
+  const raiz = document.documentElement;
+  const ro = new ResizeObserver(() => ajustar());
+  const mo = new MutationObserver(() => ajustar());
+  let observado: Element | null = null;
+
+  function ajustar() {
+    const f = document.getElementById('nl-badge-frame');
+    if (f !== observado) {
+      if (observado) ro.unobserve(observado);
+      mo.disconnect();
+      if (f) {
+        ro.observe(f);
+        mo.observe(f, { attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
+      }
+      observado = f;
+    }
+    let alto = 0;
+    if (f) {
+      const s = getComputedStyle(f);
+      if (s.display !== 'none' && s.visibility !== 'hidden') alto = Math.ceil(f.getBoundingClientRect().height);
+    }
+    raiz.style.setProperty('--insignia', `${alto}px`);
+  }
+
+  new MutationObserver(ajustar).observe(document.body, { childList: true });
+  ajustar();
+</script>
