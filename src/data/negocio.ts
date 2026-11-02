@@ -4,9 +4,9 @@ export const PENDIENTE = '[PENDIENTE]';
 export const negocio = {
   nombre: 'ReseñaTap', // provisional
   titular: PENDIENTE,
-  nif: PENDIENTE,
+  nif: '58486950C',
   direccion: {
-    calle: PENDIENTE,
+    calle: 'Calle Camino Agridulce, 36',
     cp: PENDIENTE,
     ciudad: 'Murcia',
     provincia: 'Murcia',
@@ -15,7 +15,7 @@ export const negocio = {
   email: PENDIENTE,
   telefono: PENDIENTE,
   // Solo dígitos con prefijo, p. ej. 34600000000. Vacío = se muestra como pendiente.
-  whatsapp: '',
+  whatsapp: '34722109714',
   whatsappMensaje: 'Hola, tengo un negocio en Murcia y quiero información sobre la placa NFC para reseñas.',
   horario: PENDIENTE,
   zona: 'Murcia',
