@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import SchemaNegocio from '../components/SchemaNegocio.astro';
+import { negocio, seo } from '../data/negocio';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+  noindex?: boolean;
+  schema?: boolean;
+}
+
+const { titulo, descripcion = seo.descripcion, noindex = false, schema = false } = Astro.props;
+// Mientras queden datos [PENDIENTE], la web no se indexa. Para abrirla a Google: variable INDEXAR=si en Netlify.
+const indexar = process.env.INDEXAR === 'si';
+const tituloCompleto = titulo ? `${titulo} | ${negocio.nombre} Murcia` : `${seo.tituloBase} | ${negocio.nombre}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonical} />
+    {(noindex || !indexar) && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#f7f6f2" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={negocio.nombre} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonical} />
+
+    {schema && <SchemaNegocio />}
+  </head>
+  <body class="min-h-dvh antialiased">
+    <slot />
+  </body>
+</html>

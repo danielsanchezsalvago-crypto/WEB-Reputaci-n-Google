@@ -1,0 +1,46 @@
+# Datos pendientes
+
+Todo lo que aparece como [PENDIENTE] en la web sale de aquí. Rellena lo que sepas y se cambia en `src/data/negocio.ts`.
+
+## Empresa y legal
+- [ ] Nombre comercial (provisional: ReseñaTap)
+- [ ] Titular o razón social
+- [ ] NIF / CIF
+- [ ] Dirección fiscal
+- [ ] ¿Local abierto al público o solo servicio a domicilio?
+- [ ] Email de contacto
+- [ ] Teléfono
+- [ ] Número de WhatsApp (con prefijo 34)
+- [ ] Horario de atención
+
+- [ ] Datos del Registro Mercantil (solo si es una sociedad)
+- [ ] Juzgados competentes para el aviso legal
+- [ ] Plazo para borrar los datos de contactos que no se hacen clientes
+- [ ] Base de las transferencias a Netlify (EE. UU.): Marco de Privacidad UE-EE. UU. o cláusulas contractuales tipo
+- [ ] Revisión de las páginas legales por un profesional
+
+## Precios
+- [x] Placa NFC: 15 €
+- [x] Pack mensual: 49 €/mes
+- [ ] ¿IVA incluido en ambos precios?
+- [ ] ¿El pack tiene permanencia? ¿Cuánto?
+- [ ] Precio de placas extra dentro del pack
+- [ ] ¿Coste de envío o instalación?
+
+## Servicio
+- [ ] Plazo para responder cada reseña
+- [ ] Qué incluye la optimización de la ficha (lista concreta)
+- [ ] ¿Hay informe mensual? ¿Qué incluye?
+- [ ] Zona que cubres (Murcia capital, pedanías, región)
+- [ ] Plazo desde que el cliente contrata hasta que tiene la placa
+
+## Placa
+- [ ] Medidas y material
+- [ ] Colores disponibles
+- [ ] ¿Lleva QR de respaldo?
+- [ ] ¿Se puede reprogramar?
+
+## Web
+- [ ] Dominio (lo necesita el sitemap y el schema)
+- [ ] Email que recibe los avisos de Netlify Forms
+- [ ] Logo (si no hay, se usa el nombre en texto)

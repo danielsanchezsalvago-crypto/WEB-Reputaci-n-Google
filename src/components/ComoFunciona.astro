@@ -1,0 +1,23 @@
+---
+const pasos = [
+  { titulo: 'Ponemos la placa.', texto: 'La dejamos en la barra, el mostrador o la caja. Lleva el enlace a tu ficha de Google.' },
+  { titulo: 'Tu cliente acerca el móvil.', texto: 'Se abre directamente la ventana para valorar tu negocio. No tiene que buscarte ni instalar nada.' },
+  { titulo: 'Nosotros respondemos.', texto: 'Con el pack, contestamos cada reseña en tu nombre y mantenemos tu ficha al día.' },
+];
+---
+<section id="como-funciona" class="seccion border-t border-linea">
+  <div class="contenedor">
+    <h2 class="titulo-seccion">Cómo funciona</h2>
+    <ol class="mt-10 grid gap-8 md:grid-cols-3 md:gap-6">
+      {pasos.map((p, i) => (
+        <li class="flex gap-4 md:flex-col md:gap-3">
+          <span class="flex size-10 flex-none items-center justify-center rounded-full bg-tinta font-display text-lg font-semibold text-papel">{i + 1}</span>
+          <div class="min-w-0">
+            <h3 class="text-xl font-semibold">{p.titulo}</h3>
+            <p class="mt-1 text-suave">{p.texto}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

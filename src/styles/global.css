@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/manrope";
+
+/* Estética clara: papel, tinta azul noche, oro de las estrellas de reseña (solo iconos; texto en oro oscuro) y verde WhatsApp */
+@theme {
+  --color-papel: #f7f6f2;
+  --color-superficie: #ffffff;
+  --color-tinta: #1b2333;
+  --color-suave: #545d6e;
+  --color-linea: #e3e1da;
+  --color-estrella: #e0a92a;
+  --color-oro: #855a06;
+  --color-oro-claro: #fbf3df;
+  --color-whatsapp: #0f7a40;
+
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope Variable", "Segoe UI", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-papel);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+  }
+  body {
+    background: var(--color-papel);
+    line-height: 1.6;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-tinta);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .contenedor {
+    margin-inline: auto;
+    max-width: 64rem;
+    padding-left: max(1rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+  }
+  .seccion {
+    padding-block: 3.5rem;
+  }
+  @media (min-width: 768px) {
+    .seccion { padding-block: 5.5rem; }
+  }
+  .etiqueta {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-oro);
+  }
+  .titulo-seccion {
+    font-size: clamp(1.9rem, 6vw, 2.75rem);
+    font-weight: 600;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+  .btn-primario {
+    background: var(--color-tinta);
+    color: var(--color-papel);
+  }
+  .btn-primario:hover { background: #2c3850; }
+  .btn-secundario {
+    background: transparent;
+    color: var(--color-tinta);
+    border-color: var(--color-tinta);
+  }
+  .btn-secundario:hover { background: var(--color-superficie); }
+  .btn-whatsapp {
+    background: var(--color-whatsapp);
+    color: #fff;
+  }
+  .btn-whatsapp:hover { background: #0b6233; }
+  .tarjeta {
+    background: var(--color-superficie);
+    border: 1px solid var(--color-linea);
+    border-radius: 1.25rem;
+  }
+  .pendiente {
+    background: var(--color-oro-claro);
+    color: var(--color-oro);
+    border-radius: 0.375rem;
+    padding: 0.05rem 0.35rem;
+    font-size: 0.9em;
+    font-weight: 600;
+  }
+}

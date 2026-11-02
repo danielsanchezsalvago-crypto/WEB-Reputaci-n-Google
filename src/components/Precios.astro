@@ -1,0 +1,34 @@
+---
+import Dato from './Dato.astro';
+import { precios, servicio, placa } from '../data/negocio';
+---
+<section id="precios" class="seccion">
+  <div class="contenedor">
+    <h2 class="titulo-seccion">Precios</h2>
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
+      <article class="tarjeta flex flex-col gap-5 p-6 md:p-8">
+        <h3 class="text-2xl font-semibold">Placa NFC</h3>
+        <p class="font-display text-5xl font-semibold">{precios.placa.importe} €<span class="ml-2 font-sans text-base font-medium text-suave">{precios.placa.nota}</span></p>
+        <ul class="space-y-2">
+          <li>Una placa programada con el enlace a tu ficha.</li>
+          <li><Dato valor={placa.medidas} que="medidas, material y colores" /></li>
+          <li><Dato valor={placa.entrega} que="envío o entrega en mano" /></li>
+        </ul>
+        <a href="#contacto" class="btn btn-secundario mt-auto">Pedir la placa</a>
+      </article>
+
+      <article class="tarjeta flex flex-col gap-5 border-tinta p-6 md:p-8">
+        <h3 class="text-2xl font-semibold">Pack mensual</h3>
+        <p class="font-display text-5xl font-semibold">{precios.pack.importe} €<span class="ml-2 font-sans text-base font-medium text-suave">{precios.pack.nota}</span></p>
+        <ul class="space-y-2">
+          <li>La placa NFC.</li>
+          <li>Respondemos todas tus reseñas de Google. Plazo: <Dato valor={servicio.plazoRespuesta} />.</li>
+          <li>Optimizamos tu ficha de Google Maps: <Dato valor={servicio.optimizacionFicha} que="lista concreta" /></li>
+          <li>Permanencia: <Dato valor={precios.permanencia} />.</li>
+        </ul>
+        <a href="#contacto" class="btn btn-primario mt-auto">Pedir una visita</a>
+      </article>
+    </div>
+    <p class="mt-6 text-sm text-suave">IVA <Dato valor={precios.ivaIncluido} que="incluido / no incluido" />.</p>
+  </div>
+</section>

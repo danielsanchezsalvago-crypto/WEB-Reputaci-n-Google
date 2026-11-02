@@ -1,0 +1,90 @@
+---
+// Calcula en el navegador cuántas reseñas de 5 estrellas faltan. No envía nada.
+---
+<section id="calculadora" class="seccion bg-superficie border-y border-linea">
+  <div class="contenedor max-w-3xl">
+    <h2 class="titulo-seccion">¿Cuántas reseñas te faltan?</h2>
+    <p class="mt-4 text-lg text-suave">Pon tu nota actual y la que quieres tener. Te decimos cuántas reseñas de 5 estrellas necesitas.</p>
+
+    <form id="calc" class="mt-8 grid gap-4 sm:grid-cols-3" novalidate>
+      <label class="campo">
+        <span>Tu nota ahora</span>
+        <input id="calc-nota" name="nota" inputmode="decimal" placeholder="4,1" autocomplete="off" />
+      </label>
+      <label class="campo">
+        <span>Reseñas que tienes</span>
+        <input id="calc-total" name="total" inputmode="numeric" placeholder="85" autocomplete="off" />
+      </label>
+      <label class="campo">
+        <span>Nota que quieres</span>
+        <input id="calc-objetivo" name="objetivo" inputmode="decimal" placeholder="4,5" autocomplete="off" />
+      </label>
+      <button type="submit" class="btn btn-primario sm:col-span-3 sm:justify-self-start">Calcular</button>
+    </form>
+
+    <div id="calc-resultado" class="mt-6 rounded-2xl bg-papel p-5" aria-live="polite" hidden>
+      <p id="calc-texto" class="text-lg"></p>
+      <a href="#contacto" id="calc-cta" class="btn btn-secundario mt-4" hidden>Te ayudamos a conseguirlas</a>
+    </div>
+
+    <p class="mt-6 text-sm text-suave">Es un cálculo aproximado. Supone que todas las reseñas nuevas son de 5 estrellas. Google muestra la nota redondeada a un decimal.</p>
+  </div>
+</section>
+
+<style>
+  .campo { display: flex; flex-direction: column; gap: 0.4rem; font-weight: 600; font-size: 0.95rem; }
+  .campo input {
+    min-height: 3rem;
+    border: 1.5px solid var(--color-linea);
+    border-radius: 0.75rem;
+    padding: 0.6rem 0.9rem;
+    font: inherit;
+    font-weight: 500;
+    font-size: 1.05rem;
+    background: var(--color-papel);
+    color: var(--color-tinta);
+    font-variant-numeric: tabular-nums;
+  }
+  .campo input:focus-visible { outline: 2px solid var(--color-tinta); outline-offset: 1px; }
+</style>
+
+<script>
+  const num = (v: string) => parseFloat(v.replace(',', '.').trim());
+  const fmt = (n: number) => n.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+  // Reseñas de 5★ necesarias para que la media pase de `nota` a `objetivo`.
+  function faltan(nota: number, total: number, objetivo: number): number | 'imposible' {
+    if (nota >= objetivo) return 0;
+    if (objetivo >= 5) return 'imposible';
+    // El margen evita que el error de coma flotante sume una reseña de más (4,5 − 4,1 = 0,40000000000000036).
+    return Math.ceil((total * (objetivo - nota)) / (5 - objetivo) - 1e-9);
+  }
+
+  const form = document.getElementById('calc') as HTMLFormElement;
+  const caja = document.getElementById('calc-resultado') as HTMLElement;
+  const texto = document.getElementById('calc-texto') as HTMLElement;
+  const cta = document.getElementById('calc-cta') as HTMLElement;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nota = num((document.getElementById('calc-nota') as HTMLInputElement).value);
+    const total = Math.round(num((document.getElementById('calc-total') as HTMLInputElement).value));
+    const objetivo = num((document.getElementById('calc-objetivo') as HTMLInputElement).value);
+
+    caja.hidden = false;
+    cta.hidden = true;
+    if ([nota, total, objetivo].some(Number.isNaN) || nota < 1 || nota > 5 || objetivo < 1 || objetivo > 5 || total < 1) {
+      texto.textContent = 'Revisa los datos: las notas van de 1 a 5 y el número de reseñas tiene que ser al menos 1.';
+      return;
+    }
+    const r = faltan(nota, total, objetivo);
+    if (r === 0) {
+      texto.textContent = 'Ya tienes esa nota o más.';
+    } else if (r === 'imposible') {
+      texto.textContent = 'Con alguna reseña de menos de 5 estrellas, la nota no puede llegar a 5,0. Prueba con 4,9.';
+    } else {
+      texto.innerHTML = `Necesitas <strong>${r} ${r === 1 ? 'reseña' : 'reseñas'} de 5 estrellas</strong> para llegar a ${fmt(objetivo)}.`;
+      cta.hidden = false;
+    }
+  });
+</script>

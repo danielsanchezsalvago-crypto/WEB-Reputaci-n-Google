@@ -1,0 +1,22 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { negocio } from '../data/negocio';
+---
+<Legal titulo="Política de cookies" actualizado="noviembre de 2026">
+  <h2>Esta web no usa cookies</h2>
+  <p>{negocio.nombre} no instala cookies en tu navegador. Tampoco usamos herramientas de analítica, publicidad ni redes sociales que lo hagan.</p>
+  <p>Por eso no ves ningún aviso de cookies al entrar.</p>
+
+  <h2>Qué hacemos en su lugar</h2>
+  <ul>
+    <li>Las fuentes de letra están alojadas en la propia web. No se cargan desde servicios externos.</li>
+    <li>La calculadora de reseñas funciona en tu navegador. No envía ni guarda lo que escribes.</li>
+    <li>El formulario de contacto solo envía los datos que tú escribes al pulsar «Enviar». Puedes ver cómo los tratamos en la <a href="/privacidad">política de privacidad</a>.</li>
+  </ul>
+
+  <h2>Enlaces a otros servicios</h2>
+  <p>Si pulsas el botón de WhatsApp, sales de esta web. WhatsApp puede usar sus propias cookies según su política.</p>
+
+  <h2>Si esto cambia</h2>
+  <p>Si algún día añadimos analítica u otra herramienta que use cookies, lo indicaremos aquí y te pediremos permiso antes de instalarlas.</p>
+</Legal>

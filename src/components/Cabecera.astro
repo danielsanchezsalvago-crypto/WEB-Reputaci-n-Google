@@ -1,0 +1,18 @@
+---
+import { negocio } from '../data/negocio';
+---
+<header class="sticky top-0 z-20 border-b border-linea bg-papel/90 backdrop-blur">
+  <div class="contenedor flex h-16 items-center justify-between gap-4">
+    <a href="/" class="flex items-center gap-2 font-display text-xl font-semibold no-underline text-tinta">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 0 8"/><path d="M10 5a10 10 0 0 1 0 14"/><path d="M14 2.5a13.5 13.5 0 0 1 0 19"/></svg>
+      {negocio.nombre}
+    </a>
+    <nav aria-label="Secciones" class="hidden md:flex gap-6 text-sm text-suave">
+      <a href="/#como-funciona" class="hover:text-tinta">Cómo funciona</a>
+      <a href="/#precios" class="hover:text-tinta">Precios</a>
+      <a href="/#calculadora" class="hover:text-tinta">Calculadora</a>
+      <a href="/#preguntas" class="hover:text-tinta">Preguntas</a>
+    </nav>
+    <a href="/#contacto" class="btn btn-primario min-h-10 px-4 py-2 text-sm">Pedir visita</a>
+  </div>
+</header>

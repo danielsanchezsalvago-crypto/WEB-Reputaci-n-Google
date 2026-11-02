@@ -1,0 +1,8 @@
+---
+// Marca visible para un dato que aún falta. Ver DATOS-PENDIENTES.md.
+interface Props {
+  que?: string;
+}
+const { que } = Astro.props;
+---
+<mark class="pendiente">[PENDIENTE{que ? `: ${que}` : ''}]</mark>

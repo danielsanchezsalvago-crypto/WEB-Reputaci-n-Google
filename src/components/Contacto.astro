@@ -1,0 +1,110 @@
+---
+// Formulario con Netlify Forms: Netlify lo detecta al desplegar por data-netlify y form-name.
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import Dato from './Dato.astro';
+import { negocio } from '../data/negocio';
+---
+<section id="contacto" class="seccion">
+  <div class="contenedor grid gap-10 md:grid-cols-[1fr_1.3fr]">
+    <div class="min-w-0">
+      <h2 class="titulo-seccion">Hablamos</h2>
+      <p class="mt-4 text-lg text-suave">Déjanos tus datos y te llamamos. O pásate por WhatsApp.</p>
+      <BotonWhatsApp class="mt-6 w-full sm:w-auto" />
+      <dl class="mt-8 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+        <dt class="text-suave">Horario</dt><dd><Dato valor={negocio.horario} /></dd>
+        <dt class="text-suave">Teléfono</dt><dd><Dato valor={negocio.telefono} /></dd>
+        <dt class="text-suave">Email</dt><dd><Dato valor={negocio.email} /></dd>
+      </dl>
+    </div>
+
+    <form
+      name="contacto"
+      method="POST"
+      action="/gracias"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      class="tarjeta grid gap-5 p-5 md:p-8"
+    >
+      <input type="hidden" name="form-name" value="contacto" />
+      <p class="hidden"><label>No rellenes esto: <input name="bot-field" /></label></p>
+
+      <label class="campo">
+        <span>Tu nombre</span>
+        <input id="f-nombre" name="nombre" autocomplete="name" required />
+      </label>
+      <label class="campo">
+        <span>Nombre del negocio</span>
+        <input id="f-negocio" name="negocio" autocomplete="organization" required />
+      </label>
+      <label class="campo">
+        <span>Tipo de negocio</span>
+        <select id="f-tipo" name="tipo" required>
+          <option value="">Elige uno</option>
+          <option>Bar o restaurante</option>
+          <option>Peluquería o estética</option>
+          <option>Tienda</option>
+          <option>Otro</option>
+        </select>
+      </label>
+      <label class="campo">
+        <span>Teléfono</span>
+        <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required />
+      </label>
+
+      <fieldset class="grupo">
+        <legend>¿Qué prefieres?</legend>
+        <div class="opciones">
+          <label><input type="radio" id="f-llamada" name="preferencia" value="Llamada" checked /><span>Llamada</span></label>
+          <label><input type="radio" id="f-visita" name="preferencia" value="Visita" /><span>Visita</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="grupo">
+        <legend>¿Cuándo te va mejor?</legend>
+        <div class="opciones">
+          <label><input type="radio" id="f-manana" name="franja" value="Mañana" checked /><span>Mañana</span></label>
+          <label><input type="radio" id="f-tarde" name="franja" value="Tarde" /><span>Tarde</span></label>
+        </div>
+      </fieldset>
+
+      <label class="flex items-start gap-3 text-sm">
+        <input id="f-privacidad" type="checkbox" name="privacidad" value="Aceptada" required class="mt-1 size-5 flex-none accent-tinta" />
+        <span>He leído la <a href="/privacidad" class="underline">política de privacidad</a>.</span>
+      </label>
+
+      <button type="submit" class="btn btn-primario w-full">Enviar</button>
+      <p class="text-sm text-suave">Solo usamos tus datos para contactarte sobre esta petición.</p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .campo { display: flex; flex-direction: column; gap: 0.4rem; font-weight: 600; font-size: 0.95rem; }
+  .campo input, .campo select {
+    min-height: 3rem;
+    border: 1.5px solid var(--color-linea);
+    border-radius: 0.75rem;
+    padding: 0.6rem 0.9rem;
+    font: inherit;
+    font-weight: 500;
+    font-size: 1rem;
+    background: var(--color-papel);
+    color: var(--color-tinta);
+    width: 100%;
+  }
+  .grupo { border: 0; padding: 0; margin: 0; }
+  .grupo legend { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.4rem; }
+  .opciones { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .opciones label { cursor: pointer; }
+  .opciones input { position: absolute; opacity: 0; pointer-events: none; }
+  .opciones span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border: 1.5px solid var(--color-linea);
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .opciones input:checked + span { border-color: var(--color-tinta); background: var(--color-tinta); color: var(--color-papel); }
+  .opciones input:focus-visible + span { outline: 2px solid var(--color-tinta); outline-offset: 2px; }
+</style>

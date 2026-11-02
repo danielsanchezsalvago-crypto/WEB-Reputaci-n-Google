@@ -1,0 +1,41 @@
+---
+import Legal from '../layouts/Legal.astro';
+import Dato from '../components/Dato.astro';
+import { negocio } from '../data/negocio';
+
+const d = negocio.direccion;
+const dominio = Astro.site?.host ?? '';
+---
+<Legal titulo="Aviso legal" actualizado="noviembre de 2026">
+  <h2>Quién es el titular de esta web</h2>
+  <p>En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI), estos son los datos del titular:</p>
+  <dl>
+    <dt>Titular</dt><dd><Dato valor={negocio.titular} que="nombre y apellidos o razón social" /></dd>
+    <dt>Nombre comercial</dt><dd>{negocio.nombre}</dd>
+    <dt>NIF</dt><dd><Dato valor={negocio.nif} /></dd>
+    <dt>Domicilio</dt><dd><Dato valor={d.calle} que="calle y número" />, <Dato valor={d.cp} que="CP" /> {d.ciudad} ({d.provincia})</dd>
+    <dt>Email</dt><dd><Dato valor={negocio.email} /></dd>
+    <dt>Teléfono</dt><dd><Dato valor={negocio.telefono} /></dd>
+    <dt>Registro</dt><dd><Dato valor="" que="datos del Registro Mercantil, solo si es una sociedad" /></dd>
+  </dl>
+
+  <h2>Para qué sirve esta web</h2>
+  <p>Esta web informa sobre placas NFC para reseñas de Google y sobre servicios de gestión de reseñas y de la ficha de Google Maps, y permite pedir una llamada o una visita.</p>
+  <p>La web no vende ni cobra nada. Las condiciones de cada servicio se acuerdan aparte con cada cliente.</p>
+
+  <h2>Uso de la web</h2>
+  <p>Quien use esta web se compromete a hacerlo de forma lícita y a no enviar datos falsos ni de otras personas a través del formulario.</p>
+
+  <h2>Propiedad intelectual</h2>
+  <p>Los textos, el diseño y el código de esta web pertenecen al titular, salvo que se indique otra cosa. No se pueden copiar ni reutilizar sin permiso.</p>
+  <p>Google y Google Maps son marcas de Google LLC. {negocio.nombre} es un servicio independiente y no tiene relación con Google. WhatsApp es una marca de WhatsApp LLC.</p>
+
+  <h2>Responsabilidad</h2>
+  <p>Intentamos que la información de esta web sea correcta y esté al día. Si ves un error, escríbenos y lo corregimos.</p>
+  <p>Esta web tiene enlaces a servicios de terceros, como WhatsApp. No respondemos de su contenido ni de cómo funcionan.</p>
+
+  <h2>Ley aplicable</h2>
+  <p>Este aviso se rige por la ley española. <Dato valor="" que="juzgados competentes; con consumidores, los de su domicilio" /></p>
+
+  {dominio && <p class="text-sm text-suave">Dominio: {dominio}</p>}
+</Legal>

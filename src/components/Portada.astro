@@ -1,0 +1,25 @@
+---
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import Placa from './Placa.astro';
+---
+<section id="problema" class="seccion pt-8 md:pt-16">
+  <div class="contenedor grid gap-10 md:grid-cols-[1.25fr_1fr] md:items-center">
+    <div class="min-w-0">
+      <p class="etiqueta">Para bares, peluquerías y tiendas de Murcia</p>
+      <h1 class="mt-4 text-[2.35rem] font-semibold sm:text-6xl">Tus clientes contentos no dejan reseña. Vamos a cambiar eso.</h1>
+      <div class="mt-6 space-y-1 text-lg text-suave">
+        <p>Quien sale contento de tu local se va a casa y se olvida.</p>
+        <p>Quien tiene una queja, suele escribirla.</p>
+        <p>Por eso tu nota en Google no cuenta toda la historia.</p>
+      </div>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="#contacto" class="btn btn-primario">Pedir una visita</a>
+        <BotonWhatsApp />
+      </div>
+      <p class="mt-4 text-sm text-suave">Vamos a tu negocio en Murcia y te lo enseñamos en cinco minutos. Sin compromiso.</p>
+    </div>
+    <div class="flex justify-center [--ancho:12rem] md:[--ancho:17rem]">
+      <Placa class="-rotate-3" />
+    </div>
+  </div>
+</section>

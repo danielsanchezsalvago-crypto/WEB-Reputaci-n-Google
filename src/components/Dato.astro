@@ -1,0 +1,12 @@
+---
+// Muestra un dato del negocio, o la marca de pendiente si aún no está.
+import Pendiente from './Pendiente.astro';
+import { esPendiente } from '../data/negocio';
+
+interface Props {
+  valor: string;
+  que?: string;
+}
+const { valor, que } = Astro.props;
+---
+{esPendiente(valor) ? <Pendiente que={que} /> : <>{valor}</>}

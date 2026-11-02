@@ -1,0 +1,51 @@
+---
+// JSON-LD LocalBusiness. Solo incluye campos con datos reales: nada de valoraciones ni reseñas.
+import { negocio, seo, precios, esPendiente } from '../data/negocio';
+
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const d = negocio.direccion;
+
+const schema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${site}/#negocio`,
+  name: negocio.nombre,
+  description: seo.descripcion,
+  url: `${site}/`,
+  areaServed: { '@type': 'City', name: negocio.zona },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: d.ciudad,
+    addressRegion: d.provincia,
+    addressCountry: d.pais,
+    ...(esPendiente(d.calle) ? {} : { streetAddress: d.calle }),
+    ...(esPendiente(d.cp) ? {} : { postalCode: d.cp }),
+  },
+  ...(esPendiente(negocio.telefono) ? {} : { telephone: negocio.telefono }),
+  ...(esPendiente(negocio.email) ? {} : { email: negocio.email }),
+  knowsLanguage: 'es',
+  priceRange: `${precios.placa.importe} € - ${precios.pack.importe} €/mes`,
+  makesOffer: [
+    {
+      '@type': 'Offer',
+      name: 'Placa NFC para reseñas de Google',
+      price: precios.placa.importe,
+      priceCurrency: 'EUR',
+      areaServed: negocio.zona,
+    },
+    {
+      '@type': 'Offer',
+      name: 'Pack mensual: placa NFC, gestión de reseñas y ficha de Google Maps',
+      priceCurrency: 'EUR',
+      areaServed: negocio.zona,
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: precios.pack.importe,
+        priceCurrency: 'EUR',
+        unitCode: 'MON',
+      },
+    },
+  ],
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

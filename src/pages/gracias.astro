@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import BotonWhatsApp from '../components/BotonWhatsApp.astro';
+import Dato from '../components/Dato.astro';
+import { servicio } from '../data/negocio';
+---
+<Base titulo="Recibido" noindex>
+  <Cabecera />
+  <main class="contenedor seccion max-w-2xl">
+    <h1 class="text-4xl font-semibold">Recibido</h1>
+    <p class="mt-4 text-lg text-suave">Te llamamos en <Dato valor={servicio.plazoLlamada} que="plazo, p. ej. un día laborable" />. Si tienes prisa, escríbenos por WhatsApp.</p>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <BotonWhatsApp />
+      <a href="/" class="btn btn-secundario">Volver al inicio</a>
+    </div>
+  </main>
+  <Pie />
+</Base>

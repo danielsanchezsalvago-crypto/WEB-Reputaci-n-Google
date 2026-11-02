@@ -1,0 +1,32 @@
+---
+// Ilustración de la placa NFC en CSS/SVG (sin fotos).
+interface Props {
+  class?: string;
+}
+const { class: clase = '' } = Astro.props;
+---
+<div class:list={['placa', clase]} aria-hidden="true">
+  <div class="flex gap-1 text-estrella">
+    {Array.from({ length: 5 }).map(() => (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+    ))}
+  </div>
+  <svg class="self-center" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 0 8"/><path d="M10 5a10 10 0 0 1 0 14"/><path d="M14 2.5a13.5 13.5 0 0 1 0 19"/></svg>
+  <p class="font-display text-[1.45rem] leading-tight">¿Te ha gustado?<br />Acerca tu móvil aquí</p>
+</div>
+
+<style>
+  .placa {
+    width: min(var(--ancho, 17rem), 100%);
+    max-width: 100%;
+    aspect-ratio: 1;
+    background: var(--color-tinta);
+    color: var(--color-papel);
+    border-radius: 1.5rem;
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 24px 48px -24px rgb(27 35 51 / 0.55);
+  }
+</style>
