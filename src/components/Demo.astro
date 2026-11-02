@@ -1,7 +1,6 @@
 ---
 import Pendiente from './Pendiente.astro';
-import Dato from './Dato.astro';
-import { servicio, placa } from '../data/negocio';
+import { servicio, placa, esPendiente } from '../data/negocio';
 ---
 <section id="demo" class="seccion bg-superficie border-y border-linea">
   <div class="contenedor grid gap-10 md:grid-cols-2 md:items-center">
@@ -18,7 +17,7 @@ import { servicio, placa } from '../data/negocio';
 
       <p class="mt-6 text-sm text-suave">
         Funciona en iPhone y Android con NFC. Si un móvil no tiene NFC, sirve el código QR de la placa.
-        <Dato valor={placa.llevaQr} que="confirmar que la placa lleva QR" />
+        {esPendiente(placa.llevaQr) && <Pendiente que="confirmar que la placa lleva QR" />}
       </p>
       <a href="#contacto" class="btn btn-secundario mt-8">Quiero verlo en mi negocio</a>
     </div>

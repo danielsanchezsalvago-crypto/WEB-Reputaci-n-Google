@@ -1,6 +1,7 @@
 ---
 import Dato from './Dato.astro';
-import { precios, servicio, placa, negocio } from '../data/negocio';
+import Pendiente from './Pendiente.astro';
+import { precios, servicio, placa, negocio, esPendiente } from '../data/negocio';
 ---
 <section id="preguntas" class="seccion border-t border-linea">
   <div class="contenedor max-w-3xl">
@@ -12,7 +13,7 @@ import { precios, servicio, placa, negocio } from '../data/negocio';
       </details>
       <details class="group py-5">
         <summary>¿Y si un cliente no tiene NFC?</summary>
-        <p>Puede escanear el código QR de la placa. <Dato valor={placa.llevaQr} que="confirmar QR" /></p>
+        <p>Puede escanear el código QR de la placa. {esPendiente(placa.llevaQr) && <Pendiente que="confirmar QR" />}</p>
       </details>
       <details class="group py-5">
         <summary>¿Está permitido pedir reseñas?</summary>
@@ -36,7 +37,7 @@ import { precios, servicio, placa, negocio } from '../data/negocio';
       </details>
       <details class="group py-5">
         <summary>¿En qué zona trabajáis?</summary>
-        <p>En {negocio.zona}. <Dato valor={negocio.zonaDetalle} que="capital, pedanías o toda la región" /></p>
+        <p><Dato valor={negocio.zonaDetalle} que="capital, pedanías o toda la región" /></p>
       </details>
     </div>
   </div>

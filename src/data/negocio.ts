@@ -20,7 +20,7 @@ export const negocio = {
   horario: 'Todos los días, de 15:30 a 23:00',
   horarioSchema: 'Mo-Su 15:30-23:00', // el mismo horario en el formato de schema.org
   zona: 'Murcia',
-  zonaDetalle: PENDIENTE, // capital, pedanías o toda la región
+  zonaDetalle: 'En Murcia ciudad y sus pedanías.',
 };
 
 export const precios = {
@@ -32,25 +32,28 @@ export const precios = {
 
 export const servicio = {
   plazoRespuesta: 'menos de 48 horas',
-  optimizacionFicha: PENDIENTE, // lista concreta: categorías, horarios, fotos, publicaciones...
-  avisoNegativas: PENDIENTE,
+  optimizacionFicha: 'categorías, servicios, horarios, descripción, fotos y publicaciones periódicas.',
+  avisoNegativas: 'Las reseñas negativas te las enseñamos antes de responder.',
   plazoLlamada: 'menos de 24 horas',
   // Enlace al que apunta el QR de la demo. Vacío = se muestra como pendiente.
   demoUrl: '',
 };
 
 export const placa = {
-  medidas: PENDIENTE,
-  entrega: PENDIENTE,
-  llevaQr: PENDIENTE,
-  reprogramable: PENDIENTE,
+  // Formato habitual de los expositores de mostrador en PVC (Alibaba y otros). Confirmar con el proveedor al comprar.
+  medidas: 'Expositor de mostrador en PVC, tamaño A6 (148 × 105 mm).',
+  entrega: 'Te la llevamos y la colocamos en tu negocio.',
+  llevaQr: 'Sí',
+  reprogramable: 'Sí. Si cambias de ficha o de enlace, la reprogramamos.',
 };
 
 export const legal = {
   registroMercantil: 'No aplica (persona física)', // si un día es una sociedad, poner aquí los datos del registro
-  juzgados: PENDIENTE, // p. ej. 'Juzgados y tribunales de Murcia, salvo que la ley indique otros'
-  plazoBorrado: PENDIENTE, // p. ej. '12 meses'
-  transferenciasNetlify: PENDIENTE, // p. ej. 'el Marco de Privacidad de Datos UE-EE. UU.'
+  // Propuestas estándar: las debe validar quien revise los textos legales.
+  juzgados: 'los de Murcia, salvo que la ley indique otros (si eres consumidor, los de tu domicilio)',
+  plazoBorrado: '12 meses',
+  transferenciasNetlify:
+    'el Marco de Privacidad de Datos UE-EE. UU., en el que Netlify está certificada, y las cláusulas contractuales tipo de la Comisión Europea incluidas en su contrato de tratamiento de datos',
   // Cambiar a true solo cuando un profesional haya revisado aviso legal, privacidad y cookies.
   revisadoPorProfesional: false,
 };
