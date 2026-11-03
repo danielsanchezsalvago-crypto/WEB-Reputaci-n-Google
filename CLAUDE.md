@@ -16,11 +16,17 @@ Web para que bares, peluquerías y tiendas de Murcia pidan una llamada o visita.
 ## Stack
 Astro (salida estática) + Tailwind v4 (`@tailwindcss/vite`), `@astrojs/sitemap`. Despliegue en Netlify, formulario con Netlify Forms.
 
-## Efectos animados (src/components/Efectos.astro)
+## Estilo (rediseño 2026-11-03, skill `frontend-design` de Anthropic)
+- Amarillo «estrella» (`sol`, #f2c230) a sangre en portada y contacto; tinta azul noche; blanco y gris frío (`niebla`) en el resto. Se dejó el crema + serif porque es el aspecto genérico de las webs hechas con IA.
+- Una sola familia: Archivo variable con eje de anchura (`@fontsource-variable/archivo/wdth.css`). Titulares estrechos (`font-stretch` 65–75 %) y gruesos, como un rótulo; texto a anchura normal.
+- Sin etiquetas en MAYÚSCULAS sobre los títulos ni tarjetas idénticas.
+
+## Efectos animados
 - Titular por palabras: CSS puro, partido al compilar (Portada.astro). No necesita JS.
-- Estrellas tenues en la portada: canvas propio, solo se dibuja con la portada a la vista.
-- GSAP (placa que se inclina, parallax, apariciones al hacer scroll) y Lenis (scroll suave): se importan cuando el navegador está libre. Lenis y la placa, solo con ratón (`pointer: fine`).
-- Lighthouse con efectos (2026-11-03): rendimiento 99 móvil / 100 escritorio. SEO 66 solo por el `noindex` intencionado.
+- Escena de la portada (Portada.astro): el móvil se acerca a la placa, salen ondas NFC y se encienden las 5 estrellas. CSS puro; arranca al entrar en pantalla y se repite con «Verlo otra vez». Es el único momento animado grande: no añadir fade-ups en cada sección.
+- Efectos.astro: GSAP (escena que se inclina con el ratón, parallax, línea de «Cómo funciona» que se llena al hacer scroll) y Lenis (scroll suave). Se importan cuando el navegador está libre. Lenis y la inclinación, solo con ratón (`pointer: fine`).
+- La calculadora cuenta la cifra desde 0 al calcular.
+- Lighthouse con los efectos anteriores (2026-11-03): rendimiento 99 móvil / 100 escritorio. SEO 66 solo por el `noindex` intencionado. Sin medir tras el rediseño.
 - Su Windows tiene "reducir animaciones" activado y quiere ver los efectos: no condicionarlos a `prefers-reduced-motion`.
 
 ## Despliegue

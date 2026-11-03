@@ -1,18 +1,42 @@
 ---
 import { negocio } from '../data/negocio';
+
+// En la portada, la cabecera se funde con el amarillo y pasa a blanco al bajar.
+interface Props {
+  sol?: boolean;
+}
+const { sol = false } = Astro.props;
 ---
-<header class="sticky top-0 z-20 border-b border-linea bg-papel/90 backdrop-blur">
+<header id="cabecera" class:list={['sticky top-0 z-20 border-b transition-colors duration-300', sol ? 'sobre-sol' : 'bg-white/90 border-linea backdrop-blur']}>
   <div class="contenedor flex h-16 items-center justify-between gap-4">
-    <a href="/" class="flex min-w-0 items-center gap-2 font-display text-base font-semibold no-underline text-tinta min-[380px]:text-[1.05rem] sm:text-xl">
-      <svg class="hidden flex-none min-[360px]:block" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 0 8"/><path d="M10 5a10 10 0 0 1 0 14"/><path d="M14 2.5a13.5 13.5 0 0 1 0 19"/></svg>
+    <a href="/" class="marca flex min-w-0 items-center gap-2 text-lg font-extrabold no-underline text-tinta min-[380px]:text-xl sm:text-2xl">
+      <svg class="hidden flex-none min-[360px]:block" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 0 8"/><path d="M10 5a10 10 0 0 1 0 14"/><path d="M14 2.5a13.5 13.5 0 0 1 0 19"/></svg>
       {negocio.nombre}
     </a>
-    <nav aria-label="Secciones" class="hidden md:flex gap-6 text-sm text-suave">
-      <a href="/#como-funciona" class="hover:text-tinta">Cómo funciona</a>
-      <a href="/#precios" class="hover:text-tinta">Precios</a>
-      <a href="/#calculadora" class="hover:text-tinta">Calculadora</a>
-      <a href="/#preguntas" class="hover:text-tinta">Preguntas</a>
+    <nav aria-label="Secciones" class="hidden gap-7 text-[0.95rem] font-semibold md:flex">
+      <a href="/#como-funciona" class="enlace">Cómo funciona</a>
+      <a href="/#precios" class="enlace">Precios</a>
+      <a href="/#calculadora" class="enlace">Calculadora</a>
+      <a href="/#preguntas" class="enlace">Preguntas</a>
     </nav>
     <a href="/#contacto" class="btn btn-primario min-h-10 flex-none whitespace-nowrap px-4 py-2 text-sm">Pedir visita</a>
   </div>
 </header>
+
+<style>
+  .marca { font-stretch: 78%; letter-spacing: -0.01em; }
+  .sobre-sol { background: var(--color-sol); border-color: transparent; }
+  .sobre-sol.bajada { background: rgb(255 255 255 / 0.92); border-color: var(--color-linea); backdrop-filter: blur(8px); }
+  .enlace { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size 0.25s; padding-block: 0.2rem; }
+  .enlace:hover { background-size: 100% 2px; }
+</style>
+
+<script>
+  const cab = document.getElementById('cabecera');
+  const portada = document.getElementById('problema');
+  if (cab?.classList.contains('sobre-sol') && portada) {
+    new IntersectionObserver(([e]) => cab.classList.toggle('bajada', !e.isIntersecting), {
+      rootMargin: '-64px 0px 0px 0px',
+    }).observe(portada);
+  }
+</script>

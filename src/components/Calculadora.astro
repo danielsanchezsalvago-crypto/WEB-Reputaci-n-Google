@@ -1,51 +1,49 @@
 ---
 // Calcula en el navegador cuántas reseñas de 5 estrellas faltan. No envía nada.
 ---
-<section id="calculadora" class="seccion bg-superficie border-y border-linea">
-  <div class="contenedor max-w-3xl">
-    <h2 class="titulo-seccion">¿Cuántas reseñas te faltan?</h2>
-    <p class="mt-4 text-lg text-suave">Pon tu nota actual y la que quieres tener. Te decimos cuántas reseñas de 5 estrellas necesitas.</p>
-
-    <form id="calc" class="mt-8 grid gap-4 sm:grid-cols-3" novalidate>
-      <label class="campo">
-        <span>Tu nota ahora</span>
-        <input id="calc-nota" name="nota" inputmode="decimal" placeholder="4,1" autocomplete="off" />
-      </label>
-      <label class="campo">
-        <span>Reseñas que tienes</span>
-        <input id="calc-total" name="total" inputmode="numeric" placeholder="85" autocomplete="off" />
-      </label>
-      <label class="campo">
-        <span>Nota que quieres</span>
-        <input id="calc-objetivo" name="objetivo" inputmode="decimal" placeholder="4,5" autocomplete="off" />
-      </label>
-      <button type="submit" class="btn btn-primario sm:col-span-3 sm:justify-self-start">Calcular</button>
-    </form>
-
-    <div id="calc-resultado" class="mt-6 rounded-2xl bg-papel p-5" aria-live="polite" hidden>
-      <p id="calc-texto" class="text-lg"></p>
-      <a href="#contacto" id="calc-cta" class="btn btn-secundario mt-4" hidden>Te ayudamos a conseguirlas</a>
+<section id="calculadora" class="seccion bg-niebla">
+  <div class="contenedor grid gap-10 md:grid-cols-[1fr_1.1fr] md:gap-16">
+    <div class="min-w-0">
+      <h2 class="titulo-seccion">¿Cuántas reseñas te faltan?</h2>
+      <p class="entradilla mt-6">Pon tu nota actual y la que quieres tener. Te decimos cuántas reseñas de 5 estrellas necesitas.</p>
+      <p class="mt-6 max-w-[44ch] text-sm text-suave">Es un cálculo aproximado. Supone que todas las reseñas nuevas son de 5 estrellas. Google muestra la nota redondeada a un decimal.</p>
     </div>
 
-    <p class="mt-6 text-sm text-suave">Es un cálculo aproximado. Supone que todas las reseñas nuevas son de 5 estrellas. Google muestra la nota redondeada a un decimal.</p>
+    <div class="min-w-0">
+      <form id="calc" class="grid gap-4 rounded-2xl bg-white p-6 sm:grid-cols-3 md:p-8" novalidate>
+        <label class="campo">
+          <span>Tu nota ahora</span>
+          <input id="calc-nota" name="nota" inputmode="decimal" placeholder="4,1" autocomplete="off" />
+        </label>
+        <label class="campo">
+          <span>Reseñas que tienes</span>
+          <input id="calc-total" name="total" inputmode="numeric" placeholder="85" autocomplete="off" />
+        </label>
+        <label class="campo">
+          <span>Nota que quieres</span>
+          <input id="calc-objetivo" name="objetivo" inputmode="decimal" placeholder="4,5" autocomplete="off" />
+        </label>
+        <button type="submit" class="btn btn-primario sm:col-span-3">Calcular</button>
+
+        <div id="calc-resultado" class="border-t-2 border-niebla pt-6 sm:col-span-3" aria-live="polite" hidden>
+          <p id="calc-cifra" class="cifra" hidden></p>
+          <p id="calc-texto" class="text-lg"></p>
+          <a href="#contacto" id="calc-cta" class="btn btn-secundario mt-5" hidden>Te ayudamos a conseguirlas</a>
+        </div>
+      </form>
+    </div>
   </div>
 </section>
 
 <style>
-  .campo { display: flex; flex-direction: column; gap: 0.4rem; font-weight: 600; font-size: 0.95rem; }
-  .campo input {
-    min-height: 3rem;
-    border: 1.5px solid var(--color-linea);
-    border-radius: 0.75rem;
-    padding: 0.6rem 0.9rem;
-    font: inherit;
-    font-weight: 500;
-    font-size: 1.05rem;
-    background: var(--color-papel);
-    color: var(--color-tinta);
+  .cifra {
+    font-size: clamp(4.5rem, 14vw, 6.5rem);
+    font-weight: 800;
+    font-stretch: 65%;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
     font-variant-numeric: tabular-nums;
   }
-  .campo input:focus-visible { outline: 2px solid var(--color-tinta); outline-offset: 1px; }
 </style>
 
 <script>
@@ -60,8 +58,23 @@
     return Math.ceil((total * (objetivo - nota)) / (5 - objetivo) - 1e-9);
   }
 
+  // La cifra cuenta desde 0 hasta el resultado: responde a la acción y deja claro qué ha cambiado.
+  let animacion = 0;
+  function contar(el: HTMLElement, hasta: number) {
+    cancelAnimationFrame(animacion);
+    const inicio = performance.now();
+    const dura = Math.min(900, 300 + hasta * 6);
+    const paso = (t: number) => {
+      const p = Math.min(1, (t - inicio) / dura);
+      el.textContent = String(Math.round(hasta * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) animacion = requestAnimationFrame(paso);
+    };
+    animacion = requestAnimationFrame(paso);
+  }
+
   const form = document.getElementById('calc') as HTMLFormElement;
   const caja = document.getElementById('calc-resultado') as HTMLElement;
+  const cifra = document.getElementById('calc-cifra') as HTMLElement;
   const texto = document.getElementById('calc-texto') as HTMLElement;
   const cta = document.getElementById('calc-cta') as HTMLElement;
 
@@ -73,6 +86,7 @@
 
     caja.hidden = false;
     cta.hidden = true;
+    cifra.hidden = true;
     if ([nota, total, objetivo].some(Number.isNaN) || nota < 1 || nota > 5 || objetivo < 1 || objetivo > 5 || total < 1) {
       texto.textContent = 'Revisa los datos: las notas van de 1 a 5 y el número de reseñas tiene que ser al menos 1.';
       return;
@@ -83,7 +97,9 @@
     } else if (r === 'imposible') {
       texto.textContent = 'Con alguna reseña de menos de 5 estrellas, la nota no puede llegar a 5,0. Prueba con 4,9.';
     } else {
-      texto.innerHTML = `Necesitas <strong>${r} ${r === 1 ? 'reseña' : 'reseñas'} de 5 estrellas</strong> para llegar a ${fmt(objetivo)}.`;
+      cifra.hidden = false;
+      contar(cifra, r);
+      texto.textContent = `${r === 1 ? 'reseña' : 'reseñas'} de 5 estrellas para llegar a ${fmt(objetivo)}.`;
       cta.hidden = false;
     }
   });

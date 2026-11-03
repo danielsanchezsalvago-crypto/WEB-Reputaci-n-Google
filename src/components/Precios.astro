@@ -5,11 +5,12 @@ import { precios, servicio, placa } from '../data/negocio';
 <section id="precios" class="seccion">
   <div class="contenedor">
     <h2 class="titulo-seccion">Precios</h2>
-    <div class="mt-10 grid gap-5 md:grid-cols-2">
-      <article class="tarjeta flex flex-col gap-5 p-6 md:p-8">
-        <h3 class="text-2xl font-semibold">Placa NFC</h3>
-        <p class="font-display text-5xl font-semibold">{precios.placa.importe} €<span class="ml-2 font-sans text-base font-medium text-suave">{precios.placa.nota}</span></p>
-        <ul class="space-y-2">
+    <div class="mt-12 grid gap-5 md:grid-cols-[1fr_1.15fr] md:items-stretch">
+      <article class="flex flex-col gap-6 rounded-2xl border-2 border-tinta p-7 md:p-10">
+        <h3 class="text-3xl">Placa NFC</h3>
+        <p class="precio">{precios.placa.importe}<span class="moneda">€</span></p>
+        <p class="-mt-4 text-suave">{precios.placa.nota}</p>
+        <ul class="lista">
           <li>Una placa programada con el enlace a tu ficha.</li>
           <li><Dato valor={placa.medidas} que="medidas, material y colores" /></li>
           <li><Dato valor={placa.entrega} que="envío o entrega en mano" /></li>
@@ -17,18 +18,45 @@ import { precios, servicio, placa } from '../data/negocio';
         <a href="#contacto" class="btn btn-secundario mt-auto">Pedir la placa</a>
       </article>
 
-      <article class="tarjeta flex flex-col gap-5 border-tinta p-6 md:p-8">
-        <h3 class="text-2xl font-semibold">Pack mensual</h3>
-        <p class="font-display text-5xl font-semibold">{precios.pack.importe} €<span class="ml-2 font-sans text-base font-medium text-suave">{precios.pack.nota}</span></p>
-        <ul class="space-y-2">
+      <article class="flex flex-col gap-6 rounded-2xl bg-tinta p-7 text-white md:p-10">
+        <h3 class="text-3xl">Pack mensual</h3>
+        <p class="precio">{precios.pack.importe}<span class="moneda">€</span></p>
+        <p class="-mt-4 text-white/75">{precios.pack.nota}</p>
+        <ul class="lista lista-clara">
           <li>La placa NFC.</li>
           <li>Respondemos todas tus reseñas de Google. Plazo: <Dato valor={servicio.plazoRespuesta} />.</li>
           <li>Optimizamos tu ficha de Google Maps: <Dato valor={servicio.optimizacionFicha} que="lista concreta" /></li>
           <li><Dato valor={precios.permanencia} /></li>
         </ul>
-        <a href="#contacto" class="btn btn-primario mt-auto">Pedir una visita</a>
+        <a href="#contacto" class="btn mt-auto bg-sol text-tinta hover:bg-sol-suave">Pedir una visita</a>
       </article>
     </div>
     <p class="mt-6 text-sm text-suave">IVA <Dato valor={precios.ivaIncluido} que="incluido / no incluido" />.</p>
   </div>
 </section>
+
+<style>
+  .precio {
+    font-size: clamp(5rem, 16vw, 7.5rem);
+    font-weight: 800;
+    font-stretch: 65%;
+    line-height: 0.85;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .moneda { font-size: 0.45em; margin-left: 0.1em; vertical-align: 0.9em; }
+  .lista { display: grid; gap: 0.7rem; }
+  .lista li { position: relative; padding-left: 1.6rem; }
+  /* Viñeta en forma de estrella: lo que incluye cada opción. */
+  .lista li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.3em;
+    width: 1rem;
+    height: 1rem;
+    background: var(--color-estrella);
+    clip-path: polygon(50% 0, 62% 35%, 100% 38%, 70% 60%, 80% 100%, 50% 78%, 20% 100%, 30% 60%, 0 38%, 38% 35%);
+  }
+  .lista-clara li::before { background: var(--color-sol); }
+</style>

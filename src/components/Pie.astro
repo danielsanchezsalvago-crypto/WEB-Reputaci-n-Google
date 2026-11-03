@@ -1,13 +1,13 @@
 ---
 import { negocio } from '../data/negocio';
 ---
-<footer class="border-t border-linea pb-[calc(6rem+var(--insignia,0px))] md:pb-0">
-  <div class="contenedor flex flex-col gap-3 py-8 text-sm text-suave">
-    <nav aria-label="Legal" class="flex flex-wrap gap-x-5 gap-y-2">
-      <span class="font-semibold text-tinta">{negocio.nombre} · {negocio.zona}</span>
-      <a href="/aviso-legal" class="hover:text-tinta">Aviso legal</a>
-      <a href="/privacidad" class="hover:text-tinta">Privacidad</a>
-      <a href="/cookies" class="hover:text-tinta">Cookies</a>
+<footer class="bg-tinta pb-[calc(6rem+var(--insignia,0px))] text-white/75 md:pb-0">
+  <div class="contenedor flex flex-col gap-4 py-10 text-sm">
+    <nav aria-label="Legal" class="flex flex-wrap items-baseline gap-x-6 gap-y-2">
+      <span class="text-lg font-extrabold text-white [font-stretch:78%]">{negocio.nombre}, {negocio.zona}</span>
+      <a href="/aviso-legal" class="hover:text-white">Aviso legal</a>
+      <a href="/privacidad" class="hover:text-white">Privacidad</a>
+      <a href="/cookies" class="hover:text-white">Cookies</a>
     </nav>
     <p>Producto independiente. No tenemos relación con Google. Google y Google Maps son marcas de Google LLC.</p>
   </div>

@@ -3,39 +3,41 @@ import Dato from './Dato.astro';
 import Pendiente from './Pendiente.astro';
 import { precios, servicio, placa, negocio, esPendiente } from '../data/negocio';
 ---
-<section id="preguntas" class="seccion border-t border-linea">
-  <div class="contenedor max-w-3xl">
-    <h2 class="titulo-seccion">Preguntas frecuentes</h2>
-    <div class="mt-8 divide-y divide-linea border-y border-linea">
-      <details class="group py-5">
+<section id="preguntas" class="seccion">
+  <div class="contenedor grid gap-10 md:grid-cols-[1fr_1.6fr] md:gap-16">
+    <div class="min-w-0">
+      <h2 class="titulo-seccion md:sticky md:top-28">Preguntas frecuentes</h2>
+    </div>
+    <div class="min-w-0 border-t-2 border-tinta">
+      <details>
         <summary>¿Mis clientes tienen que instalar algo?</summary>
         <p>No. Los móviles actuales leen NFC sin apps. En iPhone, desde el XS. En Android, con el NFC activado.</p>
       </details>
-      <details class="group py-5">
+      <details>
         <summary>¿Y si un cliente no tiene NFC?</summary>
         <p>Puede escanear el código QR de la placa. {esPendiente(placa.llevaQr) && <Pendiente que="confirmar QR" />}</p>
       </details>
-      <details class="group py-5">
+      <details>
         <summary>¿Está permitido pedir reseñas?</summary>
         <p>Sí. Google permite pedirlas. Lo que no permite es dar algo a cambio ni pedirlas solo a los clientes contentos. La placa está a la vista de todos, así que cumple.</p>
       </details>
-      <details class="group py-5">
+      <details>
         <summary>¿Respondéis las reseñas en mi nombre?</summary>
         <p>Sí. Antes acordamos contigo el tono y qué decir en cada caso. <Dato valor={servicio.avisoNegativas} que="¿avisáis antes de responder una negativa?" /></p>
       </details>
-      <details class="group py-5">
+      <details>
         <summary>¿Me garantizáis subir la nota?</summary>
         <p>No. Nadie puede garantizarlo. Lo que sí hacemos es que más clientes contentos dejen su reseña y que ninguna se quede sin respuesta.</p>
       </details>
-      <details class="group py-5">
+      <details>
         <summary>¿Puedo cambiar el enlace de la placa?</summary>
         <p><Dato valor={placa.reprogramable} /></p>
       </details>
-      <details class="group py-5">
+      <details>
         <summary>¿Hay permanencia en el pack?</summary>
         <p><Dato valor={precios.permanencia} /></p>
       </details>
-      <details class="group py-5">
+      <details>
         <summary>¿En qué zona trabajáis?</summary>
         <p><Dato valor={negocio.zonaDetalle} que="capital, pedanías o toda la región" /></p>
       </details>
@@ -44,17 +46,37 @@ import { precios, servicio, placa, negocio, esPendiente } from '../data/negocio'
 </section>
 
 <style>
+  details { border-bottom: 1px solid var(--color-linea); }
   summary {
     cursor: pointer;
     list-style: none;
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: 1rem;
+    padding-block: 1.3rem;
     font-weight: 700;
-    font-size: 1.05rem;
+    font-size: 1.2rem;
+    font-stretch: 88%;
+    line-height: 1.25;
   }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; font-weight: 400; font-size: 1.4rem; line-height: 1; }
-  details[open] summary::after { content: "−"; }
-  details p { margin-top: 0.6rem; color: var(--color-suave); max-width: 62ch; }
+  /* El «+» gira a «×» al abrir: muestra qué ha cambiado. */
+  summary::after {
+    content: "+";
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--color-niebla);
+    font-weight: 500;
+    font-size: 1.5rem;
+    line-height: 1;
+    transition: transform 0.25s, background-color 0.25s;
+  }
+  summary:hover::after { background: var(--color-sol); }
+  details[open] summary::after { transform: rotate(45deg); background: var(--color-sol); }
+  details p { padding-bottom: 1.4rem; margin-top: -0.3rem; color: var(--color-suave); max-width: 60ch; }
 </style>

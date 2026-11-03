@@ -2,106 +2,23 @@
 import Pendiente from './Pendiente.astro';
 import { servicio, placa, esPendiente } from '../data/negocio';
 ---
-<section id="demo" class="seccion bg-superficie border-y border-linea">
-  <div class="contenedor grid gap-10 md:grid-cols-2 md:items-center">
+<section id="demo" class="seccion bg-tinta text-white">
+  <div class="contenedor grid gap-12 md:grid-cols-[1.2fr_1fr] md:items-end">
     <div class="min-w-0">
       <h2 class="titulo-seccion">Pruébalo con tu móvil</h2>
-      <p class="mt-4 text-lg text-suave">Así lo ve tu cliente. Acerca el móvil a la placa, se abre Google y elige las estrellas.</p>
-
-      <div class="mt-6 hidden items-center gap-4 md:flex">
-        <div class="flex size-28 flex-none items-center justify-center rounded-xl border border-dashed border-linea p-2 text-center text-xs">
-          {servicio.demoUrl ? <span>QR</span> : <Pendiente que="QR de la demo" />}
-        </div>
-        <p class="text-sm text-suave">Si estás en el ordenador, escanea este código con el móvil y verás lo mismo.</p>
-      </div>
-
-      <p class="mt-6 text-sm text-suave">
+      <p class="mt-6 max-w-[40ch] text-xl text-white/80">Así lo ve tu cliente. Acerca el móvil a la placa, se abre Google y elige las estrellas.</p>
+      <p class="mt-6 max-w-[48ch] text-white/70">
         Funciona en iPhone y Android con NFC. Si un móvil no tiene NFC, sirve el código QR de la placa.
         {esPendiente(placa.llevaQr) && <Pendiente que="confirmar que la placa lleva QR" />}
       </p>
-      <a href="#contacto" class="btn btn-secundario mt-8">Quiero verlo en mi negocio</a>
+      <a href="#contacto" class="btn mt-10 bg-sol text-tinta hover:bg-sol-suave">Quiero verlo en mi negocio</a>
     </div>
 
-    <div class="escena" aria-hidden="true">
-      <div class="placa-mini">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 0 8"/><path d="M10 5a10 10 0 0 1 0 14"/><path d="M14 2.5a13.5 13.5 0 0 1 0 19"/></svg>
+    <div class="hidden md:flex md:items-end md:gap-6">
+      <div class="flex size-44 flex-none items-center justify-center rounded-xl bg-white p-3 text-center text-sm text-tinta">
+        {servicio.demoUrl ? <span>QR</span> : <Pendiente que="QR de la demo" />}
       </div>
-      <div class="movil">
-        <div class="pantalla">
-          <p class="text-[0.7rem] font-semibold text-suave">Valora tu visita</p>
-          <div class="estrellas">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <svg style={`--i:${i}`} width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
-            ))}
-          </div>
-          <div class="h-1.5 w-4/5 rounded bg-linea"></div>
-          <div class="h-1.5 w-3/5 rounded bg-linea"></div>
-        </div>
-      </div>
+      <p class="max-w-[22ch] text-white/80">Si estás en el ordenador, escanea este código con el móvil y verás lo mismo.</p>
     </div>
   </div>
 </section>
-
-<style>
-  .escena {
-    position: relative;
-    height: 20rem;
-    max-width: 100%;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-  }
-  .placa-mini {
-    position: absolute;
-    bottom: 0.5rem;
-    width: 9rem;
-    height: 6rem;
-    background: var(--color-tinta);
-    color: var(--color-papel);
-    border-radius: 1rem;
-    display: grid;
-    place-items: center;
-  }
-  .movil {
-    position: absolute;
-    bottom: 5rem;
-    width: 8.5rem;
-    height: 14rem;
-    border: 6px solid var(--color-tinta);
-    border-radius: 1.4rem;
-    background: var(--color-papel);
-    animation: acercar 4s ease-in-out infinite;
-  }
-  .pantalla {
-    height: 100%;
-    padding: 1rem 0.75rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    opacity: 0;
-    animation: encender 4s ease-in-out infinite;
-  }
-  .estrellas {
-    display: flex;
-    gap: 0.15rem;
-    color: var(--color-linea);
-  }
-  .estrellas svg {
-    animation: estrella 4s ease-in-out infinite;
-    animation-delay: calc(var(--i) * 0.12s);
-  }
-  @keyframes acercar {
-    0%, 100% { transform: translateY(-1.5rem); }
-    35%, 80% { transform: translateY(1.25rem); }
-  }
-  @keyframes encender {
-    0%, 35% { opacity: 0; }
-    45%, 85% { opacity: 1; }
-    100% { opacity: 0; }
-  }
-  @keyframes estrella {
-    0%, 50% { color: var(--color-linea); }
-    60%, 85% { color: var(--color-estrella); }
-    100% { color: var(--color-linea); }
-  }
-</style>

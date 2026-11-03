@@ -6,31 +6,51 @@ import Placa from './Placa.astro';
 const titular = 'Tus clientes contentos no dejan reseña. Vamos a cambiar eso.';
 const palabras = titular.split(' ');
 ---
-<section id="problema" class="seccion relative overflow-hidden pt-8 md:pt-16">
-  <canvas id="cielo" class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
-  <div class="contenedor relative grid gap-10 md:grid-cols-[1.25fr_1fr] md:items-center">
+<section id="problema" class="relative overflow-hidden bg-sol pb-16 pt-8 md:pb-24 md:pt-10">
+  <div class="contenedor relative grid gap-12 md:grid-cols-[1.45fr_1fr] md:items-center md:gap-8">
     <div class="min-w-0">
-      <p class="etiqueta">Para bares, peluquerías y tiendas de Murcia</p>
-      <h1 id="titular" class="mt-4 text-[2.35rem] font-semibold sm:text-6xl" aria-label={titular}>
+      <p class="font-semibold">Para bares, peluquerías y tiendas de Murcia</p>
+      <h1 id="titular" class="mt-4 text-[3.4rem] sm:text-[4.6rem] lg:text-[5.6rem]" aria-label={titular}>
         {palabras.map((p, i) => (
           <>
             <span class="palabra" aria-hidden="true"><span style={`--i:${i}`}>{p}</span></span>{' '}
           </>
         ))}
       </h1>
-      <div class="mt-6 space-y-1 text-lg text-suave">
-        <p>Quien sale contento de tu local se va a casa y se olvida.</p>
-        <p>Quien tiene una queja, suele escribirla.</p>
-        <p>Por eso tu nota en Google no cuenta toda la historia.</p>
-      </div>
+      <p class="mt-6 max-w-[44ch] text-lg sm:text-xl">
+        Quien sale contento de tu local se va a casa y se olvida. Quien tiene una queja, suele escribirla.
+        Por eso tu nota en Google no cuenta toda la historia.
+      </p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
         <a href="#contacto" class="btn btn-primario">Pedir una visita</a>
         <BotonWhatsApp />
       </div>
-      <p class="mt-4 text-sm text-suave">Vamos a tu negocio en Murcia y te lo enseñamos en cinco minutos. Sin compromiso.</p>
+      <p class="mt-4 text-sm">Vamos a tu negocio en Murcia y te lo enseñamos en cinco minutos. Sin compromiso.</p>
     </div>
-    <div id="escenario-placa" class="flex justify-center [--ancho:12rem] [perspective:900px] md:[--ancho:17rem]">
-      <Placa class="-rotate-3" />
+
+    <div id="escenario-placa" class="relative flex flex-col items-center [perspective:1000px]">
+      <div class="escena" aria-hidden="true">
+        <Placa class="placa-escena" />
+        <span class="onda"></span>
+        <span class="onda onda-2"></span>
+        <div class="movil">
+          <div class="pantalla">
+            <span class="barra-sup"></span>
+            <p class="font-bold leading-tight">Valora tu visita</p>
+            <div class="estrellas">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <svg style={`--i:${i}`} viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+              ))}
+            </div>
+            <span class="linea w-full"></span>
+            <span class="linea w-3/4"></span>
+            <p class="gracias">Reseña publicada</p>
+          </div>
+        </div>
+      </div>
+      <button type="button" id="repetir" class="mt-4 rounded-md px-3 py-1.5 text-sm font-semibold underline decoration-2 underline-offset-4 hover:bg-sol-suave">
+        Verlo otra vez
+      </button>
     </div>
   </div>
 </section>
@@ -40,7 +60,7 @@ const palabras = titular.split(' ');
     display: inline-block;
     overflow: hidden;
     vertical-align: top;
-    padding-bottom: 0.08em;
+    padding-bottom: 0.06em;
   }
   .palabra > span {
     display: inline-block;
@@ -50,4 +70,127 @@ const palabras = titular.split(' ');
   @keyframes subir {
     from { transform: translateY(105%); }
   }
+
+  /* La escena: una placa sobre la barra y un móvil que se acerca. Se reproduce una vez al cargar y con «Verlo otra vez». */
+  .escena {
+    position: relative;
+    width: min(25rem, 100%);
+    aspect-ratio: 1 / 1.02;
+    transform-style: preserve-3d;
+  }
+  .escena :global(.placa-escena) {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    --ancho: 74%;
+  }
+  .movil {
+    position: absolute;
+    right: 2%;
+    top: 0;
+    width: 42%;
+    aspect-ratio: 9 / 18;
+    background: #fff;
+    border: 0.45rem solid var(--color-tinta);
+    border-radius: 1.6rem;
+    box-shadow: 0 30px 50px -25px rgb(23 32 51 / 0.6);
+    transform: rotate(-7deg);
+  }
+  .pantalla {
+    height: 100%;
+    padding: 1.4rem 0.8rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    font-stretch: 90%;
+  }
+  .barra-sup {
+    position: absolute;
+    top: 0.45rem;
+    left: 50%;
+    width: 30%;
+    height: 0.3rem;
+    margin-left: -15%;
+    border-radius: 9px;
+    background: var(--color-tinta);
+  }
+  .estrellas {
+    display: flex;
+    gap: 0.1rem;
+    color: var(--color-estrella);
+  }
+  .estrellas svg { width: 20%; height: auto; }
+  .linea {
+    display: block;
+    height: 0.35rem;
+    border-radius: 9px;
+    background: var(--color-niebla);
+  }
+  .gracias {
+    margin-top: auto;
+    padding: 0.35rem 0.5rem;
+    border-radius: 0.4rem;
+    background: var(--color-tinta);
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+  }
+  .onda {
+    position: absolute;
+    left: 37%;
+    top: 57%;
+    width: 9rem;
+    height: 9rem;
+    margin: -4.5rem 0 0 -4.5rem;
+    border: 3px solid var(--color-tinta);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .espera:not(.anima) .movil { opacity: 0; }
+  .anima .movil { animation: llegar 1s cubic-bezier(0.3, 1.3, 0.5, 1) 0.7s both; }
+  .anima .pantalla > * { animation: aparecer 0.35s ease-out 1.55s both; }
+  .anima .estrellas svg { animation: estrella 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) both; animation-delay: calc(1.9s + var(--i) * 0.13s); }
+  .anima .gracias { animation: aparecer 0.4s ease-out 2.75s both; }
+  .anima .onda { animation: onda 1s ease-out 1.45s; }
+  .anima .onda-2 { animation-delay: 1.7s; }
+
+  @keyframes llegar {
+    from { transform: translate(35%, -25%) rotate(16deg); opacity: 0; }
+  }
+  @keyframes aparecer {
+    from { opacity: 0; transform: translateY(0.4rem); }
+  }
+  @keyframes estrella {
+    from { color: var(--color-niebla); transform: scale(0.4); }
+    60% { transform: scale(1.25); }
+  }
+  @keyframes onda {
+    from { opacity: 0.6; transform: scale(0.3); }
+    to { opacity: 0; transform: scale(1.6); }
+  }
 </style>
+
+<script>
+  // Se reproduce al entrar en pantalla (en el móvil queda debajo del titular) y otra vez con «Verlo otra vez».
+  const escena = document.querySelector<HTMLElement>('#escenario-placa .escena');
+  const reproducir = () => {
+    if (!escena) return;
+    escena.classList.remove('anima');
+    void escena.offsetWidth;
+    escena.classList.add('anima');
+  };
+  if (escena) {
+    // Sin JS, el móvil se ve ya colocado; con JS espera fuera hasta que la escena entra en pantalla.
+    escena.classList.add('espera');
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      reproducir();
+      io.disconnect();
+    }, { threshold: 0.5 });
+    io.observe(escena);
+  }
+  document.getElementById('repetir')?.addEventListener('click', reproducir);
+</script>

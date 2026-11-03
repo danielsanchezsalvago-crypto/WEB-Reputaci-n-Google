@@ -1,5 +1,6 @@
 ---
-// Efectos de la web: estrellas en la portada, GSAP (placa que se inclina, apariciones, parallax) y Lenis (scroll suave).
+// Efectos de la web: GSAP (escena de la portada que se inclina, parallax, línea de los pasos) y Lenis (scroll suave).
+// La animación principal (móvil que se acerca a la placa) es CSS puro en Portada.astro.
 // Todo se carga después de que la página se vea, para no bajar la nota de Lighthouse.
 // No se condiciona a prefers-reduced-motion por decisión del usuario (ver CLAUDE.md).
 ---
@@ -7,61 +8,6 @@
   const enOrdenador = matchMedia('(pointer: fine)').matches;
   const cuandoLibre = (fn: () => void) =>
     'requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 1200);
-
-  // Estrellas: puntos de tinta muy tenues y algún destello dorado que titila. Solo se dibuja con la portada a la vista.
-  function cielo() {
-    const c = document.getElementById('cielo') as HTMLCanvasElement | null;
-    const ctx = c?.getContext('2d');
-    if (!c || !ctx) return;
-    type Estrella = { x: number; y: number; r: number; a: number; oro: boolean; v: number; f: number };
-    let estrellas: Estrella[] = [];
-    let ancho = 0;
-    let alto = 0;
-    let visible = true;
-    let ultimo = 0;
-
-    const sembrar = () => {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
-      ancho = c.clientWidth;
-      alto = c.clientHeight;
-      c.width = ancho * dpr;
-      c.height = alto * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round((ancho * alto) / 7000);
-      estrellas = Array.from({ length: n }, () => {
-        const oro = Math.random() < 0.18;
-        return {
-          x: Math.random() * ancho,
-          y: Math.random() * alto,
-          r: oro ? Math.random() * 0.8 + 1 : Math.random() * 0.7 + 0.5,
-          a: oro ? Math.random() * 0.35 + 0.35 : Math.random() * 0.12 + 0.08,
-          oro,
-          v: Math.random() * 0.0015 + 0.0005,
-          f: Math.random() * Math.PI * 2,
-        };
-      });
-    };
-
-    const dibujar = (t: number) => {
-      if (visible && t - ultimo > 33) {
-        ultimo = t;
-        ctx.clearRect(0, 0, ancho, alto);
-        for (const e of estrellas) {
-          const a = e.a * (0.55 + 0.45 * Math.sin(t * e.v + e.f));
-          ctx.beginPath();
-          ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
-          ctx.fillStyle = e.oro ? `rgba(224,169,42,${a.toFixed(3)})` : `rgba(27,35,51,${a.toFixed(3)})`;
-          ctx.fill();
-        }
-      }
-      requestAnimationFrame(dibujar);
-    };
-
-    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(c);
-    new ResizeObserver(sembrar).observe(c);
-    sembrar();
-    requestAnimationFrame(dibujar);
-  }
 
   async function animaciones() {
     const [{ gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')]);
@@ -81,50 +27,45 @@
           const destino = document.querySelector(url.hash);
           if (!destino) return;
           e.preventDefault();
-          lenis.scrollTo(destino as HTMLElement, { offset: -72 });
+          lenis.scrollTo(destino as HTMLElement, { offset: -64 });
           history.replaceState(null, '', url.hash);
         });
       });
 
-      // Placa que se inclina siguiendo el ratón.
+      // La escena de la portada (placa y móvil) se inclina siguiendo el ratón.
       const escenario = document.getElementById('escenario-placa');
-      const placa = escenario?.querySelector('.placa');
-      if (escenario && placa) {
-        gsap.from(placa, { y: 30, rotate: -10, duration: 1.1, ease: 'power3.out' });
-        const rx = gsap.quickTo(placa, 'rotationX', { duration: 0.5, ease: 'power3' });
-        const ry = gsap.quickTo(placa, 'rotationY', { duration: 0.5, ease: 'power3' });
+      const escena = escenario?.querySelector('.escena');
+      if (escenario && escena) {
+        const rx = gsap.quickTo(escena, 'rotationX', { duration: 0.6, ease: 'power3' });
+        const ry = gsap.quickTo(escena, 'rotationY', { duration: 0.6, ease: 'power3' });
         escenario.addEventListener('pointermove', (e) => {
           const r = escenario.getBoundingClientRect();
-          ry(((e.clientX - r.left) / r.width - 0.5) * 22);
-          rx(-((e.clientY - r.top) / r.height - 0.5) * 22);
+          ry(((e.clientX - r.left) / r.width - 0.5) * 18);
+          rx(-((e.clientY - r.top) / r.height - 0.5) * 18);
         });
         escenario.addEventListener('pointerleave', () => {
           rx(0);
           ry(0);
         });
         gsap.to(escenario, {
-          yPercent: 10,
+          yPercent: 12,
           ease: 'none',
           scrollTrigger: { trigger: '#problema', start: 'top top', end: 'bottom top', scrub: true },
         });
       }
     }
 
-    // Apariciones al hacer scroll. Solo lo que aún no se ve: lo que ya está en pantalla no se oculta nunca.
-    const selector = 'main section:not(#problema) h2, #como-funciona li, .tarjeta, #preguntas details';
-    gsap.utils.toArray<HTMLElement>(selector).forEach((el) => {
-      if (el.getBoundingClientRect().top < innerHeight) return;
-      gsap.from(el, {
-        y: 28,
-        opacity: 0,
-        duration: 0.7,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: el, start: 'top 92%', once: true },
-      });
-    });
+    // Cómo funciona: la línea se llena de amarillo a medida que se recorren los tres pasos.
+    const relleno = document.getElementById('pista-relleno');
+    if (relleno) {
+      gsap.fromTo(
+        relleno,
+        { scaleX: 0 },
+        { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '#como-funciona', start: 'top 75%', end: 'bottom 60%', scrub: 0.5 } },
+      );
+    }
   }
 
-  cielo();
   cuandoLibre(() => {
     animaciones();
   });

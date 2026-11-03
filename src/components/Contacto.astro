@@ -4,16 +4,16 @@ import BotonWhatsApp from './BotonWhatsApp.astro';
 import Dato from './Dato.astro';
 import { negocio } from '../data/negocio';
 ---
-<section id="contacto" class="seccion">
-  <div class="contenedor grid gap-10 md:grid-cols-[1fr_1.3fr]">
+<section id="contacto" class="seccion bg-sol">
+  <div class="contenedor grid gap-10 md:grid-cols-[1fr_1.3fr] md:gap-16">
     <div class="min-w-0">
-      <h2 class="titulo-seccion">Hablamos</h2>
-      <p class="mt-4 text-lg text-suave">Déjanos tus datos y te llamamos. O pásate por WhatsApp.</p>
-      <BotonWhatsApp class="mt-6 w-full sm:w-auto" />
-      <dl class="mt-8 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-        <dt class="text-suave">Horario</dt><dd><Dato valor={negocio.horario} /></dd>
-        <dt class="text-suave">Teléfono</dt><dd><Dato valor={negocio.telefono} /></dd>
-        <dt class="text-suave">Email</dt><dd><Dato valor={negocio.email} /></dd>
+      <h2 class="titulo-seccion text-[clamp(3.5rem,13vw,7rem)]">Hablamos</h2>
+      <p class="mt-6 max-w-[30ch] text-xl">Déjanos tus datos y te llamamos. O pásate por WhatsApp.</p>
+      <BotonWhatsApp class="mt-8 w-full sm:w-auto" />
+      <dl class="mt-10 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 border-t-2 border-tinta pt-6">
+        <dt class="font-semibold">Horario</dt><dd><Dato valor={negocio.horario} /></dd>
+        <dt class="font-semibold">Teléfono</dt><dd><Dato valor={negocio.telefono} /></dd>
+        <dt class="font-semibold">Email</dt><dd><Dato valor={negocio.email} /></dd>
       </dl>
     </div>
 
@@ -23,7 +23,7 @@ import { negocio } from '../data/negocio';
       action="/gracias"
       data-netlify="true"
       netlify-honeypot="bot-field"
-      class="tarjeta grid gap-5 p-5 md:p-8"
+      class="grid gap-5 rounded-2xl bg-white p-6 shadow-[0_0.5rem_0_var(--color-tinta)] md:p-10"
     >
       <input type="hidden" name="form-name" value="contacto" />
       <p class="hidden"><label>No rellenes esto: <input name="bot-field" /></label></p>
@@ -78,19 +78,6 @@ import { negocio } from '../data/negocio';
 </section>
 
 <style>
-  .campo { display: flex; flex-direction: column; gap: 0.4rem; font-weight: 600; font-size: 0.95rem; }
-  .campo input, .campo select {
-    min-height: 3rem;
-    border: 1.5px solid var(--color-linea);
-    border-radius: 0.75rem;
-    padding: 0.6rem 0.9rem;
-    font: inherit;
-    font-weight: 500;
-    font-size: 1rem;
-    background: var(--color-papel);
-    color: var(--color-tinta);
-    width: 100%;
-  }
   .grupo { border: 0; padding: 0; margin: 0; }
   .grupo legend { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.4rem; }
   .opciones { display: flex; gap: 0.6rem; flex-wrap: wrap; }
@@ -100,11 +87,13 @@ import { negocio } from '../data/negocio';
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
-    padding: 0.5rem 1.1rem;
-    border: 1.5px solid var(--color-linea);
-    border-radius: 999px;
-    font-weight: 600;
+    padding: 0.5rem 1.2rem;
+    border: 2px solid var(--color-linea);
+    border-radius: 0.6rem;
+    font-weight: 650;
+    transition: background-color 0.15s, border-color 0.15s;
   }
+  .opciones label:hover span { border-color: var(--color-tinta); }
   .opciones input:checked + span { border-color: var(--color-tinta); background: var(--color-tinta); color: var(--color-papel); }
   .opciones input:focus-visible + span { outline: 2px solid var(--color-tinta); outline-offset: 2px; }
 </style>

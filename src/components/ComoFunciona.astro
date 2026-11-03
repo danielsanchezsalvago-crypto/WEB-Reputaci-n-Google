@@ -5,19 +5,62 @@ const pasos = [
   { titulo: 'Nosotros respondemos.', texto: 'Con el pack, contestamos cada reseña en tu nombre y mantenemos tu ficha al día.' },
 ];
 ---
-<section id="como-funciona" class="seccion border-t border-linea">
+<section id="como-funciona" class="seccion">
   <div class="contenedor">
     <h2 class="titulo-seccion">Cómo funciona</h2>
-    <ol class="mt-10 grid gap-8 md:grid-cols-3 md:gap-6">
-      {pasos.map((p, i) => (
-        <li class="flex gap-4 md:flex-col md:gap-3">
-          <span class="flex size-10 flex-none items-center justify-center rounded-full bg-tinta font-display text-lg font-semibold text-papel">{i + 1}</span>
-          <div class="min-w-0">
-            <h3 class="text-xl font-semibold">{p.titulo}</h3>
-            <p class="mt-1 text-suave">{p.texto}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
+    <!-- La línea de arriba se llena de amarillo al recorrer los pasos (Efectos.astro). -->
+    <div class="relative mt-12 md:mt-16">
+      <div class="pista hidden md:block" aria-hidden="true"><span id="pista-relleno"></span></div>
+      <ol class="grid gap-10 md:grid-cols-3 md:gap-10">
+        {pasos.map((p, i) => (
+          <li class="paso grid grid-cols-[auto_1fr] gap-x-5 md:block">
+            <span class="numero" aria-hidden="true">{i + 1}</span>
+            <div class="min-w-0 md:mt-6">
+              <h3 class="text-2xl md:text-[1.75rem]">{p.titulo}</h3>
+              <p class="mt-2 max-w-[32ch] text-suave">{p.texto}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
   </div>
 </section>
+
+<style>
+  .pista {
+    position: absolute;
+    top: 2.25rem;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--color-niebla);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  #pista-relleno {
+    display: block;
+    height: 100%;
+    background: var(--color-sol);
+    transform-origin: left;
+    transform: scaleX(1);
+  }
+  .numero {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    background: var(--color-tinta);
+    color: #fff;
+    font-size: 2.4rem;
+    font-weight: 800;
+    font-stretch: 70%;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 767px) {
+    .numero { width: 3.25rem; height: 3.25rem; font-size: 1.75rem; }
+  }
+</style>
