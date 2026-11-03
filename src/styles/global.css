@@ -10,7 +10,7 @@
   --color-niebla: #eef0f3;
   --color-superficie: #ffffff;
   --color-tinta: #172033;
-  --color-suave: #4d5668;
+  --color-suave: #3d4659;
   --color-linea: #d9dde3;
   --color-estrella: #e8ad12;
   --color-oro: #7a5300;
@@ -51,6 +51,11 @@
     outline-offset: 3px;
   }
   .bg-tinta :focus-visible { outline-color: var(--color-sol); }
+  /* Lo que dibuja el navegador también lleva los colores de la marca. */
+  ::selection { background: var(--color-sol); color: var(--color-tinta); }
+  .bg-sol ::selection { background: var(--color-tinta); color: #fff; }
+  input, select, textarea { caret-color: var(--color-tinta); accent-color: var(--color-tinta); }
+  a { text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
   /* Lenis toma el control del scroll en ordenador. */
   html.lenis, html.lenis body { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }

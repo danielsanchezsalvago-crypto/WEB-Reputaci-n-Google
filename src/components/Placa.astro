@@ -1,43 +1,88 @@
 ---
-// Ilustración de la placa NFC en CSS/SVG (sin fotos).
+// Ilustración de la placa en CSS/SVG (sin fotos). Reproduce el producto real: expositor de mostrador A6
+// en vertical (105 × 148 mm), con chip NFC y QR de respaldo (src/data/negocio.ts).
 interface Props {
   class?: string;
 }
 const { class: clase = '' } = Astro.props;
+
+// Patrón decorativo con aspecto de QR (no se puede escanear: es solo dibujo).
+const celdas = '1110101011000110111010111001011101001011010110110100111001011100101011'.split('');
 ---
 <div class:list={['placa', clase]} aria-hidden="true">
-  <div class="flex gap-1.5 text-estrella">
-    {Array.from({ length: 5 }).map(() => (
-      <svg class="w-[13%] h-auto" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
-    ))}
+  <div class="cara">
+    <div class="estrellas">
+      {Array.from({ length: 5 }).map(() => (
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+      ))}
+    </div>
+    <p class="texto">¿Te ha gustado?<br />Acerca tu móvil aquí</p>
+    <svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 0 8"/><path d="M10 5a10 10 0 0 1 0 14"/><path d="M14 2.5a13.5 13.5 0 0 1 0 19"/></svg>
+    <div class="pie-placa">
+      <div class="qr">
+        {celdas.map((c) => <span class:list={[c === '1' && 'on']}></span>)}
+      </div>
+      <p>o escanea<br />el código</p>
+    </div>
   </div>
-  <svg class="w-[30%] h-auto self-start" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 0 8"/><path d="M10 5a10 10 0 0 1 0 14"/><path d="M14 2.5a13.5 13.5 0 0 1 0 19"/></svg>
-  <p class="texto">¿Te ha gustado?<br />Acerca tu móvil aquí</p>
+  <div class="peana"></div>
 </div>
 
 <style>
   .placa {
-    width: min(var(--ancho, 17rem), 100%);
-    max-width: 100%;
-    aspect-ratio: 1;
+    width: min(var(--ancho, 15rem), 100%);
+    container-type: inline-size;
+  }
+  .cara {
+    aspect-ratio: 105 / 148;
     background: var(--color-tinta);
     color: #fff;
-    border-radius: 1.4rem;
-    padding: 9%;
+    border-radius: 0.9rem;
+    padding: 10%;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    container-type: inline-size;
-    /* Canto y sombra de un objeto de metacrilato apoyado en la barra. */
+    gap: 6cqi;
+    /* Brillo del PVC en el borde superior y sombra sobre la barra. */
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.18),
-      0 0.4rem 0 #0b111d,
-      0 34px 50px -20px rgb(23 32 51 / 0.6);
+      inset 0 1px 0 rgb(255 255 255 / 0.2),
+      0 40px 50px -28px rgb(23 32 51 / 0.65);
   }
+  .estrellas { display: flex; gap: 2cqi; color: var(--color-estrella); }
+  .estrellas svg { width: 13cqi; height: auto; }
   .texto {
-    font-size: 9.5cqi;
+    font-size: 11.5cqi;
     font-weight: 800;
-    font-stretch: 75%;
-    line-height: 1;
+    font-stretch: 72%;
+    line-height: 0.98;
+  }
+  .nfc { width: 34cqi; height: auto; margin-block: auto; align-self: center; }
+  .pie-placa {
+    display: flex;
+    align-items: center;
+    gap: 5cqi;
+    font-size: 6cqi;
+    line-height: 1.1;
+    color: rgb(255 255 255 / 0.8);
+  }
+  .qr {
+    flex: none;
+    width: 24cqi;
+    aspect-ratio: 1;
+    padding: 2cqi;
+    background: #fff;
+    border-radius: 1.5cqi;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    gap: 0.4cqi;
+    overflow: hidden;
+  }
+  .qr span.on { background: var(--color-tinta); }
+  /* La peana del expositor, vista de frente. */
+  .peana {
+    height: 7cqi;
+    margin: -1px 8% 0;
+    background: #0b111d;
+    border-radius: 0 0 1rem 1rem;
   }
 </style>

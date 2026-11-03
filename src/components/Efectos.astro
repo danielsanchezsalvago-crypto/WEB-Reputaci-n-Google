@@ -56,13 +56,27 @@
     }
 
     // Cómo funciona: la línea se llena de amarillo a medida que se recorren los tres pasos.
+    // Cada número se enciende en amarillo cuando la línea llega a su paso (en el móvil, al pasar por él).
+    const pasos = gsap.utils.toArray<HTMLElement>('#como-funciona .paso');
     const relleno = document.getElementById('pista-relleno');
-    if (relleno) {
+    if (relleno && matchMedia('(min-width: 768px)').matches) {
       gsap.fromTo(
         relleno,
         { scaleX: 0 },
-        { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '#como-funciona', start: 'top 75%', end: 'bottom 60%', scrub: 0.5 } },
+        {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#como-funciona',
+            start: 'top 75%',
+            end: 'bottom 60%',
+            scrub: 0.5,
+            onUpdate: (st) => pasos.forEach((p, i) => p.classList.toggle('activo', st.progress >= i / (pasos.length - 1) - 0.02)),
+          },
+        },
       );
+    } else {
+      pasos.forEach((paso) => ScrollTrigger.create({ trigger: paso, start: 'top 70%', end: 'max', toggleClass: 'activo' }));
     }
   }
 

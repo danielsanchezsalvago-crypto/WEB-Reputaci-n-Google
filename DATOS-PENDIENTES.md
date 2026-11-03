@@ -42,6 +42,11 @@ La lista exacta y al día la da `npm run pendientes` (también aparece en cada c
 - [ ] ¿Lleva QR de respaldo?
 - [ ] ¿Se puede reprogramar?
 
+## Fotos de la placa (opcional, pero es lo que más ayuda a vender)
+- [ ] Fotos propias de la placa puesta en negocios reales (con permiso del dueño). Nada de stock ni fotos de otros vendedores.
+  Se dejan en `src/assets/placas/`. El nombre del archivo es el texto alternativo: `01-barra-de-un-bar.jpg`. La primera sale grande.
+  Con 3 a 7 fotos aparece sola la sección «Así queda en un negocio». Mejor en vertical, con luz natural y la placa enfocada.
+
 ## Web
 - [ ] Dominio (lo necesita el sitemap y el schema)
 - [ ] Email que recibe los avisos de Netlify Forms
