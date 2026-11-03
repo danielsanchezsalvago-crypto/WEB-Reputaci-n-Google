@@ -28,6 +28,7 @@ Astro (salida estática) + Tailwind v4 (`@tailwindcss/vite`), `@astrojs/sitemap`
 - Titular por palabras: CSS puro, partido al compilar (Portada.astro). No necesita JS.
 - Escena de la portada (Portada.astro): el móvil se acerca a la placa, salen ondas NFC y se encienden las 5 estrellas. CSS puro; arranca al entrar en pantalla y se repite con «Verlo otra vez». Es el único momento animado grande: no añadir fade-ups en cada sección.
 - Efectos.astro: GSAP (escena que se inclina con el ratón, parallax, línea de «Cómo funciona» que se llena al hacer scroll) y Lenis (scroll suave). Se importan cuando el navegador está libre. Lenis y la inclinación, solo con ratón (`pointer: fine`).
+- Demo (`/demo`, src/pages/demo.astro): simulación de la reseña (estrellas, comentario, «Publicar»); no envía nada. El QR de la sección «Pruébalo con tu móvil» se genera al compilar con `qrcode` (SVG en línea) a partir de `servicio.demoUrl` + `URL`. Fuera del sitemap y con `noindex`.
 - La calculadora cuenta la cifra desde 0 al calcular.
 - Lighthouse con los efectos anteriores (2026-11-03): rendimiento 99 móvil / 100 escritorio. SEO 66 solo por el `noindex` intencionado. Sin medir tras el rediseño.
 - Su Windows tiene "reducir animaciones" activado y quiere ver los efectos: no condicionarlos a `prefers-reduced-motion`.

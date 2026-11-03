@@ -37,8 +37,9 @@ export const servicio = {
   optimizacionFicha: 'categorías, servicios, horarios, descripción, fotos y publicaciones periódicas.',
   avisoNegativas: 'Las reseñas negativas te las enseñamos antes de responder.',
   plazoLlamada: 'menos de 24 horas',
-  // Enlace al que apunta el QR de la demo. Vacío = se muestra como pendiente.
-  demoUrl: '',
+  // Página a la que apunta el QR de la demo (src/pages/demo.astro). Ruta relativa: se completa con la URL
+  // de la web al compilar. También puede ser un enlace completo. Vacío = se muestra como pendiente.
+  demoUrl: '/demo',
 };
 
 export const placa = {
