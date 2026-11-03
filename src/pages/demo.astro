@@ -1,0 +1,105 @@
+---
+// Demo de lo que ve el cliente al acercar el móvil a la placa. Es una simulación: no envía nada a Google.
+// El QR de la sección «Pruébalo con tu móvil» apunta aquí (servicio.demoUrl).
+import Base from '../layouts/Base.astro';
+import BotonWhatsApp from '../components/BotonWhatsApp.astro';
+import { negocio } from '../data/negocio';
+
+const etiquetas = ['Muy mal', 'Mal', 'Normal', 'Bien', 'Excelente'];
+---
+<Base titulo="Demo de la placa" descripcion="Prueba lo que ve tu cliente al acercar el móvil a la placa NFC de reseñas." noindex>
+  <main class="flex min-h-dvh flex-col bg-niebla">
+    <p class="bg-tinta px-4 py-2 text-center text-sm text-white">
+      Demo de {negocio.nombre}. No se publica nada.
+    </p>
+
+    <div class="contenedor flex w-full max-w-md flex-1 flex-col py-8">
+      <!-- Paso 1: estrellas y comentario -->
+      <form id="demo-resena" class="rounded-2xl bg-white p-6" novalidate>
+        <p class="text-sm text-suave">Reseña para</p>
+        <h1 class="mt-1 text-4xl">Tu negocio</h1>
+        <p class="mt-1 text-suave">Murcia</p>
+
+        <fieldset class="mt-8">
+          <legend class="font-semibold">¿Qué tal ha ido?</legend>
+          <div class="estrellas mt-3 flex justify-between gap-1" role="radiogroup">
+            {etiquetas.map((texto, i) => (
+              <label class="estrella" title={texto}>
+                <input type="radio" name="estrellas" value={i + 1} class="sr-only" />
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>
+                <span class="sr-only">{i + 1} {i === 0 ? 'estrella' : 'estrellas'}: {texto}</span>
+              </label>
+            ))}
+          </div>
+          <p id="demo-etiqueta" class="mt-2 h-6 text-center font-semibold text-oro" aria-live="polite"></p>
+        </fieldset>
+
+        <label for="demo-texto" class="mt-6 block font-semibold">Cuenta tu experiencia <span class="font-normal text-suave">(opcional)</span></label>
+        <textarea id="demo-texto" rows="3" class="mt-2 w-full rounded-lg border-2 border-linea p-3 focus:border-tinta focus:outline-none" placeholder="Escribe aquí si quieres"></textarea>
+
+        <button id="demo-publicar" type="submit" class="btn btn-primario mt-6 w-full" disabled>Publicar</button>
+        <p class="mt-3 text-center text-sm text-suave">Elige las estrellas para seguir.</p>
+      </form>
+
+      <!-- Paso 2: final -->
+      <section id="demo-final" class="rounded-2xl bg-sol p-6" hidden aria-live="polite">
+        <h2 class="text-5xl">Ya está.</h2>
+        <p class="mt-4 text-lg">Eso es todo lo que hace tu cliente. Con la placa real, la reseña sale en tu ficha de Google.</p>
+        <p class="mt-3">Sin descargar nada y sin buscar tu negocio.</p>
+        <div class="mt-8 flex flex-col gap-3">
+          <a href="/#contacto" class="btn btn-primario">Quiero la placa en mi negocio</a>
+          <BotonWhatsApp />
+          <button id="demo-repetir" type="button" class="btn btn-secundario">Probar otra vez</button>
+        </div>
+      </section>
+
+      <a href="/" class="mt-8 self-center text-suave">Volver a {negocio.nombre}</a>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .estrella { cursor: pointer; flex: 1; display: flex; justify-content: center; }
+  .estrella svg {
+    width: min(3.25rem, 100%);
+    fill: var(--color-linea);
+    transition: fill 0.15s, transform 0.15s;
+  }
+  /* Se encienden la elegida y todas las anteriores. */
+  .estrellas:has(input:checked) .estrella svg { fill: var(--color-estrella); }
+  .estrellas .estrella:has(input:checked) ~ .estrella svg { fill: var(--color-linea); }
+  .estrella:has(input:checked) svg { transform: scale(1.12); }
+  .estrella:has(input:focus-visible) svg { outline: 2.5px solid var(--color-tinta); outline-offset: 3px; border-radius: 4px; }
+  #demo-publicar:disabled { opacity: 0.4; cursor: not-allowed; }
+  #demo-publicar:disabled + p { visibility: visible; }
+  #demo-publicar:not(:disabled) + p { visibility: hidden; }
+</style>
+
+<script define:vars={{ etiquetas }}>
+  const form = document.getElementById('demo-resena');
+  const final = document.getElementById('demo-final');
+  const boton = document.getElementById('demo-publicar');
+  const etiqueta = document.getElementById('demo-etiqueta');
+
+  form.addEventListener('change', (e) => {
+    if (e.target.name !== 'estrellas') return;
+    etiqueta.textContent = etiquetas[Number(e.target.value) - 1];
+    boton.disabled = false;
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (boton.disabled) return;
+    form.hidden = true;
+    final.hidden = false;
+    window.scrollTo({ top: 0 });
+  });
+
+  document.getElementById('demo-repetir').addEventListener('click', () => {
+    form.reset();
+    etiqueta.textContent = '';
+    boton.disabled = true;
+    final.hidden = true;
+    form.hidden = false;
+  });
+</script>
