@@ -1,24 +1,54 @@
 ---
+// Demo: el visitante ve en su propio móvil lo mismo que ve un cliente al acercar el móvil a la placa.
+// En el ordenador, escanea el QR; en el móvil, pulsa el botón. Los dos llevan a servicio.demoUrl.
+// El QR se genera al compilar (SVG dentro del HTML, sin JavaScript en el navegador).
+import QRCode from 'qrcode';
 import Pendiente from './Pendiente.astro';
-import { servicio, placa, esPendiente } from '../data/negocio';
+import { negocio, servicio, placa, esPendiente } from '../data/negocio';
+
+const qr = servicio.demoUrl
+  ? await QRCode.toString(servicio.demoUrl, {
+      type: 'svg',
+      margin: 0,
+      errorCorrectionLevel: 'M',
+      color: { dark: '#172033ff', light: '#ffffffff' },
+    })
+  : '';
 ---
 <section id="demo" class="seccion bg-tinta text-white">
   <div class="contenedor grid gap-12 md:grid-cols-[1.2fr_1fr] md:items-end">
     <div class="min-w-0">
       <h2 class="titulo-seccion">Pruébalo con tu móvil</h2>
-      <p class="mt-6 max-w-[40ch] text-xl text-white/80">Así lo ve tu cliente. Acerca el móvil a la placa, se abre Google y elige las estrellas.</p>
+      <p class="mt-6 max-w-[40ch] text-xl text-white/80">
+        Mira lo que ve tu cliente cuando acerca el móvil a la placa: se abre Google con la ventana para dejar estrellas. Sin buscar nada y sin instalar nada.
+      </p>
       <p class="mt-6 max-w-[48ch] text-white/70">
+        La demo abre la ficha de {negocio.nombre} en Google. No tienes que publicar nada: mira la pantalla y ciérrala.
+      </p>
+      <p class="mt-4 max-w-[48ch] text-white/70">
         Funciona en iPhone y Android con NFC. Si un móvil no tiene NFC, sirve el código QR de la placa.
         {esPendiente(placa.llevaQr) && <Pendiente que="confirmar que la placa lleva QR" />}
       </p>
-      <a href="#contacto" class="btn mt-10 bg-sol text-tinta hover:bg-sol-suave">Quiero verlo en mi negocio</a>
+
+      <div class="mt-10 flex flex-wrap gap-3">
+        {servicio.demoUrl ? (
+          <a href={servicio.demoUrl} target="_blank" rel="noopener" class="btn bg-sol text-tinta hover:bg-sol-suave md:hidden">Abrir la demo</a>
+        ) : (
+          <span class="md:hidden"><Pendiente que="enlace de la demo" /></span>
+        )}
+        <a href="#contacto" class="btn border border-white/30 text-white hover:bg-white/10 md:border-0 md:bg-sol md:text-tinta md:hover:bg-sol-suave">Quiero verlo en mi negocio</a>
+      </div>
     </div>
 
     <div class="hidden md:flex md:items-end md:gap-6">
-      <div class="flex size-44 flex-none items-center justify-center rounded-xl bg-white p-3 text-center text-sm text-tinta">
-        {servicio.demoUrl ? <span>QR</span> : <Pendiente que="QR de la demo" />}
+      <div class="qr flex size-44 flex-none items-center justify-center rounded-xl bg-white p-3 text-center text-sm text-tinta">
+        {qr ? <div class="size-full" role="img" aria-label="Código QR de la demo" set:html={qr} /> : <Pendiente que="QR de la demo" />}
       </div>
-      <p class="max-w-[22ch] text-white/80">Si estás en el ordenador, escanea este código con el móvil y verás lo mismo.</p>
+      <p class="max-w-[22ch] text-white/80">Si estás en el ordenador, escanea este código con la cámara del móvil y verás lo mismo.</p>
     </div>
   </div>
 </section>
+
+<style>
+  .qr :global(svg) { display: block; width: 100%; height: 100%; }
+</style>

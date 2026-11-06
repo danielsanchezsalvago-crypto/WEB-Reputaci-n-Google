@@ -37,8 +37,9 @@ export const servicio = {
   optimizacionFicha: 'categorías, servicios, horarios, descripción, fotos y publicaciones periódicas.',
   avisoNegativas: 'Las reseñas negativas te las enseñamos antes de responder.',
   plazoLlamada: 'menos de 24 horas',
-  // Enlace al que apunta el QR de la demo. Vacío = se muestra como pendiente.
-  demoUrl: '',
+  // Enlace al que apuntan el QR y el botón de la demo: el formulario de reseñas de la ficha de Google
+  // de ReseñasEnUnMomento (Perfil de Empresa → «Pedir reseñas» → copiar enlace). Vacío = se muestra como pendiente.
+  demoUrl: 'https://g.page/r/CTm__64ZY0EqEBM/review',
 };
 
 export const placa = {
