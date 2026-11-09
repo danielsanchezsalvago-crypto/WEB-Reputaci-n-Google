@@ -17,7 +17,7 @@ Web para que bares, peluquerías y tiendas de Murcia pidan una llamada o visita.
 Astro (salida estática) + Tailwind v4 (`@tailwindcss/vite`), `@astrojs/sitemap`. Despliegue en Netlify, formulario con Netlify Forms.
 
 ## Estilo (rediseño 2026-11-03, skill `frontend-design` de Anthropic)
-- Color de marca `sol` a sangre en portada, pack y contacto. En prueba desde 2026-11-09: coral #ff6a4d (antes amarillo «estrella» #f2c230; volver = revertir el commit «Prueba de color: coral»). Además: tinta azul noche; blanco y gris frío (`niebla`) en el resto. Se dejó el crema + serif porque es el aspecto genérico de las webs hechas con IA.
+- Color de marca `sol` a sangre en portada, pack y contacto. En prueba desde 2026-11-09: azul cielo #8fcbff, con grises azulados, `azul` (#1f6fc4) para detalles sobre blanco y las estrellas siempre en dorado (`estrella`). Antes: amarillo #f2c230 y, brevemente, coral #ff6a4d. Cada prueba de color es un commit aparte para poder revertirla. Además: tinta azul noche; blanco y gris frío (`niebla`) en el resto. Se dejó el crema + serif porque es el aspecto genérico de las webs hechas con IA.
 - Una sola familia: Archivo variable con eje de anchura (`@fontsource-variable/archivo/wdth.css`). Titulares estrechos (`font-stretch` 65–75 %) y gruesos, como un rótulo; texto a anchura normal.
 - Sin etiquetas encima de los títulos, sin tarjetas idénticas, sin sombras decorativas; el texto corrido va en tinta, no en gris.
 - La placa dibujada (Placa.astro) reproduce el producto real: expositor A6 en vertical con peana, NFC y QR. Si cambia el producto, cambiar el dibujo.

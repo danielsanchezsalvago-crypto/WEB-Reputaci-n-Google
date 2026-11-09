@@ -85,7 +85,7 @@ const estrella = 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7
     position: relative;
     height: 3.5rem;
     background: var(--color-tinta);
-    box-shadow: inset 0 0.5rem 0 #2a3650;
+    box-shadow: inset 0 0.5rem 0 var(--color-tinta-clara);
   }
   @media (min-width: 768px) { .barra { height: 4.5rem; } }
 
@@ -116,8 +116,8 @@ const estrella = 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7
     top: 64%;
     width: 13cqi;
     height: 13cqi;
-    color: #fff;
-    filter: drop-shadow(0 6px 10px rgb(23 32 51 / 0.25));
+    color: var(--color-estrella);
+    filter: drop-shadow(0 6px 10px rgb(19 33 58 / 0.25));
     translate: calc(-50% + var(--x)) calc(-50% + var(--y));
     rotate: var(--r);
     animation:

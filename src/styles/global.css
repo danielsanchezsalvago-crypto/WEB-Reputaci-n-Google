@@ -4,15 +4,18 @@
 /* Estética clara: blanco y gris frío, tinta azul noche y el amarillo de las estrellas de reseña como color de marca
    (en bloques a sangre: portada y contacto). El texto dorado sobre blanco va en oro oscuro por contraste. */
 @theme {
-  /* Color de marca. Prueba (2026-11-09): coral. El amarillo anterior era #f2c230 / #f7d566. */
-  --color-sol: #ff6a4d;
-  --color-sol-suave: #ff8c75;
+  /* Color de marca. Prueba (2026-11-09): azul cielo, con grises azulados a juego y las estrellas en dorado.
+     Antes: amarillo #f2c230 / #f7d566 (luego coral #ff6a4d). */
+  --color-sol: #8fcbff;
+  --color-sol-suave: #b5ddff;
   --color-papel: #ffffff;
-  --color-niebla: #eef0f3;
+  --color-niebla: #edf3fa;
   --color-superficie: #ffffff;
-  --color-tinta: #172033;
-  --color-suave: #3d4659;
-  --color-linea: #d9dde3;
+  --color-tinta: #13213a;
+  --color-suave: #3a4a66;
+  --color-linea: #d5dfeb;
+  --color-azul: #1f6fc4; /* azul fuerte para detalles sobre blanco */
+  --color-tinta-clara: #22345a;
   --color-estrella: #e8ad12;
   --color-oro: #7a5300;
   --color-oro-claro: #fbf0d0;
@@ -122,7 +125,7 @@
     background: var(--color-tinta);
     color: #fff;
   }
-  .btn-primario:hover { background: #2a3650; }
+  .btn-primario:hover { background: var(--color-tinta-clara); }
   .btn-secundario {
     background: transparent;
     color: var(--color-tinta);
