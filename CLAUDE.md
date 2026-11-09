@@ -26,8 +26,13 @@ Astro (salida estática) + Tailwind v4 (`@tailwindcss/vite`), `@astrojs/sitemap`
 
 ## Efectos animados
 - Titular por palabras: CSS puro, partido al compilar (Portada.astro). No necesita JS.
-- Escena de la portada (Portada.astro): el móvil se acerca a la placa, salen ondas NFC y se encienden las 5 estrellas. CSS puro; arranca al entrar en pantalla y se repite con «Verlo otra vez». Es el único momento animado grande: no añadir fade-ups en cada sección.
-- Efectos.astro: GSAP (escena que se inclina con el ratón, parallax, línea de «Cómo funciona» que se llena al hacer scroll) y Lenis (scroll suave). Se importan cuando el navegador está libre. Lenis y la inclinación, solo con ratón (`pointer: fine`).
+- Rediseño «smooth» (2026-11-09, skill `design-taste-frontend`):
+  - Portada: la placa sola, grande, sube, flota y emite ondas NFC (CSS; los bucles se paran tras 4 vueltas).
+  - Manifiesto.astro: frase grande en tinta. Las palabras se encienden con el scroll (GSAP scrub).
+  - ComoFunciona.astro: historia en 4 pasos. El escenario (placa + móvil) es `sticky` y cambia según el paso que cruza el centro (IntersectionObserver y transiciones CSS). Sin secuestrar el scroll.
+  - Las secciones son «hojas» (`.hoja` en global.css): esquinas redondeadas que se montan sobre la anterior.
+  - No añadir fade-ups en cada sección: los momentos grandes ya son estos dos.
+- Efectos.astro: GSAP (placa que se inclina con el ratón, parallax, frase del manifiesto) y Lenis (scroll suave). Se importan cuando el navegador está libre. Lenis y la inclinación, solo con ratón (`pointer: fine`).
 - La calculadora cuenta la cifra desde 0 al calcular.
 - Lighthouse con los efectos anteriores (2026-11-03): rendimiento 99 móvil / 100 escritorio. SEO 66 solo por el `noindex` intencionado. Sin medir tras el rediseño.
 - Su Windows tiene "reducir animaciones" activado y quiere ver los efectos: no condicionarlos a `prefers-reduced-motion`.

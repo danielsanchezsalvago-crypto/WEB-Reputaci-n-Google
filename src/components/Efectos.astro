@@ -1,6 +1,6 @@
 ---
-// Efectos de la web: GSAP (escena de la portada que se inclina, parallax, línea de los pasos) y Lenis (scroll suave).
-// La animación principal (móvil que se acerca a la placa) es CSS puro en Portada.astro.
+// Efectos de la web: GSAP (placa de la portada que se inclina, parallax, frase que se enciende al bajar) y Lenis (scroll suave).
+// La entrada de la portada y la historia de «Cómo funciona» son CSS (Portada.astro, ComoFunciona.astro).
 // Todo se carga después de que la página se vea, para no bajar la nota de Lighthouse.
 // No se condiciona a prefers-reduced-motion por decisión del usuario (ver CLAUDE.md).
 ---
@@ -32,7 +32,7 @@
         });
       });
 
-      // La escena de la portada (placa y móvil) se inclina siguiendo el ratón.
+      // La placa de la portada se inclina siguiendo el ratón.
       const escenario = document.getElementById('escenario-placa');
       const escena = escenario?.querySelector('.escena');
       if (escenario && escena) {
@@ -55,28 +55,19 @@
       }
     }
 
-    // Cómo funciona: la línea se llena de amarillo a medida que se recorren los tres pasos.
-    // Cada número se enciende en amarillo cuando la línea llega a su paso (en el móvil, al pasar por él).
-    const pasos = gsap.utils.toArray<HTMLElement>('#como-funciona .paso');
-    const relleno = document.getElementById('pista-relleno');
-    if (relleno && matchMedia('(min-width: 768px)').matches) {
+    // La frase grande: las palabras se encienden una a una mientras se lee al bajar.
+    const palabras = gsap.utils.toArray<HTMLElement>('#manifiesto .w');
+    if (palabras.length) {
       gsap.fromTo(
-        relleno,
-        { scaleX: 0 },
+        palabras,
+        { opacity: 0.16 },
         {
-          scaleX: 1,
+          opacity: 1,
           ease: 'none',
-          scrollTrigger: {
-            trigger: '#como-funciona',
-            start: 'top 75%',
-            end: 'bottom 60%',
-            scrub: 0.5,
-            onUpdate: (st) => pasos.forEach((p, i) => p.classList.toggle('activo', st.progress >= i / (pasos.length - 1) - 0.02)),
-          },
+          stagger: 0.1,
+          scrollTrigger: { trigger: '#manifiesto .frase', start: 'top 80%', end: 'bottom 45%', scrub: 0.6 },
         },
       );
-    } else {
-      pasos.forEach((paso) => ScrollTrigger.create({ trigger: paso, start: 'top 70%', end: 'max', toggleClass: 'activo' }));
     }
   }
 

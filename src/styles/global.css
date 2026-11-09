@@ -99,10 +99,24 @@
     font-stretch: 90%;
     text-decoration: none;
     border: 2px solid transparent;
-    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
-  .btn:active { transform: translateY(1px); }
+  @media (hover: hover) {
+    .btn:hover { transform: translateY(-2px); }
+  }
+  .btn:active { transform: scale(0.97); transition-duration: 0.1s; }
+  /* Cada sección entra como una hoja que se monta sobre la anterior, con las esquinas de arriba redondeadas. */
+  .hoja {
+    position: relative;
+    z-index: 1;
+    margin-top: -2rem;
+    border-radius: 2rem 2rem 0 0;
+  }
+  @media (min-width: 768px) {
+    .hoja { margin-top: -3rem; border-radius: 3rem 3rem 0 0; }
+  }
   .btn-primario {
     background: var(--color-tinta);
     color: #fff;

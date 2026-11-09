@@ -1,0 +1,29 @@
+---
+// El problema en una frase grande. Al bajar, las palabras se encienden una a una (Efectos.astro).
+// Sin JS se ven todas encendidas.
+const frase = 'Quien sale contento de tu local se olvida de escribir. Quien tiene una queja, no. La placa se lo recuerda al que sale contento, justo al pagar.';
+const claves = new Set(['contento', 'queja,', 'placa']);
+const palabras = frase.split(' ');
+---
+<section id="manifiesto" class="hoja bg-tinta text-white" aria-label="El problema">
+  <div class="contenedor py-24 md:py-40">
+    <p class="frase">
+      {palabras.map((p) => (
+        <><span class:list={['w', claves.has(p) && 'clave']}>{p}</span>{' '}</>
+      ))}
+    </p>
+  </div>
+</section>
+
+<style>
+  .frase {
+    max-width: 22ch;
+    font-size: clamp(2.1rem, 6.2vw, 5rem);
+    font-weight: 800;
+    font-stretch: 72%;
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .clave { color: var(--color-sol); }
+</style>

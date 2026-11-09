@@ -1,24 +1,75 @@
 ---
+// Cómo funciona, contado con el scroll: el escenario (placa + móvil) se queda fijo con `position: sticky`
+// y cambia de estado según el paso que pasa por el centro de la pantalla. No secuestra el scroll:
+// la página baja normal y las transiciones son CSS. Sin JS se ve el estado de las estrellas.
+import Placa from './Placa.astro';
+import { servicio } from '../data/negocio';
+
 const pasos = [
-  { titulo: 'Ponemos la placa.', texto: 'La dejamos en la barra, el mostrador o la caja. Lleva el enlace a tu ficha de Google.' },
-  { titulo: 'Tu cliente acerca el móvil.', texto: 'Se abre directamente la ventana para valorar tu negocio. No tiene que buscarte ni instalar nada.' },
-  { titulo: 'Nosotros respondemos.', texto: 'Con el pack, contestamos cada reseña en tu nombre y mantenemos tu ficha al día.' },
+  { titulo: 'Ponemos la placa en tu barra.', texto: 'O en el mostrador, o junto a la caja. Lleva grabado el enlace a tu ficha de Google.' },
+  { titulo: 'Tu cliente acerca el móvil.', texto: 'No instala nada y no tiene que buscarte. Si su móvil no tiene NFC, escanea el código QR.' },
+  { titulo: 'Se abre Google y elige sus estrellas.', texto: 'Directamente en la ventana para valorar tu negocio. Si quiere, escribe unas líneas.' },
+  { titulo: 'Nosotros respondemos.', texto: `Con el pack, contestamos cada reseña en tu nombre en ${servicio.plazoRespuesta} y cuidamos tu ficha.` },
 ];
+const estrella = 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z';
 ---
-<section id="como-funciona" class="seccion">
-  <div class="contenedor">
+<section id="como-funciona" class="hoja bg-papel">
+  <div class="contenedor pt-20 md:pt-32">
     <h2 class="titulo-seccion">Cómo funciona</h2>
-    <!-- La línea de arriba se llena de amarillo al recorrer los pasos (Efectos.astro). -->
-    <div class="relative mt-12 md:mt-16">
-      <div class="pista hidden md:block" aria-hidden="true"><span id="pista-relleno"></span></div>
-      <ol class="grid gap-10 md:grid-cols-3 md:gap-10">
-        {pasos.map((p, i) => (
-          <li class="paso grid grid-cols-[auto_1fr] gap-x-5 md:block">
-            <span class="numero" aria-hidden="true">{i + 1}</span>
-            <div class="min-w-0 md:mt-6">
-              <h3 class="text-2xl md:text-[1.75rem]">{p.titulo}</h3>
-              <p class="mt-2 max-w-[32ch] text-suave">{p.texto}</p>
+
+    <div class="historia mt-6 md:mt-0">
+      <div class="escenario" id="escenario-historia" data-paso="3" aria-hidden="true">
+        <div class="mesa">
+          <Placa class="placa-historia" />
+          <span class="onda"></span>
+          <span class="onda onda-2"></span>
+          <div class="movil">
+            <div class="pantalla">
+              <span class="isla"></span>
+              <div class="vista vista-reposo">
+                <span class="hora">20:41</span>
+              </div>
+              <div class="vista vista-resena">
+                <p class="t">Valora tu visita</p>
+                <div class="estrellas">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <svg style={`--i:${i}`} viewBox="0 0 24 24" fill="currentColor"><path d={estrella} /></svg>
+                  ))}
+                </div>
+                <span class="linea w-full"></span>
+                <span class="linea w-4/5"></span>
+                <span class="linea w-3/5"></span>
+                <span class="boton">Publicar</span>
+              </div>
+              <div class="vista vista-respuesta">
+                <div class="resena-mini">
+                  <div class="estrellas pequenas">
+                    {Array.from({ length: 5 }).map(() => <svg viewBox="0 0 24 24" fill="currentColor"><path d={estrella} /></svg>)}
+                  </div>
+                  <span class="linea w-full"></span>
+                  <span class="linea w-3/4"></span>
+                </div>
+                <div class="burbuja">
+                  <p class="t2">Respuesta del propietario</p>
+                  <span class="linea clara w-full"></span>
+                  <span class="linea clara w-4/5"></span>
+                </div>
+                <span class="hecho">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                  Respondida
+                </span>
+              </div>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <ol class="pasos">
+        {pasos.map((p, i) => (
+          <li class="paso" data-paso={i + 1}>
+            <span class="numero" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="mt-3 text-[2rem] md:text-[2.6rem]">{p.titulo}</h3>
+            <p class="mt-3 max-w-[34ch] text-lg">{p.texto}</p>
           </li>
         ))}
       </ol>
@@ -27,43 +78,219 @@ const pasos = [
 </section>
 
 <style>
-  .pista {
-    position: absolute;
-    top: 2.25rem;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: var(--color-niebla);
-    border-radius: 4px;
-    overflow: hidden;
+  /* Móvil: el escenario se queda arriba y los pasos pasan por debajo. Escritorio: dos columnas. */
+  /* `clip` (no `hidden`) recorta el móvil cuando entra por la derecha sin romper el sticky. */
+  #como-funciona { overflow-x: clip; }
+  .historia { position: relative; }
+  .escenario {
+    position: sticky;
+    top: 4rem;
+    z-index: 2;
+    height: 46svh;
+    display: grid;
+    place-items: center;
+    background: var(--color-papel);
+    /* Degradado abajo para que los pasos se pierdan bajo el escenario sin corte. */
+    -webkit-mask-image: linear-gradient(#000 88%, transparent);
+    mask-image: linear-gradient(#000 88%, transparent);
   }
-  #pista-relleno {
-    display: block;
-    height: 100%;
-    background: var(--color-sol);
-    transform-origin: left;
-    transform: scaleX(1);
+  .pasos { position: relative; z-index: 1; padding-bottom: 12svh; }
+  .paso {
+    min-height: 58svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 6svh;
+    transition: opacity 0.5s ease;
   }
+  .viva .paso:not(.activo) { opacity: 0.28; }
   .numero {
+    font-size: 1rem;
+    font-weight: 800;
+    font-stretch: 80%;
+    letter-spacing: 0.04em;
+    color: var(--color-oro);
+    font-variant-numeric: tabular-nums;
+  }
+  @media (min-width: 900px) {
+    .historia { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .escenario {
+      grid-column: 2;
+      grid-row: 1;
+      top: 0;
+      height: 100svh;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .pasos { grid-column: 1; grid-row: 1; padding-block: 20svh 30svh; }
+    .paso { min-height: 70svh; justify-content: center; padding-bottom: 0; }
+  }
+
+  /* --- El escenario --- */
+  .mesa {
     position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 4.5rem;
-    height: 4.5rem;
-    border-radius: 50%;
+    height: min(100%, 34rem);
+    aspect-ratio: 1 / 1.05;
+    max-width: 100%;
+  }
+  @media (min-width: 900px) { .mesa { height: min(72svh, 36rem); } }
+  .mesa :global(.placa-historia) {
+    position: absolute;
+    left: 2%;
+    bottom: 4%;
+    --ancho: 46%;
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .movil {
+    position: absolute;
+    z-index: 3;
+    right: 2%;
+    top: 2%;
+    width: 44%;
+    aspect-ratio: 9 / 18.5;
+    background: #fff;
+    border: 0.5rem solid var(--color-tinta);
+    border-radius: 2rem;
+    box-shadow: 0 40px 60px -30px rgb(23 32 51 / 0.55);
+    transform: translate(70%, -10%) rotate(18deg);
+    opacity: 0;
+    transition: transform 1s cubic-bezier(0.25, 1.1, 0.35, 1), opacity 0.5s ease;
+    container-type: inline-size;
+  }
+  .pantalla { position: relative; height: 100%; overflow: hidden; border-radius: 1.4rem; }
+  .isla {
+    position: absolute;
+    z-index: 2;
+    top: 4cqi;
+    left: 34%;
+    width: 32%;
+    height: 7cqi;
+    border-radius: 9px;
+    background: var(--color-tinta);
+  }
+  .vista {
+    position: absolute;
+    inset: 0;
+    padding: 18cqi 8cqi 8cqi;
+    display: flex;
+    flex-direction: column;
+    gap: 5cqi;
+    opacity: 0;
+    transform: translateY(6%);
+    transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .vista-reposo { background: linear-gradient(160deg, #2a3650, var(--color-tinta)); align-items: center; }
+  .hora { color: #fff; font-size: 17cqi; font-weight: 700; font-stretch: 80%; margin-top: 8cqi; }
+  .t { font-weight: 800; font-size: 9cqi; font-stretch: 85%; line-height: 1.1; }
+  .t2 { font-weight: 700; font-size: 6.5cqi; color: #fff; }
+  .estrellas { display: flex; gap: 1.5cqi; color: var(--color-linea); }
+  .estrellas svg { width: 16cqi; height: auto; }
+  .estrellas.pequenas { color: var(--color-estrella); }
+  .estrellas.pequenas svg { width: 9cqi; }
+  .linea { display: block; height: 3.2cqi; border-radius: 9px; background: var(--color-niebla); flex: none; }
+  .linea.clara { background: rgb(255 255 255 / 0.3); }
+  .boton {
+    margin-top: auto;
+    padding: 4cqi;
+    border-radius: 4cqi;
     background: var(--color-tinta);
     color: #fff;
-    font-size: 2.4rem;
-    font-weight: 800;
-    font-stretch: 70%;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-    transition: background-color 0.35s, color 0.35s, transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+    font-weight: 700;
+    font-size: 6.5cqi;
+    text-align: center;
   }
-  /* Cada número se enciende en amarillo cuando la línea llega a su paso (Efectos.astro). */
-  .paso.activo .numero { background: var(--color-sol); color: var(--color-tinta); transform: scale(1.08); }
-  @media (max-width: 767px) {
-    .numero { width: 3.25rem; height: 3.25rem; font-size: 1.75rem; }
+  .resena-mini { display: flex; flex-direction: column; gap: 3cqi; padding: 5cqi; border-radius: 5cqi; background: var(--color-niebla); }
+  .resena-mini .linea { background: #dfe3e9; }
+  .burbuja {
+    display: flex;
+    flex-direction: column;
+    gap: 3cqi;
+    margin-left: 8cqi;
+    padding: 5cqi;
+    border-radius: 5cqi 5cqi 1cqi 5cqi;
+    background: var(--color-tinta);
+    transform-origin: right bottom;
+  }
+  .hecho {
+    margin-top: auto;
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 2cqi;
+    padding: 3cqi 5cqi;
+    border-radius: 99px;
+    background: var(--color-oro-claro);
+    color: var(--color-oro);
+    font-weight: 700;
+    font-size: 6cqi;
+  }
+  .hecho svg { width: 7cqi; }
+  .onda {
+    position: absolute;
+    left: 25%;
+    top: 58%;
+    width: 50%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border: 3px solid var(--color-sol);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* --- Los estados --- */
+  /* 1: la placa sola en la barra. */
+  [data-paso='1'] :global(.placa-historia) { transform: scale(1.12) translateX(20%); }
+  /* 2: el móvil llega y salen las ondas. */
+  [data-paso='2'] .movil,
+  [data-paso='3'] .movil,
+  [data-paso='4'] .movil { opacity: 1; transform: rotate(-5deg); }
+  /* El móvil se inclina hacia la placa, como cuando se acerca de verdad. */
+  [data-paso='2'] .movil { transform: translate(-16%, 12%) rotate(-14deg); }
+  [data-paso='2'] .vista-reposo { opacity: 1; transform: none; }
+  [data-paso='2'] .onda { animation: onda 1.6s ease-out 0.5s 2; }
+  [data-paso='2'] .onda-2 { animation-delay: 0.85s; }
+  /* 3: se abre la ventana de reseña y se encienden las estrellas. */
+  [data-paso='3'] .vista-resena { opacity: 1; transform: none; }
+  [data-paso='3'] .vista-resena .estrellas svg {
+    color: var(--color-estrella);
+    transition: color 0.3s ease calc(0.35s + var(--i) * 0.12s), transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.35s + var(--i) * 0.12s);
+    transform: scale(1.08);
+  }
+  /* 4: la reseña ya está publicada y llega la respuesta. */
+  [data-paso='4'] .movil { transform: rotate(-3deg) translateY(-3%); }
+  [data-paso='4'] .vista-respuesta { opacity: 1; transform: none; }
+  [data-paso='4'] .burbuja { animation: brotar 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 0.35s both; }
+  [data-paso='4'] .hecho { animation: brotar 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) 0.8s both; }
+
+  @keyframes onda {
+    from { opacity: 0.9; transform: scale(0.25); }
+    to { opacity: 0; transform: scale(1.5); }
+  }
+  @keyframes brotar {
+    from { opacity: 0; transform: scale(0.7); }
   }
 </style>
+
+<script>
+  // El paso que cruza la línea central de la pantalla manda en el escenario.
+  const escenario = document.getElementById('escenario-historia');
+  const pasos = document.querySelectorAll<HTMLElement>('#como-funciona .paso');
+  if (escenario && pasos.length) {
+    escenario.dataset.paso = '1';
+    escenario.parentElement!.classList.add('viva');
+    const io = new IntersectionObserver(
+      (entradas) => {
+        for (const e of entradas) {
+          if (!e.isIntersecting) continue;
+          const el = e.target as HTMLElement;
+          pasos.forEach((p) => p.classList.toggle('activo', p === el));
+          escenario.dataset.paso = el.dataset.paso!;
+        }
+      },
+      { rootMargin: '-55% 0px -44% 0px' },
+    );
+    pasos.forEach((p) => io.observe(p));
+    pasos[0].classList.add('activo');
+  }
+</script>
