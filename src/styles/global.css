@@ -4,8 +4,9 @@
 /* Estética clara: blanco y gris frío, tinta azul noche y el amarillo de las estrellas de reseña como color de marca
    (en bloques a sangre: portada y contacto). El texto dorado sobre blanco va en oro oscuro por contraste. */
 @theme {
-  --color-sol: #f2c230;
-  --color-sol-suave: #f7d566;
+  /* Color de marca. Prueba (2026-11-09): coral. El amarillo anterior era #f2c230 / #f7d566. */
+  --color-sol: #ff6a4d;
+  --color-sol-suave: #ff8c75;
   --color-papel: #ffffff;
   --color-niebla: #eef0f3;
   --color-superficie: #ffffff;
