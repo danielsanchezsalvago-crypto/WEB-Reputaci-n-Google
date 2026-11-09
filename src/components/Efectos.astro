@@ -32,28 +32,69 @@
         });
       });
 
-      // La placa de la portada se inclina siguiendo el ratón.
-      const escenario = document.getElementById('escenario-placa');
-      const escena = escenario?.querySelector('.escena');
-      if (escenario && escena) {
-        const rx = gsap.quickTo(escena, 'rotationX', { duration: 0.6, ease: 'power3' });
-        const ry = gsap.quickTo(escena, 'rotationY', { duration: 0.6, ease: 'power3' });
-        escenario.addEventListener('pointermove', (e) => {
-          const r = escenario.getBoundingClientRect();
-          ry(((e.clientX - r.left) / r.width - 0.5) * 18);
-          rx(-((e.clientY - r.top) / r.height - 0.5) * 18);
+      // Portada: las estrellas siguen al ratón con retraso y la placa gira un poco sobre su peana.
+      const portada = document.getElementById('problema');
+      const capa = portada?.querySelector('.capa-estrellas');
+      const placa = portada?.querySelector('.placa-portada'); // no .placa-pie: su animación CSS pisaría el transform
+      if (portada && capa && placa) {
+        gsap.set(placa, { transformPerspective: 900 });
+        const cx = gsap.quickTo(capa, 'x', { duration: 1.1, ease: 'power3' });
+        const cy = gsap.quickTo(capa, 'y', { duration: 1.1, ease: 'power3' });
+        const ry = gsap.quickTo(placa, 'rotationY', { duration: 0.8, ease: 'power3' });
+        portada.addEventListener('pointermove', (e) => {
+          const r = portada.getBoundingClientRect();
+          const dx = (e.clientX - r.left) / r.width - 0.5;
+          const dy = (e.clientY - r.top) / r.height - 0.5;
+          cx(dx * 36);
+          cy(dy * 24);
+          ry(dx * 16);
         });
-        escenario.addEventListener('pointerleave', () => {
-          rx(0);
+        portada.addEventListener('pointerleave', () => {
+          cx(0);
+          cy(0);
           ry(0);
-        });
-        gsap.to(escenario, {
-          yPercent: 12,
-          ease: 'none',
-          scrollTrigger: { trigger: '#problema', start: 'top top', end: 'bottom top', scrub: true },
         });
       }
     }
+
+    // Títulos de sección: suben y se destapan de arriba abajo la primera vez que entran.
+    gsap.utils.toArray<HTMLElement>('main .titulo-seccion').forEach((t) => {
+      gsap.from(t, {
+        y: 50,
+        clipPath: 'inset(0 0 100% 0)',
+        duration: 1,
+        ease: 'power4.out',
+        clearProps: 'all',
+        scrollTrigger: { trigger: t, start: 'top 88%', once: true },
+      });
+    });
+
+    // Bloques con algo que aparece al verlos (viñetas de estrella, rótulo del pie): CSS hace la animación.
+    gsap.utils.toArray<HTMLElement>('[data-revelar]').forEach((el) => {
+      el.classList.add('oculto');
+      ScrollTrigger.create({ trigger: el, start: 'top 82%', once: true, onEnter: () => el.classList.remove('oculto') });
+    });
+
+    // Los precios cuentan desde 0 cuando se ven.
+    gsap.utils.toArray<HTMLElement>('[data-cifra]').forEach((el) => {
+      const fin = Number(el.dataset.cifra);
+      const o = { v: 0 };
+      el.textContent = '0';
+      gsap.to(o, {
+        v: fin,
+        duration: 1.2,
+        ease: 'power3.out',
+        onUpdate: () => (el.textContent = String(Math.round(o.v))),
+        scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+      });
+    });
+
+    // La estrella grande del pack gira mientras pasa la sección.
+    gsap.to('#precios .estrella-fondo', {
+      rotation: 72,
+      ease: 'none',
+      scrollTrigger: { trigger: '#precios', start: 'top bottom', end: 'bottom top', scrub: 1 },
+    });
 
     // La frase grande: las palabras se encienden una a una mientras se lee al bajar.
     const palabras = gsap.utils.toArray<HTMLElement>('#manifiesto .w');

@@ -1,12 +1,12 @@
 ---
 // El problema en una frase grande. Al bajar, las palabras se encienden una a una (Efectos.astro).
-// Sin JS se ven todas encendidas.
+// Sin JS se ven todas encendidas. Sigue sin corte la barra azul de la portada (no es una «hoja»).
 const frase = 'Quien sale contento de tu local se olvida de escribir. Quien tiene una queja, no. La placa se lo recuerda al que sale contento, justo al pagar.';
 const claves = new Set(['contento', 'queja,', 'placa']);
 const palabras = frase.split(' ');
 ---
-<section id="manifiesto" class="hoja bg-tinta text-white" aria-label="El problema">
-  <div class="contenedor py-24 md:py-40">
+<section id="manifiesto" class="bg-tinta text-white" aria-label="El problema">
+  <div class="contenedor pb-28 pt-12 md:pb-44 md:pt-24">
     <p class="frase">
       {palabras.map((p) => (
         <><span class:list={['w', claves.has(p) && 'clave']}>{p}</span>{' '}</>

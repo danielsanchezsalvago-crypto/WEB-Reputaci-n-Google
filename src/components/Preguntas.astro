@@ -79,4 +79,17 @@ import { precios, servicio, placa, negocio, esPendiente } from '../data/negocio'
   summary:hover::after { background: var(--color-sol); }
   details[open] summary::after { transform: rotate(45deg); background: var(--color-sol); }
   details p { padding-bottom: 1.4rem; margin-top: -0.3rem; color: var(--color-suave); max-width: 60ch; }
+  summary { transition: padding-left 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @media (hover: hover) {
+    summary:hover { padding-left: 0.5rem; }
+  }
+  /* La respuesta se despliega suave (Chrome y Edge recientes; en el resto se abre de golpe, como siempre). */
+  details { interpolate-size: allow-keywords; }
+  details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: block-size 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s ease, content-visibility 0.45s allow-discrete;
+  }
+  details[open]::details-content { block-size: auto; opacity: 1; }
 </style>

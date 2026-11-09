@@ -1,34 +1,38 @@
 ---
 import Dato from './Dato.astro';
 import { precios, servicio, placa } from '../data/negocio';
+const estrella = 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z';
 ---
 <section id="precios" class="seccion hoja bg-papel">
   <div class="contenedor">
     <h2 class="titulo-seccion">Precios</h2>
-    <div class="mt-12 grid gap-5 md:grid-cols-[1fr_1.15fr] md:items-stretch">
-      <article class="flex flex-col gap-6 rounded-2xl bg-niebla p-7 md:p-10">
+    <p class="entradilla mt-5">Dos opciones. La placa sola o la placa con nosotros detrás.</p>
+    <div class="mt-12 grid gap-5 md:grid-cols-[1fr_1.2fr] md:items-stretch">
+      <article class="tarjeta flex flex-col gap-6 rounded-[1.75rem] bg-niebla p-7 md:p-10" data-revelar>
         <h3 class="text-3xl">Placa NFC</h3>
-        <p class="precio">{precios.placa.importe}<span class="moneda">€</span></p>
+        <p class="precio"><span data-cifra={precios.placa.importe}>{precios.placa.importe}</span><span class="moneda">€</span></p>
         <p class="-mt-4 text-suave">{precios.placa.nota}</p>
         <ul class="lista">
-          <li>Una placa programada con el enlace a tu ficha.</li>
-          <li><Dato valor={placa.medidas} que="medidas, material y colores" /></li>
-          <li><Dato valor={placa.entrega} que="envío o entrega en mano" /></li>
+          <li style="--i:0">Una placa programada con el enlace a tu ficha.</li>
+          <li style="--i:1"><Dato valor={placa.medidas} que="medidas, material y colores" /></li>
+          <li style="--i:2"><Dato valor={placa.entrega} que="envío o entrega en mano" /></li>
         </ul>
         <a href="#contacto" class="btn btn-secundario mt-auto">Pedir la placa</a>
       </article>
 
-      <article class="flex flex-col gap-6 rounded-2xl bg-tinta p-7 text-white md:p-10">
-        <h3 class="text-3xl">Pack mensual</h3>
-        <p class="precio">{precios.pack.importe}<span class="moneda">€</span></p>
-        <p class="-mt-4 text-white/75">{precios.pack.nota}</p>
-        <ul class="lista lista-clara">
-          <li>La placa NFC.</li>
-          <li>Respondemos todas tus reseñas de Google. Plazo: <Dato valor={servicio.plazoRespuesta} />.</li>
-          <li>Optimizamos tu ficha de Google Maps: <Dato valor={servicio.optimizacionFicha} que="lista concreta" /></li>
-          <li><Dato valor={precios.permanencia} /></li>
+      <article class="tarjeta destacada relative flex flex-col gap-6 overflow-hidden rounded-[1.75rem] bg-sol p-7 md:p-10" data-revelar>
+        <!-- Estrella grande de fondo: gira al bajar (Efectos.astro). -->
+        <svg class="estrella-fondo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.6" aria-hidden="true"><path d={estrella} /></svg>
+        <h3 class="relative text-3xl">Pack mensual</h3>
+        <p class="precio relative"><span data-cifra={precios.pack.importe}>{precios.pack.importe}</span><span class="moneda">€</span></p>
+        <p class="relative -mt-4 font-semibold">{precios.pack.nota}</p>
+        <ul class="lista lista-pack relative">
+          <li style="--i:0">La placa NFC.</li>
+          <li style="--i:1">Respondemos todas tus reseñas de Google. Plazo: <Dato valor={servicio.plazoRespuesta} />.</li>
+          <li style="--i:2">Optimizamos tu ficha de Google Maps: <Dato valor={servicio.optimizacionFicha} que="lista concreta" /></li>
+          <li style="--i:3"><Dato valor={precios.permanencia} /></li>
         </ul>
-        <a href="#contacto" class="btn mt-auto bg-sol text-tinta hover:bg-sol-suave">Pedir una visita</a>
+        <a href="#contacto" class="btn btn-primario relative mt-auto">Pedir una visita</a>
       </article>
     </div>
     <p class="mt-6 text-sm text-suave">IVA <Dato valor={precios.ivaIncluido} que="incluido / no incluido" />.</p>
@@ -36,27 +40,42 @@ import { precios, servicio, placa } from '../data/negocio';
 </section>
 
 <style>
+  .tarjeta { transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @media (hover: hover) {
+    .tarjeta:hover { transform: translateY(-4px); }
+  }
   .precio {
-    font-size: clamp(5rem, 16vw, 7.5rem);
+    font-size: clamp(5.5rem, 17vw, 9rem);
     font-weight: 800;
-    font-stretch: 65%;
-    line-height: 0.85;
+    font-stretch: 62%;
+    line-height: 0.82;
     letter-spacing: -0.03em;
     font-variant-numeric: tabular-nums;
   }
-  .moneda { font-size: 0.45em; margin-left: 0.1em; vertical-align: 0.9em; }
-  .lista { display: grid; gap: 0.7rem; }
-  .lista li { position: relative; padding-left: 1.6rem; }
-  /* Viñeta en forma de estrella: lo que incluye cada opción. */
+  .moneda { font-size: 0.42em; margin-left: 0.1em; vertical-align: 1em; }
+  .estrella-fondo {
+    position: absolute;
+    right: -18%;
+    top: -14%;
+    width: 75%;
+    color: rgb(23 32 51 / 0.14);
+    pointer-events: none;
+  }
+  .lista { display: grid; gap: 0.75rem; }
+  .lista li { position: relative; padding-left: 1.7rem; }
+  /* Viñeta en forma de estrella. Al aparecer la tarjeta, saltan una tras otra. */
   .lista li::before {
     content: "";
     position: absolute;
     left: 0;
-    top: 0.3em;
-    width: 1rem;
-    height: 1rem;
+    top: 0.25em;
+    width: 1.1rem;
+    height: 1.1rem;
     background: var(--color-estrella);
     clip-path: polygon(50% 0, 62% 35%, 100% 38%, 70% 60%, 80% 100%, 50% 78%, 20% 100%, 30% 60%, 0 38%, 38% 35%);
+    transition: scale 0.5s cubic-bezier(0.3, 1.7, 0.5, 1), rotate 0.5s ease;
+    transition-delay: calc(0.25s + var(--i) * 0.12s);
   }
-  .lista-clara li::before { background: var(--color-sol); }
+  .lista-pack li::before { background: var(--color-tinta); }
+  .oculto .lista li::before { scale: 0; rotate: -90deg; }
 </style>

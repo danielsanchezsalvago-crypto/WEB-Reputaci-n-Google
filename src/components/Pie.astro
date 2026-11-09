@@ -4,7 +4,10 @@ import { negocio } from '../data/negocio';
 <footer class="hoja overflow-hidden bg-tinta pb-[calc(6rem+var(--insignia,0px))] text-white/80 md:pb-0">
   <div class="contenedor flex flex-col gap-8 pb-10 pt-14 md:pt-20">
     <!-- Cierre: el nombre a lo ancho, como el rótulo de la tienda. -->
-    <p class="rotulo text-white" aria-hidden="true">{negocio.nombre}</p>
+    <!-- Las letras suben una a una la primera vez que se ve (data-revelar, Efectos.astro). -->
+    <p class="rotulo text-white" aria-hidden="true" data-revelar>
+      {[...negocio.nombre].map((l, i) => <span style={`--i:${i}`}>{l}</span>)}
+    </p>
     <div class="flex flex-col gap-4 text-sm md:flex-row md:items-baseline md:justify-between">
       <nav aria-label="Legal" class="flex flex-wrap items-baseline gap-x-6 gap-y-2">
         <span class="font-semibold text-white">{negocio.nombre}, {negocio.zona}</span>
@@ -25,5 +28,15 @@ import { negocio } from '../data/negocio';
     line-height: 0.85;
     letter-spacing: -0.02em;
     white-space: nowrap;
+    overflow: hidden;
+    padding-bottom: 0.05em;
   }
+  .rotulo span {
+    display: inline-block;
+    transition: translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(var(--i) * 30ms);
+  }
+  .rotulo.oculto span { translate: 0 105%; }
+  /* Cada letra se ilumina en amarillo al pasar el ratón. */
+  .rotulo span:hover { color: var(--color-sol); transition: color 0.2s; }
 </style>

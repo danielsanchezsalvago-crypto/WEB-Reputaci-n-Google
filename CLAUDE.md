@@ -27,8 +27,12 @@ Astro (salida estática) + Tailwind v4 (`@tailwindcss/vite`), `@astrojs/sitemap`
 ## Efectos animados
 - Titular por palabras: CSS puro, partido al compilar (Portada.astro). No necesita JS.
 - Rediseño «smooth» (2026-11-09, skill `design-taste-frontend`):
-  - Portada: la placa sola, grande, sube, flota y emite ondas NFC (CSS; los bucles se paran tras 4 vueltas).
+  - Portada (2.ª versión): es la pared del local. Abajo, la barra azul (`.barra`) sigue sin corte en Manifiesto. La placa está apoyada en ella, salen ondas NFC y 5 estrellas blancas que quedan en arco. Con ratón, las estrellas siguen al cursor.
   - Manifiesto.astro: frase grande en tinta. Las palabras se encienden con el scroll (GSAP scrub).
+  - Precios: el pack va en amarillo con una estrella que gira al bajar, los precios cuentan desde 0 y las viñetas saltan.
+  - Calculadora en tinta, con un medidor de 5 estrellas que se llena con la nota.
+  - Títulos de sección: se destapan al entrar. Preguntas: se despliegan suaves (`::details-content`). Pie: las letras del rótulo suben.
+  - `[data-revelar]`: Efectos le pone `.oculto` y se lo quita al entrar en pantalla. El CSS de cada componente anima ese cambio.
   - ComoFunciona.astro: historia en 4 pasos. El escenario (placa + móvil) es `sticky` y cambia según el paso que cruza el centro (IntersectionObserver y transiciones CSS). Sin secuestrar el scroll.
   - Las secciones son «hojas» (`.hoja` en global.css): esquinas redondeadas que se montan sobre la anterior.
   - No añadir fade-ups en cada sección: los momentos grandes ya son estos dos.

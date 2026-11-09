@@ -5,10 +5,21 @@ import Placa from './Placa.astro';
 // El titular se parte en palabras al compilar: la animación de entrada es CSS puro, sin JS que esperar.
 const titular = 'Tus clientes contentos no dejan reseña. Vamos a cambiar eso.';
 const palabras = titular.split(' ');
+
+// Las cinco estrellas salen de la placa y se quedan en arco encima (posición final en cqi del escenario).
+const estrellas = [
+  { x: -46, y: -30, r: -18 },
+  { x: -26, y: -50, r: -8 },
+  { x: 0, y: -57, r: 0 },
+  { x: 26, y: -50, r: 8 },
+  { x: 46, y: -30, r: 18 },
+];
+const estrella = 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z';
 ---
+<!-- La portada es la pared del local: abajo está la barra (azul), que sigue en la sección siguiente. -->
 <section id="problema" class="portada relative overflow-hidden bg-sol">
-  <div class="contenedor relative grid gap-10 pb-20 pt-8 md:grid-cols-[1.35fr_1fr] md:items-center md:gap-8 md:pb-28 md:pt-6">
-    <div class="min-w-0">
+  <div class="contenedor relative grid flex-1 gap-6 pt-8 md:grid-cols-[1.3fr_1fr] md:gap-8 md:pt-6">
+    <div class="min-w-0 self-center pb-4 md:pb-16">
       <h1 id="titular" class="text-[3.4rem] sm:text-[4.6rem] lg:text-[min(6rem,10.5svh)]" aria-label={titular}>
         {palabras.map((p, i) => (
           <>
@@ -27,24 +38,28 @@ const palabras = titular.split(' ');
       <p class="entra mt-4 text-sm" style="--d: 0.7s">Vamos a tu negocio y te lo enseñamos en cinco minutos. Sin compromiso.</p>
     </div>
 
-    <!-- La placa, grande y sola: el producto tal cual. La escena con el móvil está en «Cómo funciona». -->
-    <div id="escenario-placa" class="relative flex justify-center [perspective:1100px]">
+    <div id="escenario-placa" class="flex items-end justify-center self-end">
       <div class="escena" aria-hidden="true">
-        <span class="halo"></span>
+        <div class="capa-estrellas">
+          {estrellas.map((e, i) => (
+            <svg class="estrella" style={`--x:${e.x}cqi;--y:${e.y}cqi;--r:${e.r}deg;--i:${i}`} viewBox="0 0 24 24" fill="currentColor"><path d={estrella} /></svg>
+          ))}
+        </div>
         <span class="onda"></span>
         <span class="onda onda-2"></span>
-        <div class="flota">
+        <div class="placa-pie">
           <Placa class="placa-portada" />
         </div>
-        <span class="sombra"></span>
       </div>
     </div>
   </div>
+  <div class="barra" aria-hidden="true"></div>
 </section>
 
 <style>
+  .portada { display: flex; flex-direction: column; }
   @media (min-width: 768px) {
-    .portada { min-height: calc(100svh - 4rem); display: grid; align-items: center; }
+    .portada { min-height: calc(100svh - 4rem); }
   }
   .palabra {
     display: inline-block;
@@ -65,65 +80,75 @@ const palabras = titular.split(' ');
     from { opacity: 0; transform: translateY(0.75rem); }
   }
 
-  /* La placa sube desde la barra, se asienta y flota un poco. Las ondas NFC salen del chip. */
+  /* La barra del local: el borde claro de arriba es el canto del mostrador. */
+  .barra {
+    position: relative;
+    height: 3.5rem;
+    background: var(--color-tinta);
+    box-shadow: inset 0 0.5rem 0 #2a3650;
+  }
+  @media (min-width: 768px) { .barra { height: 4.5rem; } }
+
+  /* El escenario: la placa apoyada en la barra y, encima, el hueco donde aterrizan las estrellas. */
   .escena {
     position: relative;
-    width: min(21rem, 66vw);
-    transform-style: preserve-3d;
-    padding-bottom: 1.5rem;
+    width: min(30rem, 86vw, 58svh);
+    padding-top: 36%;
+    container-type: inline-size;
   }
-  .escena :global(.placa-portada) { --ancho: 100%; }
-  .flota {
+  .placa-pie {
     position: relative;
     z-index: 1;
-    animation:
-      asomar 1.1s cubic-bezier(0.25, 1.25, 0.4, 1) 0.25s both,
-      flotar 5s ease-in-out 1.4s 4;
+    width: 54%;
+    margin-inline: auto;
+    transform-origin: 50% 100%;
+    animation: asomar 1s cubic-bezier(0.25, 1.3, 0.4, 1) 0.3s both;
   }
+  .escena :global(.placa-portada) { --ancho: 100%; }
   @keyframes asomar {
-    from { transform: translateY(18%) rotate(-5deg); opacity: 0; }
+    from { transform: translateY(40%) scaleY(0.9); opacity: 0; }
   }
-  @keyframes flotar {
-    50% { transform: translateY(-0.6rem); }
-  }
-  .sombra {
+  .capa-estrellas { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  /* Origen: el chip NFC de la placa. Cada estrella sale disparada a su sitio del arco y luego se mece. */
+  .estrella {
     position: absolute;
-    left: 14%;
-    right: 14%;
-    bottom: 0.4rem;
-    height: 1.4rem;
-    border-radius: 50%;
-    background: rgb(23 32 51 / 0.28);
-    filter: blur(10px);
-    animation: sombra 5s ease-in-out 1.4s 4;
+    left: 50%;
+    top: 64%;
+    width: 13cqi;
+    height: 13cqi;
+    color: #fff;
+    filter: drop-shadow(0 6px 10px rgb(122 83 0 / 0.35));
+    translate: calc(-50% + var(--x)) calc(-50% + var(--y));
+    rotate: var(--r);
+    animation:
+      estallar 0.9s cubic-bezier(0.25, 1.45, 0.45, 1) calc(1.55s + var(--i) * 0.09s) both,
+      mecer 3.2s ease-in-out calc(2.6s + var(--i) * 0.25s) 5;
   }
-  @keyframes sombra {
-    50% { transform: scaleX(0.88); opacity: 0.7; }
+  .estrella:nth-child(3) { width: 16cqi; height: 16cqi; }
+  @keyframes estallar {
+    from { translate: -50% -50%; scale: 0.15; rotate: 0deg; opacity: 0; }
+    20% { opacity: 1; }
   }
-  .halo {
-    position: absolute;
-    inset: 8% -18% 18%;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, rgb(255 255 255 / 0.55), transparent);
-    animation: aparecer 1.2s ease-out 0.4s both;
+  @keyframes mecer {
+    50% { transform: translateY(-0.45rem) scale(1.04); }
   }
   .onda {
     position: absolute;
     z-index: 2;
     left: 50%;
-    top: 52%;
-    width: 13rem;
-    height: 13rem;
-    margin: -6.5rem 0 0 -6.5rem;
+    top: 64%;
+    width: 60cqi;
+    height: 60cqi;
+    margin: -30cqi 0 0 -30cqi;
     border: 2.5px solid #fff;
     border-radius: 50%;
     opacity: 0;
     pointer-events: none;
-    animation: onda 2.6s ease-out 1.5s 4;
+    animation: onda 1.4s ease-out 1.25s 2;
   }
-  .onda-2 { animation-delay: 1.9s; }
+  .onda-2 { animation-delay: 1.5s; }
   @keyframes onda {
-    from { opacity: 0.9; transform: scale(0.2); }
-    70%, to { opacity: 0; transform: scale(1.25); }
+    from { opacity: 0.95; transform: scale(0.2); }
+    to { opacity: 0; transform: scale(1.3); }
   }
 </style>
