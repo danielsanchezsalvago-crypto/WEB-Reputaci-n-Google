@@ -47,7 +47,14 @@ La lista exacta y al día la da `npm run pendientes` (también aparece en cada c
   Se dejan en `src/assets/placas/`. El nombre del archivo es el texto alternativo: `01-barra-de-un-bar.jpg`. La primera sale grande.
   Con 3 a 7 fotos aparece sola la sección «Así queda en un negocio». Mejor en vertical, con luz natural y la placa enfocada.
 
+## Foto y vídeo (encargo del 2026-11-10)
+- [ ] Foto de Daniel para «Quién soy»: en `src/assets/quien-soy/` (jpg, png o webp; mejor vertical). Sin foto, la sección sale solo con texto.
+- [ ] Revisar la frase de «por qué lo hago» en `src/components/QuienSoy.astro` y cambiarla si no la dirías así.
+- [ ] Vídeo de la demo (unos 10 s, sin sonido, en vertical): `src/assets/demo/demo.mp4` y, si quieres póster, `demo.jpg`. Menos de 3 MB. La sección «Así funciona de verdad» aparece sola.
+
+## Decisión pendiente
+- [ ] Precios: la web dice placa 15 € y pack 49 €/mes; los documentos del negocio dicen 149 € de alta + 49 €/mes. Decidir y cambiarlo en `src/data/negocio.ts`.
+
 ## Web
 - [ ] Dominio (lo necesita el sitemap y el schema)
-- [ ] Email que recibe los avisos de Netlify Forms
 - [ ] Logo (si no hay, se usa el nombre en texto)

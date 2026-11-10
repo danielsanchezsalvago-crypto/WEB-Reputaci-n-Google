@@ -6,7 +6,7 @@ import { negocio, legal } from '../data/negocio';
 const d = negocio.direccion;
 ---
 <Legal titulo="Política de privacidad" actualizado="noviembre de 2026">
-  <p>Aquí explicamos qué datos recogemos en esta web, para qué y qué derechos tienes. Se aplica el Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).</p>
+  <p>Aquí explico qué datos recibo a través de esta web, para qué los uso y qué derechos tienes. Se aplica el Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).</p>
 
   <h2>Responsable</h2>
   <dl>
@@ -16,44 +16,44 @@ const d = negocio.direccion;
     <dt>Email</dt><dd><Dato valor={negocio.email} /></dd>
   </dl>
 
-  <h2>Qué datos recogemos</h2>
-  <p>Solo los que nos das en el formulario de contacto:</p>
+  <h2>Qué datos recibo</h2>
+  <p>El formulario de contacto no guarda nada en esta web. Al pulsar «Enviar por WhatsApp», se abre WhatsApp con un mensaje ya escrito con lo que has rellenado:</p>
   <ul>
     <li>Tu nombre.</li>
     <li>El nombre y el tipo de tu negocio.</li>
-    <li>Tu teléfono.</li>
     <li>Si prefieres llamada o visita, y a qué hora te va mejor.</li>
   </ul>
-  <p>No pedimos datos sensibles. Si nos escribes por WhatsApp o por email, también tendremos tu número o tu dirección y lo que nos cuentes.</p>
+  <p>Solo me llegan si tú envías ese mensaje. Al escribirme por WhatsApp o por email, también tendré tu número o tu dirección de correo y lo que me cuentes. No pido datos sensibles.</p>
 
-  <h2>Para qué los usamos</h2>
-  <p>Para contactarte sobre tu petición: llamarte, quedar para una visita y, si te interesa, preparar un presupuesto.</p>
-  <p>No los usamos para enviarte publicidad ni tomamos decisiones automáticas con ellos.</p>
+  <h2>Para qué los uso</h2>
+  <p>Para contestarte: llamarte, quedar para una visita y, si te interesa, preparar un presupuesto.</p>
+  <p>No los uso para enviarte publicidad ni tomo decisiones automáticas con ellos.</p>
 
   <h2>Base legal</h2>
-  <p>Tratamos tus datos porque tú nos pides que te contactemos antes de contratar un servicio (artículo 6.1.b del RGPD) y porque das tu consentimiento al marcar la casilla del formulario (artículo 6.1.a). Puedes retirar el consentimiento cuando quieras.</p>
+  <p>Trato tus datos porque tú me pides que te contacte antes de contratar un servicio (artículo 6.1.b del RGPD) y porque das tu consentimiento al enviarme el mensaje (artículo 6.1.a). Puedes retirar el consentimiento cuando quieras.</p>
 
-  <h2>Cuánto tiempo los guardamos</h2>
-  <p>Mientras dure tu petición. Si no llegamos a trabajar juntos, los borramos en <Dato valor={legal.plazoBorrado} que="plazo, p. ej. 12 meses" />. Si te haces cliente, los guardamos mientras dure el servicio y después el tiempo que exija la ley.</p>
+  <h2>Cuánto tiempo los guardo</h2>
+  <p>Mientras dure tu petición. Si no llegamos a trabajar juntos, los borro en <Dato valor={legal.plazoBorrado} que="plazo, p. ej. 12 meses" />. Si te haces cliente, los guardo mientras dure el servicio y después el tiempo que exija la ley.</p>
 
   <h2>Quién más los ve</h2>
-  <p>No cedemos tus datos a nadie, salvo obligación legal. Usamos estos proveedores, que los tratan solo por encargo nuestro:</p>
+  <p>No cedo tus datos a nadie, salvo obligación legal. Estos proveedores intervienen en la web o en el contacto:</p>
   <ul>
-    <li><strong>Netlify, Inc.</strong> (Estados Unidos): aloja la web y recibe los envíos del formulario. Las transferencias de datos fuera de la Unión Europea se amparan en <Dato valor={legal.transferenciasNetlify} que="verificar: Marco de Privacidad de Datos UE-EE. UU. o cláusulas contractuales tipo" />.</li>
-    <li>Si nos escribes por <strong>WhatsApp</strong>, tus mensajes pasan por los servidores de WhatsApp (Meta). Se aplica también su política de privacidad.</li>
+    <li><strong>Vercel Inc.</strong> (Estados Unidos): aloja la web. Las transferencias de datos fuera de la Unión Europea se amparan en <Dato valor={legal.transferenciasVercel} que="verificar la base de las transferencias a Vercel" />.</li>
+    <li><strong>Netlify, Inc.</strong> (Estados Unidos): aloja una copia de la web. Las transferencias se amparan en <Dato valor={legal.transferenciasNetlify} que="verificar: Marco de Privacidad de Datos UE-EE. UU. o cláusulas contractuales tipo" />.</li>
+    <li><strong>WhatsApp</strong> (Meta): por ahí llegan tus mensajes si me escribes. Se aplica también su política de privacidad.</li>
   </ul>
 
   <h2>Tus derechos</h2>
-  <p>Puedes pedirnos en cualquier momento:</p>
+  <p>Puedes pedirme en cualquier momento:</p>
   <ul>
-    <li>Ver qué datos tenemos tuyos.</li>
+    <li>Ver qué datos tengo tuyos.</li>
     <li>Corregirlos o borrarlos.</li>
-    <li>Que dejemos de usarlos o limitemos su uso.</li>
+    <li>Que deje de usarlos o limite su uso.</li>
     <li>Recibirlos en un formato que puedas llevar a otro sitio.</li>
   </ul>
-  <p>Escríbenos a <Dato valor={negocio.email} /> indicando qué quieres. Te contestamos en un mes como máximo.</p>
-  <p>Si crees que no hemos tratado bien tus datos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>).</p>
+  <p>Escríbeme a <Dato valor={negocio.email} /> indicando qué quieres. Te contesto en un mes como máximo.</p>
+  <p>Si crees que no he tratado bien tus datos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>).</p>
 
   <h2>Seguridad</h2>
-  <p>La web funciona con conexión cifrada (HTTPS). Solo accede a tus datos quien los necesita para atender tu petición.</p>
+  <p>La web funciona con conexión cifrada (HTTPS). Solo yo accedo a tus datos para atender tu petición.</p>
 </Legal>

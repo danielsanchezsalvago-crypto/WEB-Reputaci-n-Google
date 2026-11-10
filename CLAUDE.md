@@ -6,6 +6,8 @@ Web para que bares, peluquerías y tiendas de Murcia pidan una llamada o visita.
 
 ## Reglas
 - Objetivo único de cada página: pedir llamada o visita.
+- Los clientes llegan por visitas en persona (placa en mano, tarjeta con QR), no por Google: la web tiene que dar confianza y llevar a WhatsApp.
+- Textos en primera persona del singular: Daniel trabaja solo («pongo», «respondo»), nunca «nosotros / el equipo». Excepciones naturales: «Hablamos», «Vamos a cambiar eso».
 - No inventar testimonios, cifras ni datos. Si falta algo: `[PENDIENTE]`. Los datos del negocio viven solo en `src/data/negocio.ts`; la lista de lo que falta está en `DATOS-PENDIENTES.md`.
 - Castellano, frases cortas, sin lenguaje de anuncio.
 - SEO local: Murcia en títulos, schema LocalBusiness, sitemap.
@@ -14,7 +16,7 @@ Web para que bares, peluquerías y tiendas de Murcia pidan una llamada o visita.
 - Fuentes alojadas en el proyecto (Fontsource), sin servicios de terceros que pongan cookies.
 
 ## Stack
-Astro (salida estática) + Tailwind v4 (`@tailwindcss/vite`), `@astrojs/sitemap`. Despliegue en Netlify, formulario con Netlify Forms.
+Astro (salida estática) + Tailwind v4 (`@tailwindcss/vite`), `@astrojs/sitemap`. Despliegue en Vercel (y copia en Netlify). El formulario no usa servidor: abre WhatsApp con el mensaje escrito.
 
 ## Estilo (rediseño 2026-11-03, skill `frontend-design` de Anthropic)
 - Color de marca `sol` a sangre en portada, pack y contacto. En prueba desde 2026-11-09: azul cielo #8fcbff, con grises azulados, `azul` (#1f6fc4) para detalles sobre blanco y las estrellas siempre en dorado (`estrella`). Antes: amarillo #f2c230 y, brevemente, coral #ff6a4d. Cada prueba de color es un commit aparte para poder revertirla. Además: tinta azul noche; blanco y gris frío (`niebla`) en el resto. Se dejó el crema + serif porque es el aspecto genérico de las webs hechas con IA.
@@ -22,6 +24,10 @@ Astro (salida estática) + Tailwind v4 (`@tailwindcss/vite`), `@astrojs/sitemap`
 - Sin etiquetas encima de los títulos, sin tarjetas idénticas, sin sombras decorativas; el texto corrido va en tinta, no en gris.
 - La placa dibujada (Placa.astro) reproduce el producto real: expositor A6 en vertical con peana, NFC y QR. Si cambia el producto, cambiar el dibujo.
 - Fotos reales: Galeria.astro lee `src/assets/placas/` y la sección solo aparece si hay fotos. Solo fotos propias.
+- QuienSoy.astro: Daniel en primera persona. Foto de `src/assets/quien-soy/`; sin foto, solo texto.
+- VideoDemo.astro: vídeo de `src/assets/demo/*.mp4` (póster con el mismo nombre). Sin vídeo, no hay sección. Avisa en el build si pasa de 3 MB.
+- Placa: el texto es «¿Qué tal tu experiencia? Déjanos tu opinión en Google» (pregunta neutra; «¿Te ha gustado?» solo invitaba a los contentos y choca con las normas de Google).
+- Imagen para compartir: `public/og.png` (1200 × 630), generada desde `marca/og.html` con Chrome sin ventana. Si cambia la paleta o la frase, regenerarla.
 - Guías aplicadas (2026-11-03): `frontend-design` (Anthropic, instalada) y, leídas sin instalar, `copywriting` (coreyhaines31), `taste-skill` e `impeccable`.
 
 ## Efectos animados
@@ -42,12 +48,14 @@ Astro (salida estática) + Tailwind v4 (`@tailwindcss/vite`), `@astrojs/sitemap`
 - Su Windows tiene "reducir animaciones" activado y quiere ver los efectos: no condicionarlos a `prefers-reduced-motion`.
 
 ## Despliegue
-- Web: https://resenasenunmomento.netlify.app (Netlify, plan gratuito, proyecto público; antes resenatap-murcia, que ya da 404). Site ID: a753d588-e7e6-48ef-9ae6-c5e56b58924d.
-- Repo privado: github.com/danielsanchezsalvago-crypto/WEB-Reputaci-n-Google. Cada push a `main` publica solo.
+- **Vercel (activa, desde 2026-11-10):** https://resenasenunmomento.vercel.app. Proyecto `resenasenunmomento`, equipo `web-nfc`. Se publica sola con cada push a `main`.
+- **Netlify (pausada):** https://resenasenunmomento.netlify.app (antes resenatap-murcia, que ya da 404). Site ID: a753d588-e7e6-48ef-9ae6-c5e56b58924d. Créditos del plan gratuito agotados hasta el 2026-12-02 (cada publicación gasta 15): no relanzarla antes.
+- Dirección pública (astro.config.mjs): `URL` (Netlify), si no `https://` + `VERCEL_PROJECT_PRODUCTION_URL` (Vercel), si no la de Vercel. Fija canonical, og:url, og:image, sitemap y schema.
+- Formulario de contacto: sin servidor. Monta un mensaje (nombre, negocio, tipo, llamada o visita, franja) y abre `wa.me` al número de `negocio.whatsapp`. Franjas solo dentro del horario (15:30-23:00). Ya no hay Netlify Forms ni página `/gracias`.
+- Repo privado: github.com/danielsanchezsalvago-crypto/WEB-Reputaci-n-Google.
 - No hay Git en el PATH: usar el de GitHub Desktop (`%LOCALAPPDATA%\GitHubDesktop\app-*\resources\app\git\cmd\git.exe`). El push funciona desde aquí: el repo usa como credencial la sesión de GitHub CLI (`C:\Program Files\GitHub CLI\gh.exe`, configurado en .git/config). Si falla con «could not read Username», la sesión se ha cerrado: `gh auth status` lo confirma y el usuario vuelve a entrar con `gh auth login --web` en una pestaña de terminal (o pulsa «Push origin» en GitHub Desktop).
 - Netlify CLI instalada (`netlify.cmd`) con sesión iniciada y la carpeta enlazada al proyecto. Volver a publicar sin commit: `netlify api createSiteBuild --data '{"site_id":"…"}'`.
-- Netlify Forms activo y con aviso por email (probado el 2026-11-02).
-- Indexación automática: la web lleva `noindex` mientras `pendientes()` (src/data/pendientes.ts) no esté vacía, incluido `legal.revisadoPorProfesional`. `npm run pendientes` lista lo que falta; también sale en cada build. `INDEXAR=no` en Netlify fuerza el `noindex`. `URL` la define Netlify y fija sitemap, canónicas y schema.
+- Indexación automática: la web lleva `noindex` mientras `pendientes()` (src/data/pendientes.ts) no esté vacía, incluido `legal.revisadoPorProfesional`. `npm run pendientes` lista lo que falta; también sale en cada build. `INDEXAR=no` fuerza el `noindex`. No quitar el `noindex` hasta tener dominio propio y la revisión legal.
 - La insignia «Powered by Netlify» no se puede quitar gratis: la barra del móvil sube su altura mientras se ve (BarraMovil.astro).
 
 ## Comandos

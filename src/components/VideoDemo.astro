@@ -1,0 +1,49 @@
+---
+// Vídeo real de la demo (unos 10 s): se acerca el móvil a la placa y se abre la página de reseñas.
+// Lee el primer .mp4 de src/assets/demo/ y, si existe, una imagen con el mismo nombre como póster
+// (p. ej. demo.mp4 + demo.jpg). Si la carpeta no tiene vídeo, la sección no aparece (como Galeria.astro).
+// Al compilar avisa si el vídeo pasa de 3 MB: en el móvil tiene que cargar rápido.
+import { statSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+const LIMITE_MB = 3;
+const videos = import.meta.glob<string>('../assets/demo/*.mp4', { eager: true, query: '?url', import: 'default' });
+const posters = import.meta.glob<string>('../assets/demo/*.{jpg,jpeg,png,webp}', { eager: true, query: '?url', import: 'default' });
+
+const [rutaVideo, video] = Object.entries(videos).sort(([a], [b]) => a.localeCompare(b))[0] ?? [];
+let poster: string | undefined;
+if (rutaVideo) {
+  const base = rutaVideo.replace(/\.mp4$/, '');
+  poster = Object.entries(posters).find(([r]) => r.replace(/\.[^.]+$/, '') === base)?.[1] ?? Object.values(posters)[0];
+  const archivo = resolve(process.cwd(), 'src/assets/demo', rutaVideo.split('/').pop()!);
+  const mb = statSync(archivo).size / 1024 / 1024;
+  if (mb > LIMITE_MB) {
+    console.warn(`⚠ El vídeo de la demo pesa ${mb.toFixed(1)} MB (más de ${LIMITE_MB} MB). Comprímelo antes de publicar.`);
+  }
+}
+---
+{video && (
+  <section id="video" class="seccion hoja bg-papel">
+    <div class="contenedor grid gap-10 md:grid-cols-[1fr_1fr] md:items-center md:gap-16">
+      <div class="min-w-0">
+        <h2 class="titulo-seccion">Así funciona de verdad</h2>
+        <p class="entradilla mt-5">Una placa de verdad y un móvil normal. Acerca el móvil y en un segundo está la ventana para dejar la reseña.</p>
+      </div>
+      <figure class="marco">
+        <video src={video} poster={poster} autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: un móvil se acerca a la placa y se abre la página de reseñas de Google"></video>
+      </figure>
+    </div>
+  </section>
+)}
+
+<style>
+  .marco {
+    margin: 0 auto;
+    width: min(22rem, 100%);
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    background: var(--color-tinta);
+  }
+  .marco video { display: block; width: 100%; height: 100%; object-fit: cover; }
+</style>

@@ -35,7 +35,7 @@ export const precios = {
 export const servicio = {
   plazoRespuesta: 'menos de 48 horas',
   optimizacionFicha: 'categorías, servicios, horarios, descripción, fotos y publicaciones periódicas.',
-  avisoNegativas: 'Las reseñas negativas te las enseñamos antes de responder.',
+  avisoNegativas: 'Las reseñas negativas te las enseño antes de responder.',
   plazoLlamada: 'menos de 24 horas',
   // Enlace al que apuntan el QR y el botón de la demo: el formulario de reseñas de la ficha de Google
   // de ReseñasEnUnMomento (Perfil de Empresa → «Pedir reseñas» → copiar enlace). Vacío = se muestra como pendiente.
@@ -45,9 +45,9 @@ export const servicio = {
 export const placa = {
   // Formato habitual de los expositores de mostrador en PVC (Alibaba y otros). Confirmar con el proveedor al comprar.
   medidas: 'Expositor de mostrador en PVC, tamaño A6 (148 × 105 mm).',
-  entrega: 'Te la llevamos y la colocamos en tu negocio.',
+  entrega: 'Te la llevo y la coloco en tu negocio.',
   llevaQr: 'Sí',
-  reprogramable: 'Sí. Si cambias de ficha o de enlace, la reprogramamos.',
+  reprogramable: 'Sí. Si cambias de ficha o de enlace, la reprogramo.',
 };
 
 export const legal = {
@@ -57,6 +57,9 @@ export const legal = {
   plazoBorrado: '12 meses',
   transferenciasNetlify:
     'el Marco de Privacidad de Datos UE-EE. UU., en el que Netlify está certificada, y las cláusulas contractuales tipo de la Comisión Europea incluidas en su contrato de tratamiento de datos',
+  // Vercel dice estar certificada en el DPF y su contrato de tratamiento de datos incluye las cláusulas tipo (vercel.com/legal/dpa).
+  transferenciasVercel:
+    'las cláusulas contractuales tipo de la Comisión Europea incluidas en su contrato de tratamiento de datos y el Marco de Privacidad de Datos UE-EE. UU., en el que Vercel indica que está certificada',
   // Cambiar a true solo cuando un profesional haya revisado aviso legal, privacidad y cookies.
   revisadoPorProfesional: false,
 };
@@ -64,7 +67,7 @@ export const legal = {
 export const seo = {
   tituloBase: 'Placas NFC y reseñas de Google en Murcia',
   descripcion:
-    'Placa NFC para que tus clientes te dejen reseña en Google con un toque. Respondemos tus reseñas y cuidamos tu ficha de Google Maps. Bares, peluquerías y tiendas de Murcia.',
+    'Placa NFC para que tus clientes te dejen reseña en Google con un toque. Respondo tus reseñas y cuido tu ficha de Google Maps. Bares, peluquerías y tiendas de Murcia.',
 };
 
 export const esPendiente = (v: string) => !v || v === PENDIENTE;

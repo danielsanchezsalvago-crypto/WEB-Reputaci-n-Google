@@ -1,5 +1,6 @@
 ---
-// Formulario con Netlify Forms: Netlify lo detecta al desplegar por data-netlify y form-name.
+// El formulario no necesita servidor (funciona igual en Vercel y en Netlify): al enviarlo, monta un mensaje
+// con los datos y abre WhatsApp con el texto ya escrito, al número de negocio.whatsapp. El visitante decide si lo envía.
 import BotonWhatsApp from './BotonWhatsApp.astro';
 import Dato from './Dato.astro';
 import { negocio } from '../data/negocio';
@@ -8,7 +9,7 @@ import { negocio } from '../data/negocio';
   <div class="contenedor grid gap-10 md:grid-cols-[1fr_1.3fr] md:gap-16">
     <div class="min-w-0">
       <h2 class="titulo-seccion text-[clamp(3.5rem,13vw,7rem)]">Hablamos</h2>
-      <p class="mt-6 max-w-[30ch] text-xl">Déjanos tus datos y te llamamos. O pásate por WhatsApp.</p>
+      <p class="mt-6 max-w-[30ch] text-xl">Cuéntame cuándo te viene bien y te llamo o me paso por tu negocio. O escríbeme directamente por WhatsApp.</p>
       <BotonWhatsApp class="mt-8 w-full sm:w-auto" />
       <dl class="mt-10 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 border-t-2 border-tinta pt-6">
         <dt class="font-semibold">Horario</dt><dd><Dato valor={negocio.horario} /></dd>
@@ -17,17 +18,7 @@ import { negocio } from '../data/negocio';
       </dl>
     </div>
 
-    <form
-      name="contacto"
-      method="POST"
-      action="/gracias"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
-      class="grid gap-5 rounded-2xl bg-white p-6 md:p-10"
-    >
-      <input type="hidden" name="form-name" value="contacto" />
-      <p class="hidden"><label>No rellenes esto: <input name="bot-field" /></label></p>
-
+    <form id="form-contacto" data-whatsapp={negocio.whatsapp} class="grid gap-5 rounded-2xl bg-white p-6 md:p-10">
       <label class="campo">
         <span>Tu nombre</span>
         <input id="f-nombre" name="nombre" autocomplete="name" required />
@@ -46,11 +37,6 @@ import { negocio } from '../data/negocio';
           <option>Otro</option>
         </select>
       </label>
-      <label class="campo">
-        <span>Teléfono</span>
-        <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required />
-      </label>
-
       <fieldset class="grupo">
         <legend>¿Qué prefieres?</legend>
         <div class="opciones">
@@ -60,19 +46,24 @@ import { negocio } from '../data/negocio';
       </fieldset>
       <fieldset class="grupo">
         <legend>¿Cuándo te va mejor?</legend>
+        <!-- Solo franjas dentro del horario de atención (negocio.horario: de 15:30 a 23:00). -->
         <div class="opciones">
-          <label><input type="radio" id="f-manana" name="franja" value="Mañana" checked /><span>Mañana</span></label>
-          <label><input type="radio" id="f-tarde" name="franja" value="Tarde" /><span>Tarde</span></label>
+          <label><input type="radio" id="f-tarde" name="franja" value="de 15:30 a 19:00" checked /><span>15:30 a 19:00</span></label>
+          <label><input type="radio" id="f-noche" name="franja" value="de 19:00 a 23:00" /><span>19:00 a 23:00</span></label>
         </div>
       </fieldset>
 
-      <label class="flex items-start gap-3 text-sm">
-        <input id="f-privacidad" type="checkbox" name="privacidad" value="Aceptada" required class="mt-1 size-5 flex-none accent-tinta" />
-        <span>He leído la <a href="/privacidad" class="underline">política de privacidad</a>.</span>
-      </label>
-
-      <button type="submit" class="btn btn-primario w-full">Pedir que me llaméis</button>
-      <p class="text-sm text-suave">Solo usamos tus datos para contactarte sobre esta petición.</p>
+      <button type="submit" class="btn btn-whatsapp w-full">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.8 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+        Enviar por WhatsApp
+      </button>
+      <p class="text-sm text-suave">
+        Se abre WhatsApp con tu mensaje ya escrito y tú decides si lo envías. Solo uso tus datos para contestarte.
+        <a href="/privacidad" class="underline">Política de privacidad</a>.
+      </p>
+      <p id="contacto-abierto" class="rounded-lg bg-niebla p-4 text-sm" role="status" hidden>
+        WhatsApp debería haberse abierto. Si no lo ves, <a id="contacto-enlace" class="font-semibold underline" target="_blank" rel="noopener">pulsa aquí para abrirlo</a>.
+      </p>
     </form>
   </div>
 </section>
@@ -97,3 +88,24 @@ import { negocio } from '../data/negocio';
   .opciones input:checked + span { border-color: var(--color-tinta); background: var(--color-tinta); color: var(--color-papel); }
   .opciones input:focus-visible + span { outline: 2px solid var(--color-tinta); outline-offset: 2px; }
 </style>
+
+<script>
+  const form = document.getElementById('form-contacto') as HTMLFormElement | null;
+  const aviso = document.getElementById('contacto-abierto');
+  const enlace = document.getElementById('contacto-enlace') as HTMLAnchorElement | null;
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const d = new FormData(form);
+    const texto = [
+      `Hola, soy ${String(d.get('nombre')).trim()}, de ${String(d.get('negocio')).trim()} (${d.get('tipo')}).`,
+      `Me interesa la placa para reseñas de Google. Prefiero ${String(d.get('preferencia')).toLowerCase()}, ${d.get('franja')}.`,
+    ].join('\n');
+    const url = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(texto)}`;
+    // Se abre dentro del clic para que el navegador no lo bloquee; si aun así no se abre, queda el enlace.
+    window.open(url, '_blank', 'noopener');
+    if (enlace) enlace.href = url;
+    if (aviso) aviso.hidden = false;
+  });
+</script>
