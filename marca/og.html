@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <title>Vista previa ReseñasEnUnMomento</title>
 <!-- Plantilla de la imagen para compartir (og:image, 1200 × 630). Se exporta a public/og.png con Chrome sin ventana.
-     Colores: los de src/styles/global.css (azul cielo, tinta, dorado de las estrellas). -->
+     Estilo premium (2026-11-12): los colores de src/styles/global.css (gris perla, tinta #1d1d1f, azul de acción,
+     dorado de las estrellas) y la placa entre anillos, como la portada. -->
 <style>
   @font-face {
     font-family: "Archivo";
@@ -12,68 +13,102 @@
     font-weight: 100 900;
     font-stretch: 62% 125%;
   }
-  :root { --sol: #8fcbff; --tinta: #13213a; --estrella: #e8ad12; }
+  :root { --niebla: #f5f5f7; --tinta: #1d1d1f; --suave: #6e6e73; --azul: #0b6bd6; --estrella: #e8ad12; }
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
   body {
-    background: var(--sol);
+    background: var(--niebla);
     color: var(--tinta);
-    font-family: "Archivo", "Arial Narrow", sans-serif;
+    font-family: "Archivo", sans-serif;
     position: relative;
   }
-  .texto { position: absolute; left: 72px; top: 56px; width: 680px; }
-  .marca { display: flex; align-items: center; gap: 14px; font-size: 34px; font-weight: 800; font-stretch: 80%; }
+  .texto { position: absolute; left: 76px; top: 64px; width: 680px; z-index: 2; }
+  .marca { display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 800; font-stretch: 78%; letter-spacing: -0.01em; }
+  .producto { margin: 64px 0 0; font-size: 28px; font-weight: 650; letter-spacing: -0.015em; }
   h1 {
-    margin: 34px 0 0;
-    font-size: 84px;
-    line-height: 0.92;
-    font-weight: 800;
-    font-stretch: 66%;
-    letter-spacing: -0.015em;
+    margin: 12px 0 0;
+    font-size: 70px;
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.045em;
   }
-  .sub { margin: 26px 0 0; font-size: 30px; font-weight: 600; font-stretch: 90%; line-height: 1.25; }
-  .barra { position: absolute; left: 0; right: 0; bottom: 0; height: 74px; background: var(--tinta); box-shadow: inset 0 9px 0 #22345a; }
-  .placa { position: absolute; right: 96px; bottom: 74px; width: 290px; }
+  .degradado {
+    background: linear-gradient(100deg, #0b6bd6 10%, #2f8bff 55%, #5b6cf0 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sub { margin: 26px 0 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; color: var(--suave); }
+
+  /* Escenario: la placa en el centro de tres anillos, a la derecha y cortada por el borde. */
+  .escena { position: absolute; left: 930px; top: 355px; }
+  .anillo {
+    position: absolute;
+    left: 0; top: 0;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(180deg, #ffffff 0%, #fafafc 100%);
+    box-shadow: 0 30px 60px -36px rgb(29 29 31 / 0.22), 0 0 0 1px rgb(29 29 31 / 0.035);
+  }
+  .a1 { width: 760px; height: 760px; }
+  .a2 { width: 560px; height: 560px; }
+  .a3 { width: 380px; height: 380px; }
+  .onda { position: absolute; left: 0; top: 0; width: 470px; height: 470px; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid rgb(11 107 214 / 0.35); }
+  .estrella { position: absolute; width: 50px; height: 50px; color: var(--estrella); transform: translate(-50%, -50%); filter: drop-shadow(0 6px 10px rgb(29 29 31 / 0.18)); }
+  .placa { position: absolute; left: 0; top: 0; width: 200px; transform: translate(-50%, -46%); }
   .cara {
     aspect-ratio: 105 / 148;
     background: var(--tinta);
     color: #fff;
-    border-radius: 18px;
-    padding: 30px;
+    border-radius: 14px;
+    padding: 20px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 12px;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 40px 50px -28px rgb(29 29 31 / 0.55);
   }
-  .estrellas { display: flex; gap: 6px; color: var(--estrella); }
-  .estrellas svg { width: 40px; height: 40px; }
-  .cara p { margin: 0; font-size: 34px; line-height: 1; font-weight: 800; font-stretch: 72%; }
-  .nfc { width: 104px; margin: auto; align-self: center; }
-  .peana { height: 20px; margin: -1px 8% 0; background: #0b111d; border-radius: 0 0 14px 14px; }
+  .estrellas { display: flex; gap: 4px; color: var(--estrella); }
+  .estrellas svg { width: 27px; height: 27px; }
+  .cara p { margin: 0; font-size: 22px; line-height: 1; font-weight: 800; font-stretch: 72%; }
+  .nfc { width: 70px; margin: auto; align-self: center; }
+  .peana { height: 14px; margin: -1px 8% 0; background: #0c0c0e; border-radius: 0 0 10px 10px; }
 </style>
 </head>
 <body>
   <div class="texto">
     <div class="marca">
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 0 8"/><path d="M10 5a10 10 0 0 1 0 14"/><path d="M14 2.5a13.5 13.5 0 0 1 0 19"/></svg>
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 0 8"/><path d="M10 5a10 10 0 0 1 0 14"/><path d="M14 2.5a13.5 13.5 0 0 1 0 19"/></svg>
       ReseñasEnUnMomento
     </div>
-    <h1>Tus clientes contentos no dejan reseña. Vamos a cambiar eso.</h1>
-    <p class="sub">Placas NFC para reseñas de Google · Murcia</p>
+    <p class="producto">Placa NFC para reseñas de Google</p>
+    <h1>Tus clientes contentos<br>no dejan reseña.<br><span class="degradado">Vamos a cambiar eso.</span></h1>
+    <p class="sub">Bares, peluquerías y tiendas de Murcia.</p>
   </div>
-  <div class="placa">
-    <div class="cara">
-      <div class="estrellas">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+
+  <div class="escena">
+    <span class="anillo a1"></span>
+    <span class="anillo a2"></span>
+    <span class="anillo a3"></span>
+    <span class="onda"></span>
+    <svg class="estrella" style="left:-150px;top:-130px" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+    <svg class="estrella" style="left:-82px;top:-196px" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+    <svg class="estrella" style="left:0;top:-222px;width:60px;height:60px" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+    <svg class="estrella" style="left:82px;top:-196px" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+    <svg class="estrella" style="left:150px;top:-130px" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+    <div class="placa">
+      <div class="cara">
+        <div class="estrellas">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+        </div>
+        <p>¿Qué tal tu experiencia? Déjanos tu opinión en Google</p>
+        <svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 0 8"/><path d="M10 5a10 10 0 0 1 0 14"/><path d="M14 2.5a13.5 13.5 0 0 1 0 19"/></svg>
       </div>
-      <p>¿Qué tal tu experiencia? Déjanos tu opinión en Google</p>
-      <svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 0 8"/><path d="M10 5a10 10 0 0 1 0 14"/><path d="M14 2.5a13.5 13.5 0 0 1 0 19"/></svg>
+      <div class="peana"></div>
     </div>
-    <div class="peana"></div>
   </div>
-  <div class="barra"></div>
 </body>
 </html>
