@@ -1,12 +1,12 @@
 ---
 // El problema en una frase grande. Al bajar, las palabras se encienden una a una (Efectos.astro).
-// Sin JS se ven todas encendidas. Sigue sin corte la barra azul de la portada (no es una «hoja»).
+// Sin JS se ven todas encendidas. Corte recto tras la portada (no es una «hoja»).
 const frase = 'Quien sale contento de tu local se olvida de escribir. Quien tiene una queja, no. La placa se lo recuerda al que sale contento, justo al pagar.';
 const claves = new Set(['contento', 'queja,', 'placa']);
 const palabras = frase.split(' ');
 ---
-<section id="manifiesto" class="bg-tinta text-white" aria-label="El problema">
-  <div class="contenedor pb-28 pt-12 md:pb-44 md:pt-24">
+<section id="manifiesto" class="bg-black text-white" aria-label="El problema">
+  <div class="contenedor pb-28 pt-24 md:pb-44 md:pt-40">
     <p class="frase">
       {palabras.map((p) => (
         <><span class:list={['w', claves.has(p) && 'clave']}>{p}</span>{' '}</>
@@ -17,13 +17,17 @@ const palabras = frase.split(' ');
 
 <style>
   .frase {
-    max-width: 22ch;
-    font-size: clamp(2.1rem, 6.2vw, 5rem);
-    font-weight: 800;
-    font-stretch: 72%;
-    line-height: 1.02;
-    letter-spacing: -0.015em;
+    max-width: 24ch;
+    font-size: clamp(2rem, 5.2vw, 4.25rem);
+    font-weight: 650;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
     text-wrap: balance;
   }
-  .clave { color: var(--color-sol); }
+  .clave {
+    background: linear-gradient(100deg, #8fcbff, #b9c4ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 </style>

@@ -39,7 +39,7 @@ const estrella = 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7
         <!-- Lo que oye un lector de pantalla: la frase entera, una sola vez (la cifra que cuenta no se anuncia). -->
         <p id="calc-aviso" class="sr-only" role="status"></p>
         <div id="calc-resultado" class="border-t-2 border-niebla pt-6 sm:col-span-3" hidden>
-          <p id="calc-cifra" class="cifra" aria-hidden="true" hidden></p>
+          <p id="calc-cifra" class="cifra degradado" aria-hidden="true" hidden></p>
           <p id="calc-texto" class="text-lg" aria-hidden="true"></p>
           <a href="#contacto" id="calc-cta" class="btn btn-secundario mt-5" hidden>Te ayudo a conseguirlas</a>
         </div>
@@ -50,11 +50,10 @@ const estrella = 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7
 
 <style>
   .cifra {
-    font-size: clamp(4.5rem, 14vw, 6.5rem);
-    font-weight: 800;
-    font-stretch: 65%;
-    line-height: 0.9;
-    letter-spacing: -0.03em;
+    font-size: clamp(4rem, 12vw, 6rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
     font-variant-numeric: tabular-nums;
   }
   .medidor { position: relative; width: min(100%, 22rem); }

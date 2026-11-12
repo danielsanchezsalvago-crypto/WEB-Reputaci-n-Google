@@ -3,12 +3,12 @@ import Dato from './Dato.astro';
 import { precios, servicio, placa } from '../data/negocio';
 const estrella = 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z';
 ---
-<section id="precios" class="seccion hoja bg-papel">
+<section id="precios" class="seccion hoja bg-niebla">
   <div class="contenedor">
     <h2 class="titulo-seccion">Precios</h2>
-    <p class="entradilla mt-5">Dos opciones. La placa sola o la placa conmigo detrás.</p>
+    <p class="entradilla mt-5">Dos opciones. <strong>La placa sola o la placa conmigo detrás.</strong></p>
     <div class="mt-12 grid gap-5 md:grid-cols-[1fr_1.2fr] md:items-stretch">
-      <article class="tarjeta flex flex-col gap-6 rounded-[1.75rem] bg-niebla p-7 md:p-10" data-revelar>
+      <article class="tarjeta flex flex-col gap-6 rounded-[1.75rem] bg-white p-7 md:p-10" data-revelar>
         <h3 class="text-3xl">Placa NFC</h3>
         <p class="precio"><span data-cifra={precios.placa.importe}>{precios.placa.importe}</span><span class="moneda">€</span></p>
         <p class="-mt-4 text-suave">{precios.placa.nota}</p>
@@ -19,12 +19,12 @@ const estrella = 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7
         <a href="#contacto" class="btn btn-secundario mt-auto">Pedir la placa</a>
       </article>
 
-      <article class="tarjeta destacada relative flex flex-col gap-6 overflow-hidden rounded-[1.75rem] bg-sol p-7 md:p-10" data-revelar>
+      <article class="tarjeta destacada relative flex flex-col gap-6 overflow-hidden rounded-[1.75rem] bg-tinta p-7 text-white md:p-10" data-revelar>
         <!-- Estrella grande de fondo: gira al bajar (Efectos.astro). -->
         <svg class="estrella-fondo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.6" aria-hidden="true"><path d={estrella} /></svg>
         <h3 class="relative text-3xl">Pack mensual</h3>
-        <p class="precio relative"><span data-cifra={precios.pack.importe}>{precios.pack.importe}</span><span class="moneda">€</span></p>
-        <p class="relative -mt-4 font-semibold">{precios.pack.nota}</p>
+        <p class="precio degradado-claro relative"><span data-cifra={precios.pack.importe}>{precios.pack.importe}</span><span class="moneda">€</span></p>
+        <p class="relative -mt-4 font-semibold text-white/70">{precios.pack.nota}</p>
         <ul class="lista lista-pack relative">
           <li style="--i:0">La placa NFC.</li>
           <li style="--i:1">Respondo todas tus reseñas de Google. Plazo: <Dato valor={servicio.plazoRespuesta} />.</li>
@@ -44,11 +44,10 @@ const estrella = 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7
     .tarjeta:hover { transform: translateY(-4px); }
   }
   .precio {
-    font-size: clamp(5.5rem, 17vw, 9rem);
-    font-weight: 800;
-    font-stretch: 62%;
-    line-height: 0.82;
-    letter-spacing: -0.03em;
+    font-size: clamp(4.75rem, 13vw, 7.5rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
     font-variant-numeric: tabular-nums;
   }
   .moneda { font-size: 0.42em; margin-left: 0.1em; vertical-align: 1em; }
@@ -57,7 +56,7 @@ const estrella = 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7
     right: -18%;
     top: -14%;
     width: 75%;
-    color: rgb(23 32 51 / 0.14);
+    color: rgb(143 203 255 / 0.22);
     pointer-events: none;
   }
   .lista { display: grid; gap: 0.75rem; }
@@ -75,6 +74,11 @@ const estrella = 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7
     transition: scale 0.5s cubic-bezier(0.3, 1.7, 0.5, 1), rotate 0.5s ease;
     transition-delay: calc(0.25s + var(--i) * 0.12s);
   }
-  .lista-pack li::before { background: var(--color-tinta); }
+  .lista-pack li::before { background: var(--color-sol); }
+  .lista-pack { color: rgb(255 255 255 / 0.88); }
+  /* El pack resalta con un brillo azul por debajo, sin sombras grises. */
+  .destacada {
+    background-image: radial-gradient(90% 60% at 85% 110%, rgb(11 107 214 / 0.45), transparent 70%);
+  }
   .oculto .lista li::before { scale: 0; rotate: -90deg; }
 </style>

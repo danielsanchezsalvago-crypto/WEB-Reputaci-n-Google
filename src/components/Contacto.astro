@@ -5,13 +5,13 @@ import BotonWhatsApp from './BotonWhatsApp.astro';
 import Dato from './Dato.astro';
 import { negocio } from '../data/negocio';
 ---
-<section id="contacto" class="seccion hoja bg-sol">
+<section id="contacto" class="seccion hoja contacto-fondo">
   <div class="contenedor grid gap-10 md:grid-cols-[1fr_1.3fr] md:gap-16">
     <div class="min-w-0">
-      <h2 class="titulo-seccion text-[clamp(3.5rem,13vw,7rem)]">Hablamos</h2>
-      <p class="mt-6 max-w-[30ch] text-xl">Cuéntame cuándo te viene bien y te llamo o me paso por tu negocio. O escríbeme directamente por WhatsApp.</p>
+      <h2 class="titulo-seccion text-[clamp(3rem,7vw,5.5rem)]"><span class="degradado">Hablamos.</span></h2>
+      <p class="entradilla mt-6 max-w-[30ch]">Cuéntame cuándo te viene bien y te llamo o me paso por tu negocio. <strong>O escríbeme directamente por WhatsApp.</strong></p>
       <BotonWhatsApp class="mt-8 w-full sm:w-auto" />
-      <dl class="mt-10 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 border-t-2 border-tinta pt-6">
+      <dl class="mt-10 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 border-t border-linea pt-6">
         <dt class="font-semibold">Horario</dt><dd><Dato valor={negocio.horario} /></dd>
         <dt class="font-semibold">Teléfono</dt><dd><Dato valor={negocio.telefono} /></dd>
         <dt class="font-semibold">Email</dt><dd><Dato valor={negocio.email} /></dd>
@@ -72,6 +72,13 @@ import { negocio } from '../data/negocio';
 </section>
 
 <style>
+  /* Cierre luminoso: gris perla con un halo del azul de la marca arriba. */
+  .contacto-fondo {
+    background:
+      radial-gradient(70% 55% at 15% 0%, rgb(143 203 255 / 0.55), transparent 70%),
+      radial-gradient(60% 50% at 95% 10%, rgb(185 196 255 / 0.4), transparent 70%),
+      var(--color-niebla);
+  }
   .grupo { border: 0; padding: 0; margin: 0; }
   .grupo legend { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.4rem; }
   .opciones { display: flex; gap: 0.6rem; flex-wrap: wrap; }
@@ -83,8 +90,8 @@ import { negocio } from '../data/negocio';
     min-height: 2.75rem;
     padding: 0.5rem 1.2rem;
     border: 2px solid var(--color-linea);
-    border-radius: 0.6rem;
-    font-weight: 650;
+    border-radius: 999px;
+    font-weight: 600;
     transition: background-color 0.15s, border-color 0.15s;
   }
   @media (hover: hover) and (pointer: fine) {

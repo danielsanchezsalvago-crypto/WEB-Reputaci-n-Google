@@ -18,10 +18,21 @@ Web para que bares, peluquerías y tiendas de Murcia pidan una llamada o visita.
 ## Stack
 Astro (salida estática) + Tailwind v4 (`@tailwindcss/vite`), `@astrojs/sitemap`. Despliegue en Vercel (y copia en Netlify). El formulario no usa servidor: abre WhatsApp con el mensaje escrito.
 
-## Estilo (rediseño 2026-11-03, skill `frontend-design` de Anthropic)
-- Color de marca `sol` a sangre en portada, pack y contacto. En prueba desde 2026-11-09: azul cielo #8fcbff, con grises azulados, `azul` (#1f6fc4) para detalles sobre blanco y las estrellas siempre en dorado (`estrella`). Antes: amarillo #f2c230 y, brevemente, coral #ff6a4d. Cada prueba de color es un commit aparte para poder revertirla. Además: tinta azul noche; blanco y gris frío (`niebla`) en el resto. Se dejó el crema + serif porque es el aspecto genérico de las webs hechas con IA.
-- Una sola familia: Archivo variable con eje de anchura (`@fontsource-variable/archivo/wdth.css`). Titulares estrechos (`font-stretch` 65–75 %) y gruesos, como un rótulo; texto a anchura normal.
-- Sin etiquetas encima de los títulos, sin tarjetas idénticas, sin sombras decorativas; el texto corrido va en tinta, no en gris.
+## Estilo «premium» (2026-11-12, referencia: página del AirTag de Apple, skill `apple-design`)
+- Daniel pidió basarse en una web famosa para que parezca premium. Se tomó la página del AirTag de Apple porque es un objeto pequeño que se usa acercando el móvil, como la placa. Se toman los principios, no se copia: ni logos, ni textos, ni imágenes de Apple.
+- Colores:
+  - Blanco y gris perla (`niebla` #f5f5f7) alternados, y negro (`tinta` #1d1d1f, o `bg-black` en Manifiesto) para los momentos grandes.
+  - Un solo azul de acción (`azul` #0b6bd6) en botones y enlaces.
+  - El azul cielo `sol` queda como acento: anillos, degradados y detalles sobre negro.
+  - Estrellas siempre en dorado.
+  - Antes: azul cielo a sangre con tinta azul noche, y antes amarillo #f2c230.
+- Tipografía: Archivo variable. Los titulares van a anchura normal (100 %), en 650–700, con interletrado muy negativo (−0,035 a −0,05 em). La placa dibujada y el rótulo del pie conservan la letra estrecha.
+- Entradillas (`.entradilla`): gris seminegrita, con lo importante en `<strong>` negro.
+- Degradado de texto (`.degradado`, `.degradado-claro`): solo en una frase por pantalla, por ejemplo «Vamos a cambiar eso.», el precio del pack, «Hablamos.» o la cifra de la calculadora.
+- Botones en píldora. Cabecera de cristal (translúcida con desenfoque).
+- Portada centrada: nombre del producto, titular y la placa en el centro de tres anillos blancos. Salen ondas azules y las cinco estrellas en arco. Ya no hay «barra» azul que siga en Manifiesto.
+- Precios: la placa en una tarjeta blanca y el pack en una negra con un halo azul. Contacto: gris perla con halos del azul de la marca.
+- Sin tarjetas idénticas ni sombras grises decorativas.
 - La placa dibujada (Placa.astro) reproduce el producto real: expositor A6 en vertical con peana, NFC y QR. Si cambia el producto, cambiar el dibujo. La web no muestra las medidas de la placa (quitadas el 2026-11-12 a petición de Daniel).
 - Fotos reales: Galeria.astro lee `src/assets/placas/` y la sección solo aparece si hay fotos. Solo fotos propias.
 - QuienSoy.astro: Daniel en primera persona. Foto de `src/assets/quien-soy/`; sin foto, solo texto.
@@ -40,7 +51,7 @@ Astro (salida estática) + Tailwind v4 (`@tailwindcss/vite`), `@astrojs/sitemap`
 ## Efectos animados
 - Titular por palabras: CSS puro, partido al compilar (Portada.astro). No necesita JS.
 - Rediseño «smooth» (2026-11-09, skill `design-taste-frontend`):
-  - Portada (2.ª versión): es la pared del local. Abajo, la barra azul (`.barra`) sigue sin corte en Manifiesto. La placa está apoyada en ella, salen ondas NFC y 5 estrellas blancas que quedan en arco. Con ratón, las estrellas siguen al cursor.
+  - Portada (3.ª versión, 2026-11-12): la placa está entre anillos, salen ondas NFC y 5 estrellas doradas que quedan en arco. Con ratón, las estrellas siguen al cursor y la placa gira.
   - Manifiesto.astro: frase grande en tinta. Las palabras se encienden con el scroll (GSAP scrub).
   - Precios: el pack va en amarillo con una estrella que gira al bajar, los precios cuentan desde 0 y las viñetas saltan.
   - Calculadora en tinta, con un medidor de 5 estrellas que se llena con la nota.
