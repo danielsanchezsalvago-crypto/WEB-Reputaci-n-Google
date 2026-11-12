@@ -53,7 +53,7 @@ La lista exacta y al día la da `npm run pendientes` (también aparece en cada c
 - [ ] Vídeo de la demo (unos 10 s, sin sonido, en vertical): `src/assets/demo/demo.mp4` y, si quieres póster, `demo.jpg`. Menos de 3 MB. La sección «Así funciona de verdad» aparece sola.
 
 ## Decisión pendiente
-- [x] Precio del pack: 29 €/mes (decidido el 2026-11-12). La placa sigue a 15 €; los documentos del negocio hablaban de 149 € de alta: confirmar si hay alta o no.
+- [x] Precios (confirmados el 2026-11-12): placa sola 15 €, pack 29 €/mes. La web no menciona cuota de alta.
 
 ## Web
 - [ ] Dominio (lo necesita el sitemap y el schema)
