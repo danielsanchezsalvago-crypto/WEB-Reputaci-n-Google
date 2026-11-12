@@ -27,7 +27,7 @@ export const negocio = {
 
 export const precios = {
   placa: { importe: 15, nota: 'pago único' },
-  pack: { importe: 49, nota: 'al mes' },
+  pack: { importe: 29, nota: 'al mes' },
   ivaIncluido: 'incluido',
   permanencia: 'Sin permanencia: te das de baja cuando quieras.',
 };
@@ -43,8 +43,6 @@ export const servicio = {
 };
 
 export const placa = {
-  // Formato habitual de los expositores de mostrador en PVC (Alibaba y otros). Confirmar con el proveedor al comprar.
-  medidas: 'Expositor de mostrador en PVC, tamaño A6 (148 × 105 mm).',
   entrega: 'Te la llevo y la coloco en tu negocio.',
   llevaQr: 'Sí',
   reprogramable: 'Sí. Si cambias de ficha o de enlace, la reprogramo.',

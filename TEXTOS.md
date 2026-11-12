@@ -72,12 +72,11 @@ Así lo ve tu cliente. Acerca el móvil a la placa, se abre Google y elige las e
 ### Placa NFC
 - **15 €** · pago único
 - Una placa programada con el enlace a tu ficha.
-- [PENDIENTE: medidas, material y colores]
 - [PENDIENTE: envío o entrega en mano]
 - Botón: **Pedir la placa**
 
 ### Pack mensual
-- **49 € al mes**
+- **29 € al mes**
 - La placa NFC.
 - Respondemos todas tus reseñas de Google. Plazo: [PENDIENTE].
 - Optimizamos tu ficha de Google Maps: [PENDIENTE: lista concreta, p. ej. categorías, horarios, fotos, publicaciones].

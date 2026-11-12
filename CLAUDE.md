@@ -2,7 +2,7 @@
 
 Nombre del negocio: ReseñasEnUnMomento (antes ReseñaTap; se cambió el 2026-11-03 porque reseñatap.es vende el mismo producto en España).
 
-Web para que bares, peluquerías y tiendas de Murcia pidan una llamada o visita. Producto: placa NFC para reseñas de Google (15 €) y pack mensual (49 €/mes) con placa, gestión de reseñas y optimización de la ficha de Google Maps.
+Web para que bares, peluquerías y tiendas de Murcia pidan una llamada o visita. Producto: placa NFC para reseñas de Google (15 €) y pack mensual (29 €/mes desde el 2026-11-12; antes 49 €) con placa, gestión de reseñas y optimización de la ficha de Google Maps.
 
 ## Reglas
 - Objetivo único de cada página: pedir llamada o visita.
@@ -22,7 +22,7 @@ Astro (salida estática) + Tailwind v4 (`@tailwindcss/vite`), `@astrojs/sitemap`
 - Color de marca `sol` a sangre en portada, pack y contacto. En prueba desde 2026-11-09: azul cielo #8fcbff, con grises azulados, `azul` (#1f6fc4) para detalles sobre blanco y las estrellas siempre en dorado (`estrella`). Antes: amarillo #f2c230 y, brevemente, coral #ff6a4d. Cada prueba de color es un commit aparte para poder revertirla. Además: tinta azul noche; blanco y gris frío (`niebla`) en el resto. Se dejó el crema + serif porque es el aspecto genérico de las webs hechas con IA.
 - Una sola familia: Archivo variable con eje de anchura (`@fontsource-variable/archivo/wdth.css`). Titulares estrechos (`font-stretch` 65–75 %) y gruesos, como un rótulo; texto a anchura normal.
 - Sin etiquetas encima de los títulos, sin tarjetas idénticas, sin sombras decorativas; el texto corrido va en tinta, no en gris.
-- La placa dibujada (Placa.astro) reproduce el producto real: expositor A6 en vertical con peana, NFC y QR. Si cambia el producto, cambiar el dibujo.
+- La placa dibujada (Placa.astro) reproduce el producto real: expositor A6 en vertical con peana, NFC y QR. Si cambia el producto, cambiar el dibujo. La web no muestra las medidas de la placa (quitadas el 2026-11-12 a petición de Daniel).
 - Fotos reales: Galeria.astro lee `src/assets/placas/` y la sección solo aparece si hay fotos. Solo fotos propias.
 - QuienSoy.astro: Daniel en primera persona. Foto de `src/assets/quien-soy/`; sin foto, solo texto.
 - VideoDemo.astro: vídeo de `src/assets/demo/*.mp4` (póster con el mismo nombre). Sin vídeo, no hay sección. Avisa en el build si pasa de 3 MB.

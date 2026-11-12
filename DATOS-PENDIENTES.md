@@ -23,7 +23,7 @@ La lista exacta y al día la da `npm run pendientes` (también aparece en cada c
 
 ## Precios
 - [x] Placa NFC: 15 €
-- [x] Pack mensual: 49 €/mes
+- [x] Pack mensual: 29 €/mes (antes 49 €)
 - [ ] ¿IVA incluido en ambos precios?
 - [ ] ¿El pack tiene permanencia? ¿Cuánto?
 - [ ] Precio de placas extra dentro del pack
@@ -53,7 +53,7 @@ La lista exacta y al día la da `npm run pendientes` (también aparece en cada c
 - [ ] Vídeo de la demo (unos 10 s, sin sonido, en vertical): `src/assets/demo/demo.mp4` y, si quieres póster, `demo.jpg`. Menos de 3 MB. La sección «Así funciona de verdad» aparece sola.
 
 ## Decisión pendiente
-- [ ] Precios: la web dice placa 15 € y pack 49 €/mes; los documentos del negocio dicen 149 € de alta + 49 €/mes. Decidir y cambiarlo en `src/data/negocio.ts`.
+- [x] Precio del pack: 29 €/mes (decidido el 2026-11-12). La placa sigue a 15 €; los documentos del negocio hablaban de 149 € de alta: confirmar si hay alta o no.
 
 ## Web
 - [ ] Dominio (lo necesita el sitemap y el schema)
