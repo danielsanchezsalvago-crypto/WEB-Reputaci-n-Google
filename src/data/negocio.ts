@@ -27,7 +27,11 @@ export const negocio = {
 
 export const precios = {
   placa: { importe: 15, nota: 'pago único' },
-  pack: { importe: 29, nota: 'al mes' },
+  // Precio normal del pack y cuota de alta (optimización de la ficha + placas), como en la nota «Oferta» de Obsidian.
+  pack: { importe: 49, nota: 'al mes', alta: 149 },
+  // Oferta de lanzamiento (decidida el 2026-11-12): los primeros negocios pagan 29 €/mes los primeros meses y no pagan alta.
+  // Cuando se cubran las plazas, poner `activa: false` y la web vuelve a mostrar el precio normal.
+  lanzamiento: { activa: true, importe: 29, meses: 3, plazas: 3 },
   ivaIncluido: 'incluido',
   permanencia: 'Sin permanencia: te das de baja cuando quieras.',
 };

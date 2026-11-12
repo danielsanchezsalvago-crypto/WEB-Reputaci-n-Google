@@ -1,6 +1,9 @@
 ---
 import Dato from './Dato.astro';
 import { precios, servicio, placa } from '../data/negocio';
+// Con la oferta de lanzamiento activa, el número grande es el de lanzamiento y debajo se explica el precio normal.
+const oferta = precios.lanzamiento.activa ? precios.lanzamiento : null;
+const cifraPack = oferta ? oferta.importe : precios.pack.importe;
 const estrella = 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z';
 ---
 <section id="precios" class="seccion hoja bg-niebla">
@@ -23,8 +26,22 @@ const estrella = 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7
         <!-- Estrella grande de fondo: gira al bajar (Efectos.astro). -->
         <svg class="estrella-fondo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.6" aria-hidden="true"><path d={estrella} /></svg>
         <h3 class="relative text-3xl">Pack mensual</h3>
-        <p class="precio degradado-claro relative"><span data-cifra={precios.pack.importe}>{precios.pack.importe}</span><span class="moneda">€</span></p>
-        <p class="relative -mt-4 font-semibold text-white/70">{precios.pack.nota}</p>
+        {oferta && (
+          <p class="relative -mb-2 self-start rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-sol">
+            Oferta para los {oferta.plazas} primeros negocios
+          </p>
+        )}
+        <p class="precio degradado-claro relative"><span data-cifra={cifraPack}>{cifraPack}</span><span class="moneda">€</span></p>
+        {oferta ? (
+          <p class="relative -mt-4 text-white/70">
+            <span class="font-semibold text-white">al mes los {oferta.meses} primeros meses, sin cuota de alta.</span>
+            Después, {precios.pack.importe} € al mes. Alta normal: {precios.pack.alta} €.
+          </p>
+        ) : (
+          <p class="relative -mt-4 text-white/70">
+            <span class="font-semibold text-white">{precios.pack.nota}.</span> Alta: {precios.pack.alta} €, una sola vez.
+          </p>
+        )}
         <ul class="lista lista-pack relative">
           <li style="--i:0">La placa NFC.</li>
           <li style="--i:1">Respondo todas tus reseñas de Google. Plazo: <Dato valor={servicio.plazoRespuesta} />.</li>
