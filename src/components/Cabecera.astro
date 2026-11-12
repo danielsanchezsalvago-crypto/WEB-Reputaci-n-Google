@@ -28,7 +28,10 @@ const { sol = false } = Astro.props;
   .sobre-sol { background: var(--color-sol); border-color: transparent; }
   .sobre-sol.bajada { background: rgb(255 255 255 / 0.92); border-color: var(--color-linea); backdrop-filter: blur(8px); }
   .enlace { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size 0.25s; padding-block: 0.2rem; }
-  .enlace:hover { background-size: 100% 2px; }
+  .enlace:focus-visible { background-size: 100% 2px; }
+  @media (hover: hover) and (pointer: fine) {
+    .enlace:hover { background-size: 100% 2px; }
+  }
 </style>
 
 <script>

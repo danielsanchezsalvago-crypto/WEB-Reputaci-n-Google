@@ -30,7 +30,9 @@ if (rutaVideo) {
         <p class="entradilla mt-5">Una placa de verdad y un móvil normal. Acerca el móvil y en un segundo está la ventana para dejar la reseña.</p>
       </div>
       <figure class="marco">
-        <video src={video} poster={poster} autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: un móvil se acerca a la placa y se abre la página de reseñas de Google"></video>
+        <video id="video-demo" src={video} poster={poster} autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: un móvil se acerca a la placa y se abre la página de reseñas de Google"></video>
+        <!-- Un vídeo que se repite solo necesita un botón para pararlo (WCAG 2.2.2). -->
+        <button type="button" id="video-pausa" class="pausa">Pausar vídeo</button>
       </figure>
     </div>
   </section>
@@ -45,5 +47,28 @@ if (rutaVideo) {
     border-radius: 1.75rem;
     background: var(--color-tinta);
   }
+  .marco { position: relative; }
   .marco video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pausa {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: rgb(19 33 58 / 0.85);
+    color: #fff;
+    font-weight: 650;
+    font-size: 0.95rem;
+  }
 </style>
+
+<script>
+  const v = document.getElementById('video-demo') as HTMLVideoElement | null;
+  const b = document.getElementById('video-pausa');
+  b?.addEventListener('click', () => {
+    if (!v) return;
+    if (v.paused) v.play(); else v.pause();
+    b.textContent = v.paused ? 'Reproducir vídeo' : 'Pausar vídeo';
+  });
+</script>

@@ -25,7 +25,9 @@ const imagenAlt = `${negocio.nombre}: placas NFC para reseñas de Google en Murc
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- viewport-fit=cover: sin esto, los env(safe-area-inset-*) de la barra del móvil valen 0 en iPhone. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
     <title>{tituloCompleto}</title>
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonical} />
@@ -54,6 +56,8 @@ const imagenAlt = `${negocio.nombre}: placas NFC para reseñas de Google en Murc
     {schema && <SchemaNegocio />}
   </head>
   <body class="min-h-dvh antialiased">
+    <!-- Primer elemento al pulsar Tab: salta la cabecera y va directo al contenido. -->
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
     <slot />
   </body>
 </html>

@@ -1,17 +1,23 @@
 ---
-// JSON-LD LocalBusiness. Solo incluye campos con datos reales: nada de valoraciones ni reseñas.
+// JSON-LD: el negocio local (ProfessionalService, un tipo de LocalBusiness) y la web (WebSite, para que Google
+// muestre el nombre del sitio). Solo campos con datos reales: nada de valoraciones ni reseñas.
+// FAQPage no se pone: Google dejó de mostrar esos resultados en mayo de 2026.
 import { negocio, seo, precios, esPendiente } from '../data/negocio';
 
 const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const d = negocio.direccion;
 
-const schema: Record<string, unknown> = {
-  '@context': 'https://schema.org',
+// 'Mo-Su 15:30-23:00' → horario en el formato que Google recomienda (openingHoursSpecification).
+const [, abre, cierra] = negocio.horarioSchema.match(/(\d{1,2}:\d{2})-(\d{1,2}:\d{2})/) ?? [];
+const dias = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+const local: Record<string, unknown> = {
   '@type': 'ProfessionalService',
   '@id': `${site}/#negocio`,
   name: negocio.nombre,
   description: seo.descripcion,
   url: `${site}/`,
+  image: `${site}/og.png`,
   areaServed: { '@type': 'City', name: negocio.zona },
   address: {
     '@type': 'PostalAddress',
@@ -21,11 +27,14 @@ const schema: Record<string, unknown> = {
     ...(esPendiente(d.calle) ? {} : { streetAddress: d.calle }),
     ...(esPendiente(d.cp) ? {} : { postalCode: d.cp }),
   },
-  ...(esPendiente(negocio.telefono) ? {} : { telephone: negocio.telefono }),
+  ...(esPendiente(negocio.telefono) ? {} : { telephone: `+34 ${negocio.telefono}` }),
   ...(esPendiente(negocio.email) ? {} : { email: negocio.email }),
-  ...(negocio.horarioSchema ? { openingHours: negocio.horarioSchema } : {}),
+  ...(abre && cierra
+    ? { openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: dias, opens: abre, closes: cierra } }
+    : {}),
+  ...(esPendiente(negocio.titular) ? {} : { founder: { '@type': 'Person', name: negocio.titular } }),
   knowsLanguage: 'es',
-  priceRange: `${precios.placa.importe} € - ${precios.pack.importe} €/mes`,
+  priceRange: `${precios.placa.importe} € – ${precios.pack.importe} €/mes`,
   makesOffer: [
     {
       '@type': 'Offer',
@@ -48,5 +57,16 @@ const schema: Record<string, unknown> = {
     },
   ],
 };
+
+const web = {
+  '@type': 'WebSite',
+  '@id': `${site}/#web`,
+  name: negocio.nombre,
+  url: `${site}/`,
+  inLanguage: 'es-ES',
+  publisher: { '@id': `${site}/#negocio` },
+};
+
+const schema = { '@context': 'https://schema.org', '@graph': [local, web] };
 ---
 <script type="application/ld+json" set:html={JSON.stringify(schema)} />

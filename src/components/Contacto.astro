@@ -21,11 +21,11 @@ import { negocio } from '../data/negocio';
     <form id="form-contacto" data-whatsapp={negocio.whatsapp} class="grid gap-5 rounded-2xl bg-white p-6 md:p-10">
       <label class="campo">
         <span>Tu nombre</span>
-        <input id="f-nombre" name="nombre" autocomplete="name" required />
+        <input id="f-nombre" name="nombre" autocomplete="name" autocapitalize="words" enterkeyhint="next" required />
       </label>
       <label class="campo">
         <span>Nombre del negocio</span>
-        <input id="f-negocio" name="negocio" autocomplete="organization" required />
+        <input id="f-negocio" name="negocio" autocomplete="organization" autocapitalize="words" enterkeyhint="next" required />
       </label>
       <label class="campo">
         <span>Tipo de negocio</span>
@@ -61,9 +61,12 @@ import { negocio } from '../data/negocio';
         Se abre WhatsApp con tu mensaje ya escrito y tú decides si lo envías. Solo uso tus datos para contestarte.
         <a href="/privacidad" class="underline">Política de privacidad</a>.
       </p>
-      <p id="contacto-abierto" class="rounded-lg bg-niebla p-4 text-sm" role="status" hidden>
-        WhatsApp debería haberse abierto. Si no lo ves, <a id="contacto-enlace" class="font-semibold underline" target="_blank" rel="noopener">pulsa aquí para abrirlo</a>.
-      </p>
+      <!-- La región de aviso existe desde el principio (vacía) para que el lector de pantalla lea el mensaje al rellenarla. -->
+      <div role="status">
+        <p id="contacto-abierto" class="rounded-lg bg-niebla p-4 text-sm" hidden>
+          WhatsApp debería haberse abierto. Si no lo ves, <a id="contacto-enlace" class="font-semibold underline" target="_blank" rel="noopener">pulsa aquí para abrirlo</a>.
+        </p>
+      </div>
     </form>
   </div>
 </section>
@@ -84,7 +87,10 @@ import { negocio } from '../data/negocio';
     font-weight: 650;
     transition: background-color 0.15s, border-color 0.15s;
   }
-  .opciones label:hover span { border-color: var(--color-tinta); }
+  @media (hover: hover) and (pointer: fine) {
+    .opciones label:hover span { border-color: var(--color-tinta); }
+  }
+  .opciones span { -webkit-user-select: none; user-select: none; }
   .opciones input:checked + span { border-color: var(--color-tinta); background: var(--color-tinta); color: var(--color-papel); }
   .opciones input:focus-visible + span { outline: 2px solid var(--color-tinta); outline-offset: 2px; }
 </style>

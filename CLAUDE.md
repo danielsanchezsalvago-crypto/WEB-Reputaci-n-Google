@@ -28,6 +28,13 @@ Astro (salida estática) + Tailwind v4 (`@tailwindcss/vite`), `@astrojs/sitemap`
 - VideoDemo.astro: vídeo de `src/assets/demo/*.mp4` (póster con el mismo nombre). Sin vídeo, no hay sección. Avisa en el build si pasa de 3 MB.
 - Placa: el texto es «¿Qué tal tu experiencia? Déjanos tu opinión en Google» (pregunta neutra; «¿Te ha gustado?» solo invitaba a los contentos y choca con las normas de Google).
 - Imagen para compartir: `public/og.png` (1200 × 630), generada desde `marca/og.html` con Chrome sin ventana. Si cambia la paleta o la frase, regenerarla.
+- Repaso con skills (2026-11-12): `better-accessibility`, `mobile-native`, `better-typography` y `schema`.
+  - Todos los `:hover` van dentro de `@media (hover: hover) and (pointer: fine)` para que no se queden pegados en el móvil.
+  - Hay un enlace «Saltar al contenido», y `main` lleva `id="contenido"`.
+  - El viewport lleva `viewport-fit=cover`.
+  - Los avisos de la calculadora y del formulario usan una región `role="status"` que ya existe vacía.
+  - El vídeo de la demo tiene botón de pausa.
+  - El schema es un `@graph` con ProfessionalService y WebSite. No lleva FAQPage, porque Google ya no lo muestra.
 - Guías aplicadas (2026-11-03): `frontend-design` (Anthropic, instalada) y, leídas sin instalar, `copywriting` (coreyhaines31), `taste-skill` e `impeccable`.
 
 ## Efectos animados

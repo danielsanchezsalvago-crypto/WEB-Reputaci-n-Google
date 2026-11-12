@@ -31,6 +31,8 @@
     color: var(--color-tinta);
     font-family: var(--font-sans);
     -webkit-text-size-adjust: 100%;
+    /* Sin el destello gris al tocar en el móvil: cada botón ya tiene su :active. */
+    -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
     scroll-padding-top: 72px;
   }
@@ -60,6 +62,29 @@
   .bg-sol ::selection { background: var(--color-tinta); color: #fff; }
   input, select, textarea { caret-color: var(--color-tinta); accent-color: var(--color-tinta); }
   a { text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+  /* Botones y preguntas: responden al toque al momento (sin la espera del doble toque)
+     y una pulsación larga no selecciona su texto. El texto corrido sigue siendo seleccionable. */
+  button, .btn, summary {
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  /* El destino de «Saltar al contenido» no es un control: no lleva anillo. */
+  main:focus { outline: none; }
+  .saltar {
+    position: absolute;
+    left: 1rem;
+    top: 0.75rem;
+    z-index: 50;
+    padding: 0.7rem 1.1rem;
+    border-radius: 0.6rem;
+    background: var(--color-tinta);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+  .saltar:focus-visible { transform: none; outline-color: var(--color-sol); }
   /* Lenis toma el control del scroll en ordenador. */
   html.lenis, html.lenis body { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -105,10 +130,14 @@
     border: 2px solid transparent;
     transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
     cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
   }
-  @media (hover: hover) {
+  /* Todos los :hover, solo con ratón: en el móvil el hover se queda pegado tras tocar. */
+  @media (hover: hover) and (pointer: fine) {
     .btn:hover { transform: translateY(-2px); }
+    .btn-primario:hover { background: var(--color-tinta-clara); }
+    .btn-secundario:hover { background: var(--color-tinta); color: #fff; }
+    .btn-whatsapp:hover { background: #0b6233; }
+    .campo input:hover, .campo select:hover { border-color: #b7bdc7; }
   }
   .btn:active { transform: scale(0.97); transition-duration: 0.1s; }
   /* Cada sección entra como una hoja que se monta sobre la anterior, con las esquinas de arriba redondeadas. */
@@ -125,18 +154,15 @@
     background: var(--color-tinta);
     color: #fff;
   }
-  .btn-primario:hover { background: var(--color-tinta-clara); }
   .btn-secundario {
     background: transparent;
     color: var(--color-tinta);
     border-color: var(--color-tinta);
   }
-  .btn-secundario:hover { background: var(--color-tinta); color: #fff; }
   .btn-whatsapp {
     background: var(--color-whatsapp);
     color: #fff;
   }
-  .btn-whatsapp:hover { background: #0b6233; }
   .pendiente {
     background: var(--color-oro-claro);
     color: var(--color-oro);
@@ -160,6 +186,6 @@
     font-variant-numeric: tabular-nums;
     transition: border-color 0.15s;
   }
-  .campo input:hover, .campo select:hover { border-color: #b7bdc7; }
+  .campo input[aria-invalid="true"] { border-color: #b3261e; }
   .campo input:focus-visible, .campo select:focus-visible { outline: none; border-color: var(--color-tinta); }
 }

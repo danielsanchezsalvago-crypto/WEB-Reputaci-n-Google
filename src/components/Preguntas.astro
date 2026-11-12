@@ -76,12 +76,12 @@ import { precios, servicio, placa, negocio, esPendiente } from '../data/negocio'
     line-height: 1;
     transition: transform 0.25s, background-color 0.25s;
   }
-  summary:hover::after { background: var(--color-sol); }
   details[open] summary::after { transform: rotate(45deg); background: var(--color-sol); }
   details p { padding-bottom: 1.4rem; margin-top: -0.3rem; color: var(--color-suave); max-width: 60ch; }
   summary { transition: padding-left 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     summary:hover { padding-left: 0.5rem; }
+    summary:hover::after { background: var(--color-sol); }
   }
   /* La respuesta se despliega suave (Chrome y Edge recientes; en el resto se abre de golpe, como siempre). */
   details { interpolate-size: allow-keywords; }
