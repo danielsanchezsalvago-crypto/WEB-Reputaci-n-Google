@@ -46,6 +46,7 @@ Astro (salida estática) + Tailwind v4 (`@tailwindcss/vite`), `@astrojs/sitemap`
   - Los avisos de la calculadora y del formulario usan una región `role="status"` que ya existe vacía.
   - El vídeo de la demo tiene botón de pausa.
   - El schema es un `@graph` con ProfessionalService y WebSite. No lleva FAQPage, porque Google ya no lo muestra.
+- LoQueHago.astro (2026-12-02, rehecha tras perder la rama `rediseno-skills` al cambiar de disco): «Lo que hago por ti», justo antes de Precios. Lista numerada con el mismo lenguaje que Preguntas (titular fijo, filas con líneas, sin tarjetas). Los textos los monta `src/data/loQueHago.ts` solo con datos de negocio.ts; si falta uno, el punto sale como `[PENDIENTE]`. Tests en `tests/` (`npm test`).
 - Guías aplicadas (2026-11-03): `frontend-design` (Anthropic, instalada) y, leídas sin instalar, `copywriting` (coreyhaines31), `taste-skill` e `impeccable`.
 
 ## Efectos animados
@@ -80,3 +81,4 @@ Astro (salida estática) + Tailwind v4 (`@tailwindcss/vite`), `@astrojs/sitemap`
 - `npm install`
 - `npm run dev` (http://localhost:4321)
 - `npm run build`
+- `npm test` (node --test, sin dependencias; Node 23 o más reciente, que ejecuta .ts directamente)
