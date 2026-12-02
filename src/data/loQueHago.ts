@@ -49,8 +49,14 @@ export const puntos: Punto[] = [
   }, () =>
     `Lo hago en ${servicio.plazoRespuesta}, con el tono que me digas. ${servicio.avisoNegativas}`,
   ),
-  punto('Cuido tu ficha de Google Maps', 'pack', { 'servicio.optimizacionFicha': servicio.optimizacionFicha }, () =>
-    `Pongo al día ${servicio.optimizacionFicha}`,
+  punto('Cuido tu ficha de Google Maps', 'pack', {
+    'servicio.primeraSemana': servicio.primeraSemana,
+    'servicio.optimizacionFicha': servicio.optimizacionFicha,
+  }, () =>
+    `${servicio.primeraSemana} Después pongo al día ${servicio.optimizacionFicha}`,
+  ),
+  punto('Te cuento lo que hago', 'pack', { 'servicio.informeMensual': servicio.informeMensual }, () =>
+    `${servicio.informeMensual} Así ves el trabajo sin tener que preguntar.`,
   ),
   punto('Hablas conmigo', 'siempre', { 'servicio.plazoLlamada': servicio.plazoLlamada }, () =>
     `Si me escribes, te contesto yo. Te llamo en ${servicio.plazoLlamada}. Trabajo en ${negocio.zona}.`,

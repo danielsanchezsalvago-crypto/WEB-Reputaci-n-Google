@@ -49,6 +49,8 @@ test('solo promete lo que dice negocio.ts', () => {
   assert.ok(todo.includes(servicio.optimizacionFicha), 'falta la lista de la ficha');
   assert.ok(todo.includes(servicio.plazoLlamada), 'falta el plazo de llamada');
   assert.ok(todo.includes(placa.entrega), 'falta la entrega de la placa');
+  assert.ok(todo.includes(servicio.primeraSemana), 'falta lo de la primera semana');
+  assert.ok(todo.includes(servicio.informeMensual), 'falta el resumen mensual');
   // Ninguna cifra que no venga de los datos: los únicos números permitidos son los de negocio.ts.
   const permitidas = new Set(`${servicio.plazoRespuesta} ${servicio.plazoLlamada}`.match(/\d+/g) ?? []);
   for (const n of todo.match(/\d+/g) ?? []) assert.ok(permitidas.has(n), `cifra sin respaldo: ${n}`);

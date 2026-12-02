@@ -2,8 +2,10 @@
 import Dato from './Dato.astro';
 import { precios, servicio, placa } from '../data/negocio';
 // Con la oferta de lanzamiento activa, el número grande es el de lanzamiento y debajo se explica el precio normal.
+// Desde el 2026-12-02 está desactivada: 49 €/mes desde el primer mes y sin alta (precios.pack.alta = 0).
 const oferta = precios.lanzamiento.activa ? precios.lanzamiento : null;
 const cifraPack = oferta ? oferta.importe : precios.pack.importe;
+const alta = precios.pack.alta;
 const estrella = 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z';
 ---
 <section id="precios" class="seccion hoja bg-niebla">
@@ -18,6 +20,7 @@ const estrella = 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7
         <ul class="lista">
           <li style="--i:0">Una placa programada con el enlace a tu ficha.</li>
           <li style="--i:1"><Dato valor={placa.entrega} que="envío o entrega en mano" /></li>
+          <li style="--i:2">Si contratas el pack en los {precios.placa.diasDescuento} días siguientes, te descuento estos {precios.placa.importe} € del primer mes.</li>
         </ul>
         <a href="#contacto" class="btn btn-secundario mt-auto">Pedir la placa</a>
       </article>
@@ -25,7 +28,10 @@ const estrella = 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7
       <article class="tarjeta destacada relative flex flex-col gap-6 overflow-hidden rounded-[1.75rem] bg-tinta p-7 text-white md:p-10" data-revelar>
         <!-- Estrella grande de fondo: gira al bajar (Efectos.astro). -->
         <svg class="estrella-fondo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.6" aria-hidden="true"><path d={estrella} /></svg>
-        <h3 class="relative text-3xl">Pack mensual</h3>
+        <div class="relative">
+          <h3 class="text-3xl">Pack mensual</h3>
+          <p class="mt-2 text-lg font-semibold text-white/80">Me encargo de tu Google cada mes.</p>
+        </div>
         {oferta && (
           <p class="relative -mb-2 self-start rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-sol">
             Oferta para los {oferta.plazas} primeros negocios
@@ -35,18 +41,25 @@ const estrella = 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7
         {oferta ? (
           <p class="relative -mt-4 text-white/70">
             <span class="font-semibold text-white">al mes los {oferta.meses} primeros meses, sin cuota de alta.</span>
-            Después, {precios.pack.importe} € al mes. Alta normal: {precios.pack.alta} €.
+            Después, {precios.pack.importe} € al mes.{alta > 0 && ` Alta normal: ${alta} €.`}
           </p>
         ) : (
           <p class="relative -mt-4 text-white/70">
-            <span class="font-semibold text-white">{precios.pack.nota}.</span> Alta: {precios.pack.alta} €, una sola vez.
+            <span class="font-semibold text-white">{precios.pack.nota}.</span>
+            {alta > 0 ? ` Alta: ${alta} €, una sola vez.` : ' Sin cuota de alta.'}
           </p>
         )}
+        <!-- Sin permanencia, bien visible: es lo que quita el miedo a quien no te conoce. -->
+        <div class="sin-permanencia relative rounded-2xl p-4">
+          <p class="text-lg font-semibold text-white"><Dato valor={precios.permanencia} /></p>
+          <p class="mt-1 text-white/70"><Dato valor={servicio.bajaFicha} /></p>
+        </div>
         <ul class="lista lista-pack relative">
           <li style="--i:0">La placa NFC.</li>
-          <li style="--i:1">Respondo todas tus reseñas de Google. Plazo: <Dato valor={servicio.plazoRespuesta} />.</li>
-          <li style="--i:2">Optimizo tu ficha de Google Maps: <Dato valor={servicio.optimizacionFicha} que="lista concreta" /></li>
-          <li style="--i:3"><Dato valor={precios.permanencia} /></li>
+          <li style="--i:1"><Dato valor={servicio.primeraSemana} /></li>
+          <li style="--i:2">Respondo todas tus reseñas de Google. Plazo: <Dato valor={servicio.plazoRespuesta} />.</li>
+          <li style="--i:3">Cuido tu ficha cada mes: <Dato valor={servicio.optimizacionFicha} que="lista concreta" /></li>
+          <li style="--i:4"><Dato valor={servicio.informeMensual} /></li>
         </ul>
         <a href="#contacto" class="btn btn-primario relative mt-auto">Pedir una visita</a>
       </article>
@@ -98,4 +111,8 @@ const estrella = 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7
     background-image: radial-gradient(90% 60% at 85% 110%, rgb(11 107 214 / 0.45), transparent 70%);
   }
   .oculto .lista li::before { scale: 0; rotate: -90deg; }
+  .sin-permanencia {
+    background: rgb(255 255 255 / 0.07);
+    border: 1px solid rgb(143 203 255 / 0.28);
+  }
 </style>

@@ -23,7 +23,11 @@ La lista exacta y al día la da `npm run pendientes` (también aparece en cada c
 
 ## Precios
 - [x] Placa NFC: 15 €
-- [x] Pack mensual: 49 €/mes + 149 € de alta. Oferta de lanzamiento: 29 €/mes los 3 primeros meses y sin alta para los 3 primeros negocios (`precios.lanzamiento`).
+- [x] Pack mensual (2026-12-02): 49 €/mes desde el primer mes, sin alta. Si antes compró la placa y contrata el pack en 30 días, se le descuentan los 15 €. Ya no hay oferta de lanzamiento (`precios.lanzamiento.activa: false`).
+- [ ] Gestoría: ¿puedo facturar ya? ¿Cuánto cuesta al mes ser autónomo? Con eso: cuántos packs cubren gastos y si la web puede decir «con factura».
+- [ ] Cómo se cobra el pack cada mes (domiciliación, Bizum, transferencia) y qué pasa si alguien no paga.
+- [ ] Acuerdo escrito para el acceso a la ficha de Google (y para los datos de los clientes del negocio).
+- [ ] Qué pasa con la placa si el cliente deja el pack.
 - [ ] ¿IVA incluido en ambos precios?
 - [ ] ¿El pack tiene permanencia? ¿Cuánto?
 - [ ] Precio de placas extra dentro del pack
@@ -53,8 +57,8 @@ La lista exacta y al día la da `npm run pendientes` (también aparece en cada c
 - [ ] Vídeo de la demo (unos 10 s, sin sonido, en vertical): `src/assets/demo/demo.mp4` y, si quieres póster, `demo.jpg`. Menos de 3 MB. La sección «Así funciona de verdad» aparece sola.
 
 ## Decisión pendiente
-- [x] Precios (confirmados el 2026-11-12): placa sola 15 €; pack 49 €/mes + 149 € de alta; 29 €/mes y sin alta solo como oferta de lanzamiento.
-- [ ] Cuando se cubran las 3 plazas de lanzamiento: `lanzamiento.activa: false` en `src/data/negocio.ts`.
+- [x] Precios (confirmados el 2026-11-12, cambiados el 2026-12-02 tras el consejo de precios): placa 15 €; pack 49 €/mes sin alta; oferta de lanzamiento desactivada.
+- [ ] Tras 10 ofertas del pack, revisar las objeciones. Si la pega es la cuota, explicar mejor el valor; no bajar el precio.
 
 ## Web
 - [ ] Dominio (lo necesita el sitemap y el schema)

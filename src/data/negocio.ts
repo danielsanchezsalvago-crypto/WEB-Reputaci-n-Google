@@ -26,12 +26,14 @@ export const negocio = {
 };
 
 export const precios = {
-  placa: { importe: 15, nota: 'pago único' },
-  // Precio normal del pack y cuota de alta (optimización de la ficha + placas), como en la nota «Oferta» de Obsidian.
-  pack: { importe: 49, nota: 'al mes', alta: 149 },
-  // Oferta de lanzamiento (decidida el 2026-11-12): los primeros negocios pagan 29 €/mes los primeros meses y no pagan alta.
-  // Cuando se cubran las plazas, poner `activa: false` y la web vuelve a mostrar el precio normal.
-  lanzamiento: { activa: true, importe: 29, meses: 3, plazas: 3 },
+  // La placa es la puerta al pack: si contrata el pack en `diasDescuento` días, los 15 € se descuentan del primer mes.
+  placa: { importe: 15, nota: 'pago único', diasDescuento: 30 },
+  // Precio del pack (2026-12-02, tras el consejo de precios): 49 €/mes desde el primer mes, sin alta.
+  // Antes: 49 €/mes + 149 € de alta. `alta: 0` = la web no muestra cuota de alta.
+  pack: { importe: 49, nota: 'al mes', alta: 0 },
+  // Oferta de lanzamiento (2026-11-12, desactivada el 2026-12-02): 29 €/mes los 3 primeros meses y sin alta.
+  // Se quitó porque la subida a 49 € en el cuarto mes, sin permanencia, invitaba a darse de baja.
+  lanzamiento: { activa: false, importe: 29, meses: 3, plazas: 3 },
   ivaIncluido: 'incluido',
   permanencia: 'Sin permanencia: te das de baja cuando quieras.',
 };
@@ -41,6 +43,10 @@ export const servicio = {
   optimizacionFicha: 'categorías, servicios, horarios, descripción, fotos y publicaciones periódicas.',
   avisoNegativas: 'Las reseñas negativas te las enseño antes de responder.',
   plazoLlamada: 'menos de 24 horas',
+  // Compromisos del pack, aprobados por Daniel el 2026-12-02 (consejo de precios).
+  primeraSemana: 'La primera semana dejo tu ficha de Google Maps arreglada.',
+  informeMensual: 'Cada mes te mando por WhatsApp lo que he hecho.',
+  bajaFicha: 'Si te vas, la ficha sigue siendo tuya y te quito el acceso.',
   // Enlace al que apuntan el QR y el botón de la demo: el formulario de reseñas de la ficha de Google
   // de ReseñasEnUnMomento (Perfil de Empresa → «Pedir reseñas» → copiar enlace). Vacío = se muestra como pendiente.
   demoUrl: 'https://g.page/r/CTm__64ZY0EqEBM/review',

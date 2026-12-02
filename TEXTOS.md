@@ -76,8 +76,13 @@ Así lo ve tu cliente. Acerca el móvil a la placa, se abre Google y elige las e
 - Botón: **Pedir la placa**
 
 ### Pack mensual
-- **29 € al mes** los 3 primeros meses y sin cuota de alta (oferta para los 3 primeros negocios). Después, 49 € al mes; alta normal, 149 €.
+- Subtítulo: Me encargo de tu Google cada mes.
+- **49 € al mes.** Sin cuota de alta.
+- Recuadro: Sin permanencia: te das de baja cuando quieras. Si te vas, la ficha sigue siendo tuya y te quito el acceso.
 - La placa NFC.
+- La primera semana dejo tu ficha de Google Maps arreglada.
+- Cada mes te mando por WhatsApp lo que he hecho.
+- (En la placa: si contratas el pack en los 30 días siguientes, te descuento estos 15 € del primer mes.)
 - Respondemos todas tus reseñas de Google. Plazo: [PENDIENTE].
 - Optimizamos tu ficha de Google Maps: [PENDIENTE: lista concreta, p. ej. categorías, horarios, fotos, publicaciones].
 - Permanencia: [PENDIENTE].

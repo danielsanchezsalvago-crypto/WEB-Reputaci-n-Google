@@ -2,7 +2,7 @@
 
 Nombre del negocio: ReseñasEnUnMomento (antes ReseñaTap; se cambió el 2026-11-03 porque reseñatap.es vende el mismo producto en España).
 
-Web para que bares, peluquerías y tiendas de Murcia pidan una llamada o visita. Producto: placa NFC para reseñas de Google (15 €) y pack mensual (49 €/mes + 149 € de alta) con placa, gestión de reseñas y optimización de la ficha de Google Maps. Oferta de lanzamiento (2026-11-12): los 3 primeros negocios pagan 29 €/mes los 3 primeros meses y no pagan alta. Se controla con `precios.lanzamiento` en negocio.ts: con `activa: false` la web muestra el precio normal.
+Web para que bares, peluquerías y tiendas de Murcia pidan una llamada o visita. Producto: placa NFC para reseñas de Google (15 €) y pack mensual (49 €/mes desde el primer mes, sin alta) con placa, gestión de reseñas y optimización de la ficha de Google Maps. Si compra la placa y contrata el pack en 30 días, se le descuentan los 15 €. Precios decididos el 2026-12-02 tras un consejo de precios: antes había 149 € de alta y una oferta de lanzamiento de 29 €/mes los 3 primeros meses (`precios.lanzamiento`, ahora `activa: false`), que se quitó porque la subida a 49 € en el cuarto mes invitaba a darse de baja. Compromisos del pack en `servicio` (negocio.ts): ficha arreglada la primera semana, resumen mensual por WhatsApp y, si se va, la ficha sigue siendo suya. Tests de precios en `tests/precios.test.ts`. No poner «con factura» hasta que la gestoría lo confirme.
 
 ## Reglas
 - Objetivo único de cada página: pedir llamada o visita.
