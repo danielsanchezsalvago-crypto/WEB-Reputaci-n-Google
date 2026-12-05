@@ -71,7 +71,7 @@ Astro (salida estática) + Tailwind v4 (`@tailwindcss/vite`), `@astrojs/sitemap`
 - **Netlify (pausada):** https://resenasenunmomento.netlify.app (antes resenatap-murcia, que ya da 404). Site ID: a753d588-e7e6-48ef-9ae6-c5e56b58924d. Créditos del plan gratuito agotados hasta el 2026-12-02 (cada publicación gasta 15): no relanzarla antes.
 - Dirección pública (astro.config.mjs): `URL` (Netlify), si no `https://` + `VERCEL_PROJECT_PRODUCTION_URL` (Vercel), si no la de Vercel. Fija canonical, og:url, og:image, sitemap y schema.
 - Formulario de contacto: sin servidor. Monta un mensaje (nombre, negocio, tipo, llamada o visita, franja) y abre `wa.me` al número de `negocio.whatsapp`. Franjas solo dentro del horario (15:30-23:00). Ya no hay Netlify Forms ni página `/gracias`.
-- Repo privado: github.com/danielsanchezsalvago-crypto/WEB-Reputaci-n-Google.
+- Repo público (desde 2026-12-05): github.com/danielsanchezsalvago-crypto/WEB-Reputaci-n-Google. No subir datos privados ni claves.
 - No hay Git en el PATH: usar el de GitHub Desktop (`%LOCALAPPDATA%\GitHubDesktop\app-*\resources\app\git\cmd\git.exe`). Commits, ramas y merges se hacen desde aquí.
 - Subir a GitHub lo hace Daniel desde GitHub Desktop: «Publish branch» para una rama nueva y «Push origin» para lo demás. El git de aquí no tiene su sesión de GitHub: `git push` y `git fetch` fallan con «could not read Username». Desde el cambio de disco (2026-12-02) no hay GitHub CLI.
 - Forma de trabajar: cada cambio en su rama → Daniel la publica → vista previa de Vercel (`resenasenunmomento-git-<rama>-web-nfc.vercel.app`, pide entrar con su cuenta de Vercel) → si le gusta, merge a `main` y «Push origin». Subir las ramas enseguida: la rama `rediseno-skills` se perdió por quedarse solo en el disco viejo.
